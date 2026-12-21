@@ -1,99 +1,71 @@
 <meta charset="utf-8" lang="es"><script src="../md/tema.js" markdeep="2"></script><plaintext>
 # Empieza aquí
 
-En este libro los algoritmos se programan en **Julia**. Las páginas de los capítulos incluyen bloques de código que puedes **ejecutar y modificar desde la propia página** (botón **▶ Ejecutar**), y el paquete de prácticas trae las librerías del libro y los ficheros de ejemplos para trabajar con ellos en tu ordenador. Para ambas cosas necesitas lo mismo: **Julia** y el **paquete de prácticas**. Esta página explica cómo prepararlo todo; hazlo el primer día, porque la primera instalación tarda un rato.
+En este libro los programas del lenguaje GOTO y las funciones recursivas se escriben en **JavaScript** y se ejecutan **en tu navegador**: no hay que instalar nada. Las páginas de los capítulos tienen bloques de código que puedes **ejecutar y modificar en la propia página**, y ejercicios que se corrigen solos, también en la página.
 
-<div class="pasos"><a class="paso" href="#paso_1_instala_julia"><span class="paso-num">1</span><span class="paso-tit">Instala Julia</span></a><a class="paso" href="#paso_2_descarga_el_paquete_de_pr%C3%A1cticas"><span class="paso-num">2</span><span class="paso-tit">Descarga el paquete</span></a><a class="paso" href="#paso_3_arranca_el_servidor_del_libro"><span class="paso-num">3</span><span class="paso-tit">Arranca el servidor</span></a><a class="paso" href="#paso_4_ejecuta_el_c%C3%B3digo_de_los_cap%C3%ADtulos"><span class="paso-num">4</span><span class="paso-tit">Ejecuta los capítulos</span></a><a class="paso" href="#paso_5_trabaja_con_los_ejemplos_en_vs_code"><span class="paso-num">5</span><span class="paso-tit">Trabaja en VS Code</span></a></div>
+## Los bloques de código
 
-!!!note: Lo que vas a instalar
-   1. **Julia**, el lenguaje (con `juliaup`, que lo mantiene actualizado).
-   2. El **paquete de prácticas**: una carpeta `TC` con las librerías del libro, los ejemplos, los datos y el servidor que ejecuta los bloques de las páginas.
-   3. **VS Code** con la extensión de Julia, el editor con el que trabajarás con los ejemplos (recomendado).
+Cada bloque tiene un botón **▶ Ejecutar** (o, con el cursor en el editor, Ctrl+Intro). Con **✎ Editar**, el código se puede cambiar antes de ejecutarlo: es la mejor forma de leer el libro, probando otros datos u otros programas. Algunas cosas que conviene saber:
 
-## Paso 1: instala Julia
+* Los bloques de una página comparten lo que definen y se ejecutan **en orden**, como las celdas de un cuaderno: si ejecutas uno, antes se ejecutan los anteriores que hagan falta. Si cambias un bloque, vuelve a ejecutar los que vienen detrás y lo usan.
+* **↺ Reiniciar** deja el bloque como estaba en el libro.
+* En los **ejercicios**, escribe tu solución en el bloque y pulsa **✓ Comprobar**: tu código pasa las pruebas del ejercicio y la página te dice cuáles fallan. Si te atascas, **💡 Ver una solución** (puede haber otras).
 
-Instala Julia con **`juliaup`**, el instalador oficial, que permite actualizarlo y tener varias versiones:
+Pruébalo con este bloque: el programa de la suma del capítulo [Programas y Funciones Computables](../Temas/Programas/index.html). Cambia los datos de la última línea, o el programa, y vuelve a ejecutarlo.
 
-* **Windows**: en una terminal (por ejemplo, PowerShell), ejecuta
-  ```none
-  winget install julia -s msstore
-  ```
-  o instálalo desde la [Microsoft Store](https://apps.microsoft.com/detail/9NJNWW8PVKMN) (busca "Julia").
-* **macOS y Linux**: en una terminal, ejecuta
-  ```none
-  curl -fsSL https://install.julialang.org | sh
-  ```
+~~~~ JS live
+cargar("Goto.js")
+const suma = goto`
+      Y <- X1
+      Z <- X2
+  [B] IF Z != 0 GOTO A
+      GOTO E
+  [A] Z <- Z - 1
+      Y <- Y + 1
+      GOTO B
+`
+suma(3, 4)
+~~~~
 
-Cierra la terminal, abre otra y comprueba que funciona con `julia --version` (las prácticas necesitan, como mínimo, la versión $1{,}10$).
+## Las librerías del libro
 
-## Paso 2: descarga el paquete de prácticas
+Los bloques cargan, con `cargar(…)`, tres librerías escritas para el libro, fieles a lo que cuenta el texto:
 
-**[Descarga el paquete de prácticas](../descargas/TC-practicas.zip)** y descomprímelo donde quieras trabajar (por ejemplo, en tus Documentos). Obtendrás una carpeta `TC` con:
+* `cargar("Goto.js")`: el lenguaje GOTO. Los programas se escriben como en el capítulo, entre comillas invertidas tras `goto` (como en el bloque de arriba), y el programa es también la función que calcula: `P(3, 4)` es $\psi_P^{(2)}(3,4)$. El intérprete solo ejecuta las cuatro instrucciones del lenguaje; las macros se expanden antes, una a una, como en la sección «Macros». Con `traza(P, 3, 4)` se ve la computación paso a paso, y con `mostrar(expandir(P))`, el programa sin macros.
+* `cargar("Recursivas.js")`: las funciones recursivas del capítulo [Funciones Recursivas](../Temas/Funciones_Recursivas/index.html), con la notación de las definiciones (`R(Π(1,1), C(S, Π(3,3)))`) o con sus ecuaciones, entre comillas invertidas tras `recursiva` (como en el ejemplo de Node, al final de esta página). Una función recursiva se puede usar como macro en un programa de GOTO, y `programa(f)` da el programa que la calcula.
+* `cargar("Aritmetizacion.js")`: los números de Gödel, la aritmetización de los programas, el predicado $STP$, la $T$ de Kleene, el programa universal y $S^m_n$. Los números grandes son `BigInt` (escritos con una `n` al final: `12345678901234567890n`).
 
-* `arrancar.bat` y `arrancar.sh`: arrancan el servidor del libro (paso 3);
-* `LEEME.txt`: un resumen de esta página;
-* `Project.toml` y `Manifest.toml`: el entorno del libro, los paquetes de Julia que usa;
-* `Julia/Librerias/`: las librerías del libro;
-* `Julia/Practicas/`: las prácticas de cada capítulo, con sus datos;
-* `Julia/Servidor/`: el servidor del libro;
-* `mis_practicas/`: para tu trabajo.
+Los dos últimos cargan también `Goto.js`.
 
-!!!att: Tu trabajo, en `mis_practicas`
-   Con el tiempo saldrán versiones nuevas del paquete (con correcciones y ejemplos nuevos), y para actualizar se sustituye la carpeta entera. Guarda tus ficheros en `mis_practicas`, que no viene en las actualizaciones, y no modifiques los de `Julia` (si quieres cambiar un ejemplo, cópialo antes a `mis_practicas`).
+!!!note: Lo que no se puede saber
+    Un programa puede no parar nunca, y no hay forma de saberlo de antemano: es el problema de la parada, del capítulo [Conjuntos Recursivamente Enumerables](../Temas/Conjuntos_RE/index.html). Por eso, si un cálculo no ha terminado tras un número de pasos (de entrada, diez millones), se corta con un aviso que lo dice. Eso **no** significa que no pare nunca: con `limiteDePasos(n)` se cambia ese límite (sin argumento, dice el que hay).
 
-## Paso 3: arranca el servidor del libro
+## En tu ordenador (si quieres)
 
-* **Windows**: doble clic en `arrancar.bat`, dentro de la carpeta `TC`.
-* **macOS y Linux**: en una terminal, dentro de la carpeta `TC`, ejecuta `sh arrancar.sh`.
+No hace falta, pero las librerías también funcionan con [Node.js](https://nodejs.org), fuera del navegador. Descarga [Goto.js](../Javascript/Librerias/Goto.js), [Recursivas.js](../Javascript/Librerias/Recursivas.js) y [Aritmetizacion.js](../Javascript/Librerias/Aritmetizacion.js) en una misma carpeta y, junto a ellas, escribe un fichero como este (`prueba.js`, que se ejecuta con `node prueba.js`):
 
-Se abre una ventana en la que el servidor va contando lo que hace (comprobar e instalar los paquetes, arrancar Julia…) y, cuando termina, abre la web del libro en el navegador.
+```none
+const { goto } = require("./Goto.js");
+const { recursiva } = require("./Recursivas.js");
 
-**La primera vez** instala todos los paquetes de Julia que usa el libro: necesita internet y puede tardar **varios minutos** (es normal; solo ocurre una vez). Después, arrancar lleva menos de un minuto.
+const suma = goto`
+      Y <- X1
+      Z <- X2
+  [B] IF Z != 0 GOTO A
+      GOTO E
+  [A] Z <- Z - 1
+      Y <- Y + 1
+      GOTO B
+`;
+console.log(suma(3, 4));
 
-Deja esa ventana abierta mientras trabajes con las páginas; para parar el servidor, ciérrala o pulsa `Ctrl+C` en ella.
-
-## Paso 4: ejecuta el código de los capítulos
-
-Abre cualquier capítulo y busca los bloques de código con la etiqueta **▶ live** en su título. Debajo de ellos tienes los botones:
-
-* **▶ Ejecutar**: ejecuta el bloque en tu ordenador y muestra, debajo, la salida, el valor final y las figuras. Si el bloque usa cosas definidas en bloques anteriores, se ejecutan antes ellos (como en un cuaderno). Mientras trabaja, el botón se convierte en **■ Detener**.
-* **✎ Editar**: para cambiar el código y volver a ejecutarlo (`Ctrl+Enter`).
-* **↺ Reiniciar**: empieza de cero la sesión de Julia de esa página.
-
-La **primera vez**, el navegador puede preguntarte si permites que la página **acceda a dispositivos de tu red local**: acepta, es lo que permite a la página hablar con el servidor de tu ordenador. Sin el servidor en marcha, las páginas muestran los resultados guardados de cada bloque, pero no puedes modificarlos.
-
-Más detalles (y qué hacer si algo falla) en [Ejecutar el código de las páginas](Servidor/index.html).
-
-## Paso 5: trabaja con los ejemplos en VS Code
-
-Los ficheros de prácticas de cada capítulo (en `Julia/Practicas/`, una carpeta por capítulo) están pensados para recorrerlos **celda a celda** en VS Code:
-
-1. Instala [VS Code](https://code.visualstudio.com/) y, dentro de él, la extensión **Julia** (en el panel de extensiones, busca "Julia": es la primera).
-2. Abre la carpeta `TC` completa: **Archivo → Abrir carpeta**. Así VS Code usa el entorno del libro (en la barra inferior aparece `Julia env: TC`).
-3. Abre un fichero de prácticas. Las celdas empiezan con `##`: sitúate en una y pulsa `Mayús+Enter` para ejecutarla (las figuras aparecen en un panel aparte). Cada fichero empieza con una cabecera "CÓMO USARLO EN VS CODE".
-
-Desde tus propios ficheros de `mis_practicas`, las librerías del libro se cargan con su ruta relativa:
-
-```julia
-include("../Julia/Librerias/Nombre.jl")     # (el nombre de la librería que quieras usar)
+const { sum, prod } = recursiva`
+  sum(x, 0)    = x
+  sum(x, y+1)  = sum(x, y) + 1
+  prod(x, 0)   = 0
+  prod(x, y+1) = sum(prod(x, y), x)
+`;
+console.log(prod(6, 7));
 ```
 
-<a id="actualizar"></a>
-
-## Mantén las prácticas al día
-
-Cuando haya un paquete nuevo, las páginas te avisarán (abajo a la derecha) al usar el servidor. Para actualizar:
-
-1. Para el servidor (cierra su ventana).
-2. Descarga el [paquete nuevo](../descargas/TC-practicas.zip) y descomprímelo.
-3. Copia tu carpeta `mis_practicas` a la nueva carpeta `TC` (o, al revés, sustituye en tu carpeta `TC` todo **excepto** `mis_practicas` por lo que trae el paquete nuevo).
-4. Vuelve a arrancar el servidor. Si el paquete trae paquetes de Julia nuevos, los instalará (de nuevo, solo esa vez).
-
-## Problemas frecuentes
-
-* **"julia" no se reconoce como un comando**: Julia no está instalado, o la terminal se abrió antes de instalarlo. Cierra todas las terminales (y el `arrancar.bat`) y vuelve a probar; si sigue fallando, reinstala Julia (paso 1).
-* **La primera vez tarda mucho en arrancar**: está descargando e instalando paquetes. Con una conexión lenta puede pasar de diez minutos. No cierres la ventana.
-* **El servidor dice que el puerto 8100 está ocupado**: no pasa nada; usa el siguiente libre (hasta el 8119) y las páginas lo encuentran solas. Si ya tenías abierto el servidor del libro (quizá en otra ventana), lo reconoce y usa ese.
-* **El servidor dice que están ocupados todos los puertos del 8100 al 8119**: los usan otros programas, o Windows los reserva. La ventana dice cómo comprobarlo; avisa a tu profesor.
-* **Los bloques dicen que arranques el servidor, aunque está en marcha**: recarga la página. Si sigue igual, comprueba que aceptaste el permiso de red local del navegador (en Chrome, en el icono que hay a la izquierda de la dirección de la página).
-* **Un bloque tarda demasiado**: púlsale **■ Detener** (o espera: se corta solo a los $60$ segundos). Julia se reinicia y la sesión de la página empieza de cero.
+Dos diferencias con las páginas: en Node no existe `cargar`, así que cada librería se trae con `require`, nombrando lo que se usa de ella; y una función de ecuaciones solo puede usar las que se definen en la misma llamada a `recursiva` (como aquí `prod`, que usa `sum`), porque las constantes de un fichero de Node no las ve la librería.

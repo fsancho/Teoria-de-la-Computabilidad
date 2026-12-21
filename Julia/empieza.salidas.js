@@ -1,0 +1,2 @@
+// Resultados guardados de los bloques ejecutables de empieza.html (Julia/Servidor/guardar_resultados.jl). No editar a mano.
+window.LIBRO_SALIDAS = {"bloques":[{"resultado":null,"lenguaje":"javascript","codigo":"cargar(\"Goto.js\")\nconst suma = goto`\n      Y \u003c- X1\n      Z \u003c- X2\n  [B] IF Z != 0 GOTO A\n      GOTO E\n  [A] Z \u003c- Z - 1\n      Y \u003c- Y + 1\n      GOTO B\n`\nsuma(3, 4)"}]};
