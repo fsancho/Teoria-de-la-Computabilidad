@@ -1,0 +1,20 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+
+# Introducción
+
+La **Teoría de la Computabilidad** ^[También llamada **Teoría de la Recursión**... veremos por qué a lo largo de este libro.] es una de las cuatro grandes patas en las que se basa la Lógica Matemática ^[Junto a la Teoría de Conjuntos, la Teoría de Modelos y la Teoría de la Demostración.], y el fundamento de la Informática Teórica ^[Junto con la Teoría de Autómatas, Teoría de Lenguajes y Máquinas.], y se ocupa del estudio y clasificación de las relaciones y aplicaciones computables.
+
+Desde los inicios del razonamiento formal, se reconoce una metodología clara en la resolución de problemas, destacando aquellos para los que se conoce un algoritmo o procedimiento mecánico que permite obtener su solución ^[Por ejemplo, calcular el máximo común divisor de dos números enteros (algoritmo de Euclides), o el cálculo de los números primos (la criba de Eratóstenes).]. De hecho, hasta principios del siglo XX se pensaba que siempre existían estos algoritmos, pero que era cuestión de tiempo poder determinarlos.
+
+Es posible que la primera exposición explícita acerca de la posibilidad de no existencia de un algoritmo concreto se deba a Tietze, que en 1908 dijo de los grupos de presentación finita:
+
+> ...*la cuestión acerca de cuándo dos grupos son isomorfos
+> no es soluble en general*.
+
+En realidad, el detonante puede provenir de las cuestiones fundamentales que David Hilbert formuló en 1900, en el Congreso Internacional de Matemáticos de París: entre sus problemas, el décimo pedía un procedimiento que decidiera, en un número finito de pasos, si una ecuación diofántica tiene solución entera. Años después, con su programa para fundamentar las matemáticas, Hilbert pretendía crear un sistema matemático formal completo y consistente en el cual todas las aseveraciones fueran planteadas con precisión. En el centro de este objetivo estaba encontrar un algoritmo que determinara la verdad o falsedad de cualquier proposición en el sistema formal de las matemáticas ^[Conocido como *Entscheidungsproblem* (problema de la decisión).]. En caso de que Hilbert hubiese cumplido su objetivo, cualquier problema bien definido se resolvería simplemente al ejecutar dicho algoritmo.
+
+Fue precisamente este problema, en la forma en que lo plantearon Hilbert y Ackermann en 1928 (la decidibilidad de la lógica de predicados), lo que llevó a proponer diversas formalizaciones del concepto informal de función mecánicamente computable ^[Principalmente, por parte de investigadores como Gödel, Church, Kleene, Post y Turing.].
+
+Las diversas formalizaciones se demostraron equivalentes, dando lugar a la *Hipótesis de Church-Turing-Post-Kleene*, que afirma la equivalencia entre el concepto informal de *función mecánica* (o algorítmicamente computable), y el concepto formal de *aplicación recursiva* ^[Esta hipótesis no es demostrable, y su fundamento último reside en las equivalencias antes mencionadas.].
+
+Este libro está dedicado al estudio de diferentes clases de aplicaciones recursivas, desde las recursivas primitivas, hasta las parciales recursivas, pasando por las recursivas generales, así como al de diversas clases de relaciones, como las recursivas primitivas, las recursivamente enumerables y las recursivas, donde veremos ciertos teoremas fundamentales de la Teoría de la Recursión. Para ello, nos basaremos inicialmente en una aproximación más mecanicista de este tipo de funciones por medio de un lenguaje de programación (de interés únicamente teórico) que permitirá acercarnos a estos conceptos abstractos de una forma más amable y sencilla.

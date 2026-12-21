@@ -1,0 +1,230 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+
+# Conjuntos Recursivamente Enumerables. Indecidibilidad
+
+![](./img/Kurt_godel_1926.jpg align="left" width=130px) Se presentan en este capítulo los conjuntos recursivamente enumerables, y se estudian los primeros casos de separación entre estos y los conjuntos recursivos por medio del problema de la parada y el Teorema de Rice, que se apoya en el Teorema de Parametrización ($S^m_n$).
+
+## El Problema de la Parada
+
+!!!proposicion:#
+   Sea $HALT(x,y)=\begin{cases} 1 & \text{si } \varphi_y(x)\downarrow\\ 0 & \text{caso contrario}\end{cases}$. Entonces, $HALT:\mathbb{N}^2\to \mathbb{N}$ no es computable.
+
+!!!demo
+   Si $HALT\in \mathcal{P}$, entonces podemos definir el programa $P$:  
+   $$[A]\ IF\ HALT(x,x)\ GOTO\ A$$
+
+   ![](./img/parada.svg width=300px)
+
+   Sea $f\simeq \psi_P^{(1)}$. Entonces:  
+   $$f(x)=\begin{cases}
+   \uparrow & \text{si } HALT(x,x)=1\\
+   0 & \text{si } HALT(x,x)=0
+   \end{cases}$$
+
+   Sea $e\in\mathbb{N}$ tal que $\varphi_e=f$, se tiene que:
+
+   $$f(e)=0\Leftrightarrow \varphi_e(e)=0 \Leftrightarrow HALT(e,e)=0 \Leftrightarrow \varphi_e(e) \uparrow$$
+
+   Lo que es absurdo. Por tanto $HALT \notin \mathcal{P}$.
+
+Como consecuencia, el conjunto $K=\{n:\ \varphi_n(n)\downarrow\}$ no es recursivo (y, por tanto, no es GOTO-computable).
+
+!!!def:#
+   El conjunto $K$ se denomina el **conjunto de la parada**.
+
+## Conjuntos Recursivamente Enumerables
+
+!!!def:# Conjunto Recursivamente Enumerable
+   Diremos que $A\subseteq \mathbb{N}^n$ es recursivamente enumerable si existe $f\in \mathcal{P}$ tal que $A=dom(f)$.
+
+!!!proposicion:#
+   Si $A\in \mathcal{R}_*$ entonces $A$ es r.e.
+
+!!!demo
+   Si $A$ es un conjunto recursivo, entonces $\chi_A \in \mathcal{R}$. Sea $h$ la función calculada por el programa siguiente: $$[B]\ IF\ \chi_A(\vec{x})=0\ GOTO\ B$$  
+   Entonces $dom( h )=A$, ya que $h(\vec{x})=\begin{cases} 0& \text{si } \vec{x} \in A\\ \uparrow & \text{si } \vec{x} \notin A\end{cases}$
+
+!!!teorema:# del Complemento
+   $A\in \mathcal{R}_*$ si y solo si $A$ y $\mathbb{N}^n-A$ son r.e.
+
+!!!demo
+   *   $\Rightarrow$: $A\in \mathcal{R}_* \Rightarrow A,\ \mathbb{N}^n-A \in \mathcal{R}_* \Rightarrow A,\ \mathbb{N}^n-A$ r.e.
+   *   $\Leftarrow$: Si $A,\ \mathbb{N}^n-A$ son r.e. entonces existen $f,g \in \mathcal{P}$ tales que: $A=dom(f),\ \mathbb{N}^n-A=dom(g)$. Sea $P$ el siguiente programa: (donde $f=\varphi_p,\ g=\varphi_q$) $$\begin{array}{ll} [A] & IF\ STP^{(n)}(X_1,...,X_n,p,Z)\ GOTO\ B\\ & IF\ STP^{(n)}(X_1,...,X_n,q,Z)\ GOTO\ E\\ & Z\leftarrow Z+1\\ & GOTO\ A\\ [B] & Y \leftarrow Y + 1\\ \end{array}$$ Entonces $\psi_P^{(n)}=\chi_A$.
+
+!!!proposicion:#
+   Sean $B,C\subseteq \mathbb{N}^n$. Entonces: $$B,C\text{ r.e.}\Rightarrow B\cup C,\ B\cap C\text{ r.e.}$$
+
+!!!demo
+   Sean $B=dom(f)$, y $C=dom(g)$ para ciertas $f,g\in \mathcal{P}$. Sea $P$ el programa:  
+   $$\begin{array}{l}
+   Y\leftarrow f(X_1,...,X_n)\\
+   Y\leftarrow g(X_1,...,X_n)
+   \end{array}$$  
+   entonces $B\cap C=dom(\psi_P^{(n)})$, y por tanto, es r.e. Si $f=\varphi_p,\ g=\varphi_q$, sea $Q$ el programa:  
+   $$\begin{array}{ll}
+   [A] & IF\ STP^{(n)}(X_1,...,X_n,p,Z)\ GOTO\ E\\
+   & IF\ STP^{(n)}(X_1,...,X_n,q,Z)\ GOTO\ E\\
+   & Z \leftarrow Z +1 \\
+   & GOTO\ A
+   \end{array}$$  
+   entonces $B\cup C=dom(\psi_Q^{(n)})$.
+
+!!!teorema:#
+   Dado $A\neq \emptyset$, son equivalentes:
+   
+   1.  $A$ es r.e.
+   2.  Existe $f \in \mathcal{PR}$ tal que $A=rang(f)$.
+   3.  Existe $g \in \mathcal{R}$ tal que $A=rang(g)$.
+   4.  Existe $h \in \mathcal{P}$ tal que $A=rang( h )$.
+
+!!!demo
+   *   $1\Rightarrow 2$: Si $A$ es r.e., existe $e\in \mathbb{N},\ A=dom(\varphi_e)$. Sea $x_0\in A$ fijo, definimos: $$f(n)=\begin{cases} l(n) & \text{si }STP(l(n),e,r(n))\\ x_0 & \text{en otro caso} \end{cases}$$ entonces $f\in \mathcal{PR}$. Obviamente $rang(f)\subseteq A$; además, si $x\in A$, entonces existe $t\in \mathbb{N},\ STP(x,e,t)$, luego $f(\langle x,t \rangle)=x$.
+   *   $2\Rightarrow 3\Rightarrow 4$: Triviales.
+   *   $4\Rightarrow 1$: Sea $h=\varphi_e,\ A=rang( h )$, y $P$ el siguiente programa: $$\begin{array}{ll} [A] & IF\ \neg STP(Z_1,e,Z_2)\ GOTO\ B\\ & Z_3\leftarrow h(Z_1)\\ & IF\ Z_3=X\ GOTO\ E\\ [B] & Z_1 \leftarrow Z_1 + 1\\ & IF\ Z_1\leq Z_2\ GOTO\ A\\ & Z_2 \leftarrow Z_2 + 1\\ & Z_1\leftarrow 0\\ & GOTO\ A \end{array}$$ entonces, $dom(\psi_P)=A$. (Este último resultado se conoce como **Teorema del rango**). 
+
+!!!def:#
+   Sea $A\subseteq \mathbb{N}^n$. La función $\chi_A^*:\mathbb{N}^n \dashrightarrow \mathbb{N}$ definida por  
+   $$\chi_A^*(\vec{x})=\begin{cases}
+   1& \text{si }\vec{x} \in A\\
+   \uparrow & \text{si }\vec{x} \notin A\\
+   \end{cases}$$  
+   se denomina **función característica parcial** de $A$.
+
+!!!proposicion:#
+   $A\text{ r.e.} \Leftrightarrow \chi_A^*\in \mathcal{P}$.
+
+!!!demo
+   *   $\Rightarrow$: $A$ r.e., entonces existe $f\in \mathcal{P},\ A=dom(f)$, entonces $\chi_A^*(\vec{x})=sg(f(\vec{x})+1)$.
+   *   $\Leftarrow$: Si $\chi_A^*\in \mathcal{P}$, entonces $A$ es r.e., pues $dom(\chi_A^*)=A$.
+
+!!!note
+   Si $A$ es recursivo, tenemos un procedimiento de decisión para $\vec{x}\in A$; si $A$ es r.e., tenemos un procedimiento de semidecisión para $\vec{x}\in A$.
+
+!!!def:#
+   Sea $K=\{n:\ \varphi_n(n)\downarrow\}$
+
+!!!teorema:#teo-k
+   $K$ es r.e., pero no es recursivo.
+
+!!!demo
+   Ya hemos probado que $K$ no es recursivo. Para probar que es r.e. basta observar que $K=dom(f)$, siendo $f(x)=\varphi_x(x)=U_1(x,x)$.
+
+!!!proposicion:#
+   $TOT=\{x:\ \varphi_x\text{ es total}\}=\{x:\ \text{dom}(\varphi_x)=\mathbb{N}\}$ no es r.e.
+
+!!!demo
+   Si $TOT$ fuera r.e., entonces existiría una función $f\in \mathcal{R}$, tal que $TOT=rang(f)$. Sea $g:\mathbb{N} \to \mathbb{N}$, definida por $g(x)=\varphi_{f(x)}(x)+1$, que es recursiva, luego existiría $n\in \mathbb{N},\ g=\varphi_{f(n)}$, pero entonces: $g(n)=\varphi_{f(n)}(n)+1=g(n)+1$, lo que es una contradicción.
+
+## El Teorema de Parametrización
+
+Un índice $e$ es un programa, y un programa se puede manipular: añadirle instrucciones, fijar alguna de sus entradas... El siguiente resultado dice que fijar unas entradas de un programa es una transformación **efectiva** (de hecho, primitiva recursiva) sobre los índices: de $e$ y de los valores fijados se calcula el índice del nuevo programa, sin ejecutar nada.
+
+!!!teorema:#teo-smn de Parametrización ($S^m_n$)
+   Para cada $m,n\geq 1$ existe una función primitiva recursiva $S^m_n:\mathbb{N}^{n+1}\to\mathbb{N}$ tal que, para todos $x_1,\dots,x_m,u_1,\dots,u_n,e\in\mathbb{N}$:
+
+   $$\varphi_e^{(m+n)}(x_1,\dots,x_m,u_1,\dots,u_n)\simeq\varphi^{(m)}_{S^m_n(u_1,\dots,u_n,e)}(x_1,\dots,x_m)$$
+
+!!!demo
+   Lo probamos primero para $n=1$. Sea $P$ el programa de número $e$, es decir, $\#(P)=e$, y sea $u\in\mathbb{N}$. Consideremos el programa $Q_u$ que empieza dando el valor $u$ a la variable $X_{m+1}$ y continúa con $P$:
+
+   $$\begin{array}{ll}
+    & X_{m+1}\leftarrow X_{m+1}+1\\
+    & \qquad\vdots \qquad (u \text{ veces})\\
+    & X_{m+1}\leftarrow X_{m+1}+1\\
+    & P
+   \end{array}$$
+
+   Si $Q_u$ se ejecuta con entradas $x_1,\dots,x_m$, la variable $X_{m+1}$ empieza valiendo $0$, así que cuando empieza $P$ sus entradas son $x_1,\dots,x_m,u$ (las etiquetas de $P$ no se ven afectadas, porque los saltos van a etiquetas y no a posiciones). Por tanto:
+
+   $$\psi_{Q_u}^{(m)}(x_1,\dots,x_m)\simeq\psi_P^{(m+1)}(x_1,\dots,x_m,u)=\varphi_e^{(m+1)}(x_1,\dots,x_m,u)$$
+
+   Basta ver que $\#(Q_u)$ es una función primitiva recursiva de $u$ y $e$. Como $\#(X_{m+1})=2m+2$, el número de la instrucción $X_{m+1}\leftarrow X_{m+1}+1$ (sin etiqueta) es:
+
+   $$a_m=\langle 0,\langle 1,2m+1\rangle\rangle=16m+10$$
+
+   y las instrucciones de $P$ tienen los números $(e+1)_1,\dots,(e+1)_{Lt(e+1)}$. Así:
+
+   $$S^m_1(u,e)=\#(Q_u)=\left(\prod_{i=1}^{u}p_i^{a_m}\cdot\prod_{j=1}^{Lt(e+1)}p_{u+j}^{(e+1)_j}\right)-1$$
+
+   que es primitiva recursiva, por serlo $p_i$, $Lt$ y $(x)_j$, y por la cerradura bajo productos acotados.
+
+   Para $n > 1$, por inducción: supuesta construida $S^m_k$ para todo $m$, definimos
+
+   $$S^m_{k+1}(u_1,\dots,u_{k+1},e)=S^m_k\left(u_1,\dots,u_k,S^{m+k}_1(u_{k+1},e)\right)$$
+
+   que es primitiva recursiva (composición de primitivas recursivas), y verifica lo pedido, ya que, tomando $x_1,\dots,x_m,u_1,\dots,u_k$ como las $m+k$ primeras variables:
+
+   $$\begin{array}{rl}
+   \varphi_e^{(m+k+1)}(\vec{x},u_1,\dots,u_k,u_{k+1}) & \simeq\varphi^{(m+k)}_{S^{m+k}_1(u_{k+1},e)}(\vec{x},u_1,\dots,u_k)\\
+   & \simeq\varphi^{(m)}_{S^m_k(u_1,\dots,u_k,S^{m+k}_1(u_{k+1},e))}(\vec{x})
+   \end{array}$$
+
+Con la librería `Aritmetizacion.js` (la del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html)), `Smn(m, u1, …, un, e)` calcula $S^m_n(u_1,\dots,u_n,e)$ como en la demostración, sin ejecutar nada. Con un programa en lugar de su número da el programa $Q_u$, que se puede leer y ejecutar. Aquí, un programa $P$ con $\psi_P^{(2)}(x,u)=u$, y $S^1_1(4,\#(P))$:
+
+~~~~ JS live
+cargar("Aritmetizacion.js")
+const P = goto`
+  [A] IF X2 != 0 GOTO B
+      Z <- Z + 1
+      IF Z != 0 GOTO E
+  [B] X2 <- X2 - 1
+      Y <- Y + 1
+      Z <- Z + 1
+      IF Z != 0 GOTO A
+`
+console.log("a_1 = #(X2 <- X2 + 1) =", numeroInstruccion("X2 <- X2 + 1"))
+const Q = Smn(1, 4, P)
+mostrar(Q)
+console.log("ψ_Q(7) =", Q(7), "  ψ_P(7, 4) =", P(7, 4))
+const e = numero(P), s = Smn(1, 4, e)
+console.log("#(P) tiene", String(e).length, "cifras;  S¹₁(4, #(P)) = #(Q):", s === numero(Q), "  φ_s(7) =", U(7, s))
+~~~~
+
+!!!ejemplo:#ej-composicion Un índice para la composición
+   Existe $c\in\mathcal{PR}$ tal que, para todos $a,b\in\mathbb{N}$, $\varphi_{c(a,b)}=\varphi_a\circ\varphi_b$. Es decir, el índice de la composición se calcula a partir de los índices de las funciones que se componen.
+
+   En efecto, la función $h(x,a,b)\simeq U_1(U_1(x,b),a)\simeq\varphi_a(\varphi_b(x))$ es recursiva, luego existe $e$ tal que $h=\varphi_e^{(3)}$. Basta tomar $c(a,b)=S^1_2(a,b,e)$, pues:
+
+   $$\varphi_{c(a,b)}(x)\simeq\varphi_e^{(3)}(x,a,b)\simeq\varphi_a(\varphi_b(x))$$
+
+## El Teorema de Rice
+
+El problema de la parada dice que no se puede decidir, a partir del programa, si este para sobre una entrada. El Teorema de Rice va mucho más allá: **ninguna** propiedad no trivial de la función que calcula un programa se puede decidir a partir del programa.
+
+En lo que sigue, $f_\emptyset$ denota la función unaria que no está definida en ningún punto ($dom(f_\emptyset)=\emptyset$), que es recursiva: la calcula, por ejemplo, el programa $[A]\ GOTO\ A$.
+
+!!!teorema:#teo-rice de Rice
+   Si $\emptyset\subsetneq\Gamma\subsetneq\mathcal{P}^{(1)}$, entonces $R_\Gamma=\{e\in \mathbb{N}:\ \varphi_e \in \Gamma\} \notin \mathcal{R}_*$.
+
+!!!demo
+   Supongamos que $R_\Gamma\in\mathcal{R}_*$. Distinguimos dos casos:
+
+   *   $f_\emptyset\notin\Gamma$. Como $\Gamma\neq\emptyset$, sea $g\in\Gamma$. Definimos $h:\mathbb{N}^2\dashrightarrow\mathbb{N}$ como:
+
+       $$h(y,x)\simeq\begin{cases} g(y) & \text{si } x\in K\\ \uparrow & \text{si } x\notin K\end{cases}$$
+
+       que es recursiva, pues la calcula el programa:
+
+       $$\begin{array}{l}
+       Z\leftarrow U_1(X_2,X_2)\\
+       Y\leftarrow g(X_1)
+       \end{array}$$
+
+       (la primera instrucción termina si y solo si $\varphi_{x}(x)\downarrow$, es decir, si $x\in K$). Sea $e$ tal que $h=\varphi_e^{(2)}$, y sea $t(x)=S^1_1(x,e)$, que es primitiva recursiva por el [[#teo-smn]]. Entonces $\varphi_{t(x)}(y)\simeq h(y,x)$, y por tanto:
+
+       $$\varphi_{t(x)}=\begin{cases} g\in\Gamma & \text{si } x\in K\\ f_\emptyset\notin\Gamma & \text{si } x\notin K\end{cases}$$
+
+       Luego $x\in K\Leftrightarrow t(x)\in R_\Gamma$, es decir, $\chi_K(x)=\chi_{R_\Gamma}(t(x))$, que sería recursiva por composición. Pero $K$ no es recursivo ([[#teo-k]]): contradicción.
+
+   *   $f_\emptyset\in\Gamma$. Entonces $\Gamma'=\mathcal{P}^{(1)}-\Gamma$ verifica también $\emptyset\subsetneq\Gamma'\subsetneq\mathcal{P}^{(1)}$, y $f_\emptyset\notin\Gamma'$. Además, $R_{\Gamma'}=\mathbb{N}-R_\Gamma$, que sería recursivo (los conjuntos recursivos son cerrados bajo complementario), lo que contradice el caso anterior aplicado a $\Gamma'$.
+
+!!!corolario:#
+   Los siguientes conjuntos no son recursivos:
+   $$\{e:\ \varphi_e \in \mathcal{PR}\},\ \{e:\ \varphi_e \in \mathcal{R}\},\ \{e:\ \text{dom}(\varphi_e)=\emptyset\}$$
+   $$ \{e:\ \text{dom}(\varphi_e) \text{ finito}\},\ \{e:\ \text{dom}(\varphi_e)\text{ cofinito}\}$$
+
+!!!demo
+   Cada uno es $R_\Gamma$ para una clase $\Gamma$ de funciones unarias que no es vacía ni las contiene todas: por ejemplo, la función identidad está en las clases del primero, el segundo y el quinto, y no en las del tercero y el cuarto; y $f_\emptyset$ está en las del tercero y el cuarto, y no en las de los otros tres. Basta aplicar el [[#teo-rice]].
+
+!!!note
+   El Teorema de Rice habla de propiedades de la **función** calculada, no del programa: si $\varphi_a=\varphi_b$, entonces $a\in R_\Gamma\Leftrightarrow b\in R_\Gamma$. Propiedades del programa como «tiene menos de $10$ instrucciones» o «usa la variable $Z_3$» sí son decidibles (basta decodificar el índice).

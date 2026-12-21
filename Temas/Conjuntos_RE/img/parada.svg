@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="370" height="232" viewBox="0 0 370 232">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <polygon points="170,35.0 245.0,75 170,115.0 95.0,75" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="170" y="81" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">¿<tspan font-style="italic">HALT</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">x</tspan>) = 1?</text>
+  <rect x="10.0" y="170" width="120" height="50" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="70" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Para (salida 0)</text>
+  <rect x="210.0" y="170" width="120" height="50" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="270" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Vuelve a [A]</text>
+  <polyline points="115.0,85 70,170" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <polyline points="225.0,85 270,170" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <text x="72" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1d3a5f">No</text>
+  <text x="262" y="128" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1d3a5f">Sí</text>
+  <polyline points="330.0,195.0 355.0,195.0 355.0,75 245.0,75" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+</svg>

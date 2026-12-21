@@ -1,0 +1,273 @@
+{
+ "Temas/Conjuntos_RE/img/Kurt_godel_1926.jpg": {
+  "tipo": "retrato",
+  "origen": "ajena_libre",
+  "autor": "Desconocido (c. 1926)",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Kurt_g%C3%B6del.jpg",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons. Sustituye a kurt_godel.jpg.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_RE/index.html"
+  ],
+  "contexto": [
+   "# Conjuntos Recursivamente Enumerables. Indecidibilidad ![](./img/Kurt_godel_1926.jpg align=\"left\" width=130px) Se presentan en este capítulo los conjuntos recursivamente enumerables, y se estudian los primeros casos de separación entre estos y los conjuntos recursivos por medio del problema de la parada y el Teorema de Rice. ## El Problema de la Parada"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Conjuntos_RE/img/parada.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Conjuntos_RE/img/figuras.jl; sustituye a halting.png.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_RE/index.html"
+  ],
+  "contexto": [
+   "$$[A]\\ IF\\ HALT(x,x)\\ GOTO\\ A$$ ![](./img/parada.svg width=300px) Sea $f\\simeq \\psi_P^{(1)}$. Entonces:"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/Bijection.svg": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Schapel",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Bijection.svg",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons. Sustituye a ovejas2.gif.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "!!!def:# * ![](./img/Bijection.svg align=\"right\" width=150px)Dos conjuntos, $A,B$, diremos que tienen el mismo **cardinal**, si existe una aplicación biyectiva entre ellos. * Un conjunto, $A$, diremos que es **finito**, si existe $n\\in \\mathbb{N}$ de forma que $A$ y $\\{1,2,...,n\\}$ tienen igual cardinal. En este caso se dirá que el cardinal de $A$ es $n$. * Un conjunto se dirá **infinito** cuando "
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/Codomain2.svg": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Nguyen Huu Phuoc (en.wikipedia)",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Codomain2.SVG",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons. Sustituye a domainrangedef.gif.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "Se escribirá $f(a)=b$ para expresar que $(a,b)\\in f$. ![](./img/Codomain2.svg align=\"left\" width=220px)Dada una función $f$ se definen el dominio y el rango de $f$, respectivamente como los conjuntos: $$\\begin{cases} dom(f)&=&\\{a:\\exists b\\ (f(a)=b)\\}\\\\"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/Dominoeffect.png": {
+  "tipo": "ilustracion",
+  "origen": "ajena_libre",
+  "autor": "Pokipsy76",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Dominoeffect.png",
+  "licencia": "CC BY-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons (GFDL / CC BY-SA 3.0). Sustituye a induction.png.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "### Principio de Inducción Débil ![](./img/Dominoeffect.png align=\"right\" width=220px)Dado $P$, predicado sobre los números naturales, si se verifica: 1. $P(0)$ (es decir, $0$ verifica el predicado), y además"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/LampFlowchart-es.svg": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Booyabazooka y Wapcaplet; traducción de Huhsunqu",
+  "fuente": "https://commons.wikimedia.org/wiki/File:LampFlowchart-es.svg",
+  "licencia": "CC BY-SA 3.0",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons. Sustituye a algoritmo.jpg.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "!!!note ![](./img/LampFlowchart-es.svg align=\"right\" width=170px)Tenemos que: * Un algoritmo debe proporcionar, a partir de un dato de entrada $x$, un resultado mediante un procedimiento totalmente mecánico, que pueda ser llevado a cabo por un ordenador. * Un algoritmo debe poder representarse a partir de una cadena finita de caracteres en un alfabeto finito."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/Venn0001.svg": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Watchduck",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Venn0001.svg",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons (PD-ineligible).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "| $A\\cup B$ | $A\\cap B$ | $A-B$ | |:---:|:---:|:---:| | ![](./img/Venn0111.svg width=170px) | ![](./img/Venn0001.svg width=170px) | ![](./img/Venn0100.svg width=170px) | Si $A\\subseteq C$, al conjunto $C-A$ se le denomina complementario de $A$ en $C$. Habitualmente, cuando esté claro con qué conjunto $C$ estemos trabajando (por ejemplo, si hablamos de números naturales) lo notaremos abreviadamente"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/Venn0100.svg": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Watchduck",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Venn0100.svg",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons (PD-ineligible).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "| $A\\cup B$ | $A\\cap B$ | $A-B$ | |:---:|:---:|:---:| | ![](./img/Venn0111.svg width=170px) | ![](./img/Venn0001.svg width=170px) | ![](./img/Venn0100.svg width=170px) | Si $A\\subseteq C$, al conjunto $C-A$ se le denomina complementario de $A$ en $C$. Habitualmente, cuando esté claro con qué conjunto $C$ estemos trabajando (por ejemplo, si hablamos de números naturales) lo notaremos abreviadamente"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/Venn0111.svg": {
+  "tipo": "diagrama",
+  "origen": "ajena_libre",
+  "autor": "Watchduck",
+  "fuente": "https://commons.wikimedia.org/wiki/File:Venn0111.svg",
+  "licencia": "Dominio público",
+  "accion": "atribuir",
+  "nota": "Wikimedia Commons (PD-ineligible). Sustituye a set-operations-illustrated-with-venn-diagrams.png.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "| $A\\cup B$ | $A\\cap B$ | $A-B$ | |:---:|:---:|:---:| | ![](./img/Venn0111.svg width=170px) | ![](./img/Venn0001.svg width=170px) | ![](./img/Venn0100.svg width=170px) | Si $A\\subseteq C$, al conjunto $C-A$ se le denomina complementario de $A$ en $C$. Habitualmente, cuando esté claro con qué conjunto $C$ estemos trabajando (por ejemplo, si hablamos de números naturales) lo notaremos abreviadamente"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/cantor.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Preliminares/img/figuras.jl, con la misma J(x, y) que el texto; sustituye a countingrationals.png (y a Pairing_natural.svg de Commons, que numeraba con x e y cambiadas).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "* $\\mathbb{N}, \\mathbb{Z} , \\mathbb{N}^2$ y $\\mathbb{Q}$ tienen el mismo cardinal, es decir, todos ellos son numerables. Una función biyectiva que _numera_ $\\mathbb{N}^2$ es la llamada función $J$ de Cantor, que tiene la expresión: $$J(x,y)=\\frac{(x+y)(x+y+1)}{2}+x$$ ![](./img/cantor.svg width=300px) * $\\mathcal{P}(\\mathbb{N})$ no es numerable, en consecuencia, $\\mathbb{R}$ no es numerable, es dec"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/composicion.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Preliminares/img/figuras.jl; sustituye a composicion_funciones.gif.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "Si $f:A\\to B$, $g:B\\to C$ son dos aplicaciones, definimos la composición de $f$ y $g$, $g\\circ f: A\\to C$, por: $(g\\circ f)(x)=g(f(x))$. ![](./img/composicion.svg width=60%) !!!ejemplo:#"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/producto_cartesiano.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Preliminares/img/figuras.jl; sustituye a 1200px-cartesian_product_qtl1.svg.png.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "A diferencia de los conjuntos unitarios (con un solo elemento), que verifican $a\\neq\\{a\\}$, en las tuplas identificamos los objetos con las $1$-tuplas, así: $a=(a)$ ![](./img/producto_cartesiano.svg align=\"right\" width=220px)Si $A_1,...,A_n$ son conjuntos, definimos el producto cartesiano de $A_1,...,A_n$ como el conjunto de $n$-tuplas siguiente: $$A_1\\times ...\\times A_n=\\{(a_1,...,a_n): a_i\\in A"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/tipos_de_funciones.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Preliminares/img/figuras.jl; sustituye a function-mapping.gif.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "3. **Biyectiva:** Si es inyectiva y sobreyectiva. ![](./img/tipos_de_funciones.svg width=85%) Si $f:A\\to B$, diremos que $A$ es cerrado bajo $f$ si $rang(f)\\subseteq A$."
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "img/portada.jpg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/imagenes/portada/ (plantilla del sistema)",
+  "licencia": "",
+  "accion": "mantener",
+  "revisado": true,
+  "paginas": [],
+  "contexto": [],
+  "nota": "Portada de la ficha del libro en el portal (300×400, la que se publica). Se rehace con: node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada.jpg \"siglas=TC&l1=Teor%C3%ADa%20de%20la&l2=Computabilidad&l3=&autor=Fernando%20Sancho%20Caparrini&anio=Anno%20MMXXVI\" 300"
+ },
+ "img/portada_original.png": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/imagenes/portada/ (plantilla del sistema)",
+  "licencia": "",
+  "accion": "mantener",
+  "revisado": true,
+  "paginas": [],
+  "contexto": [],
+  "nota": "Original (900×1200) de la portada: se guarda sin publicar ([web] excluir). Se rehace con: node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada_original.png \"siglas=TC&l1=Teor%C3%ADa%20de%20la&l2=Computabilidad&l3=&autor=Fernando%20Sancho%20Caparrini&anio=Anno%20MMXXVI\""
+ }
+}

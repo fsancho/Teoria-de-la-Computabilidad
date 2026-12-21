@@ -1,0 +1,41 @@
+# CITATION.cff — cómo citar este códice. Lo escribe «Aplicar la configuración del códice»
+# (herramientas/configuracion/aplicar.jl) desde libro.toml: no se edita a mano.
+cff-version: 1.2.0
+message: "Si usas este códice, cítalo así."
+type: software
+title: "Teoría de la Computabilidad"
+authors:
+  - family-names: "Sancho Caparrini"
+    given-names: "Fernando"
+    affiliation: "Universidad de Sevilla"
+version: "2026"
+url: "https://fsancho.github.io/Teoria-de-la-Computabilidad/"
+license:
+  - "CC-BY-NC-SA-4.0"
+  - "MIT"
+keywords:
+  - "computabilidad"
+  - "teoría de la recursión"
+  - "lenguaje GOTO"
+  - "funciones recursivas"
+  - "funciones primitivas recursivas"
+  - "números de Gödel"
+  - "forma normal de Kleene"
+  - "problema de la parada"
+  - "conjuntos recursivamente enumerables"
+  - "teorema de Rice"
+  - "teorema S-m-n"
+  - "JavaScript"
+abstract: "Programas GOTO, funciones recursivas e indecidibilidad"
+preferred-citation:
+  type: book
+  title: "Teoría de la Computabilidad"
+  authors:
+    - family-names: "Sancho Caparrini"
+      given-names: "Fernando"
+      affiliation: "Universidad de Sevilla"
+  year: 2026
+  edition: "2026"
+  url: "https://fsancho.github.io/Teoria-de-la-Computabilidad/"
+  languages:
+    - "es"

@@ -1,0 +1,444 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+
+# Programas y Funciones Computables
+
+Como ya comentamos en el capítulo anterior, para abordar cuestiones acerca de la computabilidad necesitamos elegir un _modelo de computación_, que nos permita precisar lo que entendemos por _procedimiento efectivo_ o _algoritmo_. De esta forma, los algoritmos estarán bien definidos y, por tanto, serán susceptibles de ser estudiados en Matemáticas como cualquier otra teoría. En general, la expresión formal de un algoritmo en un modelo concreto se denomina _programa_, si el modelo está basado en un _lenguaje de programación_, o _máquina_, si el modelo es una representación formal orientada a un tipo especial de procedimiento mecánico, en el que se hace referencia explícita a la gestión de la memoria de trabajo donde se almacenan datos.
+
+## El lenguaje de programación GOTO
+
+En esta sección introducimos el lenguaje GOTO, que proporciona el modelo de computación con el que trabajaremos durante el curso. Está diseñado para manejar números naturales. En una primera aproximación podemos decir que este lenguaje consta de:
+
+!!!def:# El lenguaje GOTO
+   *   **Variables**:
+       *   (a) Variables de entrada: $X\equiv X_1, X_2,...,X_n,...$
+       *   (b) Variables locales: $Z\equiv Z_1,Z_2,...,Z_n,...$
+       *   (c) Una variable de salida: $Y$
+   *   **Etiquetas**: $A\equiv A_1,B\equiv B_1,C\equiv C_1,D\equiv D_1,E\equiv E_1,A_2,B_2,C_2,D_2,E_2,...$
+   *   **Instrucciones**: (Con o sin etiquetar)
+       *   (a) Incremento: $V \leftarrow V + 1$
+       *   (b) Decremento: $V \leftarrow V - 1$
+       *   (c) Condicional: $IF\ V \neq 0\ GOTO\ L$
+       *   (d) $V\leftarrow V$
+
+!!!def:# Programas GOTO
+   Un programa de GOTO es una sucesión finita de instrucciones con o sin etiquetas. Cada instrucción se interpretará como una cierta operación básica del siguiente modo: Las instrucciones de un programa se interpretan secuencialmente salvo que alguna instrucción condicional cambie esto. Precisando:
+   
+   *   Cada variable usada por el programa almacena un número natural (inicialmente $0$, salvo para las variables de entrada).
+   *   Las instrucciones actúan como sigue:
+       *   $V \leftarrow V + 1$: incrementa en $1$ el valor de $V$.
+       *   $V \leftarrow V - 1$: resta $1$ al valor de $V$ si es distinto de $0$, y deja dicho valor igual si es $0$.
+       *   $IF\ V \neq 0\ GOTO\ L$:
+           *   Si $V \neq 0$ se ejecuta la primera instrucción etiquetada por $L$ (si no existe tal instrucción, el programa para);
+           *   si $V = 0$, se ejecuta la siguiente instrucción.
+       *   $V\leftarrow V$: No tiene ningún efecto.
+
+Un programa permite calcular una función dando a las variables de entrada, $X_1,...,X_k$ unos valores iniciales $n_1,...,n_k$ y ejecutando el programa. Si se para (porque no hay próxima instrucción o una instrucción condicional nos envía a una etiqueta que no aparece en el programa etiquetando una instrucción) el valor de la función es el valor de la variable de salida $Y$.
+
+### Ejemplos
+Veamos unos ejemplos de programas en este lenguaje, junto a las funciones que calculan:
+
+!!!ejemplo:#ej-copia
+   Sea $P$ el programa
+   ```none
+   [A] X <- X - 1
+       Y <- Y + 1
+       IF X != 0 GOTO A
+   ```
+   Entonces $P(n)=\begin{cases}
+   1& \text{si }n=0\text{,}\\
+   n& \text{si }n \neq 0
+   \end{cases}$; es decir, este programa _copia_ el valor de $X$ en $Y$, si el valor no es $0$.
+
+!!!ejemplo:#ej-identidad
+   Veamos ahora un programa que calcula la función identidad sobre $\mathbb{N}$, es decir $P(n)=n$
+   ```none
+       IF X != 0 GOTO B
+       Z <- Z + 1
+       IF Z != 0 GOTO E
+   [B] X <- X - 1
+       Y <- Y + 1
+       IF X != 0 GOTO B
+   ```
+   En este programa se ha utilizado un bloque de instrucciones del tipo
+   ```none
+   Z <- Z + 1
+   IF Z != 0 GOTO L
+   ```
+   cuya ejecución es equivalente a ir incondicionalmente a la etiqueta $L$. Para simplificar la escritura de los programas, este bloque lo abreviaremos como $GOTO\ L$. Pero debe resaltarse que no hemos añadido ninguna instrucción nueva al lenguaje, sino que es una simple abreviatura de un par de líneas a las que sustituye, es lo que llamamos una _macro_. Más adelante comentaremos cómo se pueden introducir estas macros en los programas, por ahora todo lo que necesitamos para poder sustituir una macro por su valor real es utilizar en ella variables de trabajo que no ocurran en ninguna otra instrucción del programa en el que se encuentre. Así, si en un programa ya se utilizara la variable $Z$, bastaría considerar un bloque $GOTO\ L$ del tipo:
+   ```none
+   Zk <- Zk + 1
+   IF Zk != 0 GOTO L
+   ```
+   donde la variable $Z_k$ no se está utilizando.
+
+!!!ejemplo:#ej-anular
+   Damos a continuación un conjunto de líneas en el lenguaje GOTO que nos permite _asignar_ a una variable el valor nulo. Si $V$ es la variable que queremos anular, entonces
+   ```none
+   [A] V <- V - 1
+       IF V != 0 GOTO A
+   ```
+   es un bloque que, insertado convenientemente en un programa (es decir, sustituyendo $V$ por la variable que queremos anular, y $A$ por una etiqueta que no se esté utilizando en dicho programa), produce el efecto de anular la variable. Este bloque de instrucciones lo abreviaremos por $V\leftarrow 0$.
+
+!!!ejemplo:#ej-asignacion
+   El programa dado en el [[#ej-identidad]], en principio, podría ser interpretado por una asignación de una variable en otra. Sin embargo, este programa destruye el valor de la variable $X$, y por tanto su acción no sería la deseada de asignar solamente el valor de $X$ al de $Y$. Para obtener un programa que realice la asignación, seguiremos dos pasos, uno primero en que el valor de $X$ se copia en dos variables, $Y$ y $Z$, y se pierde el de $X$, y un segundo paso en el que se copia el valor de $Z$ en $X$, perdiéndose el de $Z$; el resultado final es que $X$ mantiene su valor, e $Y$ (la variable de salida) toma el valor de $X$.
+   ```none
+   [A] IF X != 0 GOTO B
+       GOTO C
+   [B] X <- X - 1
+       Y <- Y + 1
+       Z <- Z + 1
+       GOTO A
+   [C] IF Z != 0 GOTO D
+       GOTO E
+   [D] Z <- Z - 1
+       X <- X + 1
+       GOTO C
+   ```
+   De esta forma, podemos hablar de la asignación: $V \leftarrow V'$, cuyo bloque correspondiente sería el programa anterior sustituyendo $X$ por $V'$, $Y$ por $V$ y teniendo cuidado con las variables auxiliares y las etiquetas para que no aparezcan en el programa en que usamos la macro.
+
+!!!ejemplo:#ej-suma
+   La función suma:
+   ```none
+       Y <- X1
+       Z <- X2
+   [B] IF Z != 0 GOTO A
+       GOTO E
+   [A] Z <- Z - 1
+       Y <- Y + 1
+       GOTO B
+   ```
+   Considerándola como macro, la notaremos como
+
+   $$V\leftarrow V_1+V_2$$
+
+!!!ejemplo:#ej-producto
+   A partir de la función anterior es fácil definir la función producto como:
+   ```none
+       Z2 <- X2
+   [B] IF Z2 != 0 GOTO A
+       GOTO E
+   [A] Z2 <- Z2 - 1
+       Z1 <- X1 + Y
+       Y <- Z1
+       GOTO B
+   ```
+   Al programa anterior, considerándolo como macro, lo notaremos:
+
+   $$V\leftarrow V_1 \cdot V_2$$
+
+   Como ejemplo, veamos cómo quedaría este programa si no hubiéramos usado la abreviatura (macro) de la suma. Obsérvese cómo ha habido que renombrar las variables y las etiquetas para que no coincidan con las que ya existen en las restantes líneas del programa:
+   ```none
+        Z2 <- X2
+   [B]  IF Z2 != 0 GOTO A
+        GOTO E
+   [A]  Z2 <- Z2 - 1
+        Z1 <- X1
+        Z3 <- Y
+   [B2] IF Z3 != 0 GOTO A2
+        GOTO E2
+   [A2] Z3 <- Z3 - 1
+        Z1 <- Z1 + 1
+        GOTO B2
+   [E2] Y <- Z1
+        GOTO B
+   ```
+   Evidentemente, el programa anterior se podría seguir expandiendo, sustituyendo las asignaciones por bloques que realicen esa operación (que ya hemos visto), y las ramificaciones incondicionales por el bloque correspondiente (teniendo cuidado siempre con las variables y etiquetas que se usen en la *expansión*).
+
+Estos programas se pueden escribir y ejecutar aquí mismo, tal cual. El primer bloque carga el intérprete de GOTO del libro (`Goto.js`); un programa se escribe entre comillas invertidas, tras `goto`, con la notación de este capítulo (vale `<-` o `←`, y `!=` o `≠`), y es a la vez la función que calcula: `suma(3, 4)` es el valor de su variable de salida cuando empieza con $X_1=3$ y $X_2=4$. Cambia el programa o las entradas, y vuelve a ejecutarlo.
+
+~~~~ JS live
+cargar("Goto.js")
+const suma = goto`
+    Y <- X1
+    Z <- X2
+[B] IF Z != 0 GOTO A
+    GOTO E
+[A] Z <- Z - 1
+    Y <- Y + 1
+    GOTO B
+`
+suma(3, 4)
+~~~~
+
+Líneas como `Y <- X1`, `GOTO E` o `Z1 <- X1 + Y` son macros: antes de ejecutar un programa, el intérprete las sustituye por instrucciones del lenguaje, como veremos en la sección de Macros, así que lo que de verdad se ejecuta es bastante más largo:
+
+~~~~ JS live
+const producto = goto`
+    Z2 <- X2
+[B] IF Z2 != 0 GOTO A
+    GOTO E
+[A] Z2 <- Z2 - 1
+    Z1 <- X1 + Y
+    Y <- Z1
+    GOTO B
+`
+console.log("producto(6, 7) =", producto(6, 7))
+console.log("instrucciones escritas:", longitud(producto), "· sin macros:", longitud(expandir(producto)))
+~~~~
+
+## Sintaxis de GOTO
+
+Demos ahora la definición formal del lenguaje GOTO.
+
+!!!def:#
+   El lenguaje GOTO consta de:
+   
+   *   Un símbolo que denominaremos _variable de salida_, y que denotaremos por $Y$, y dos conjuntos numerables de símbolos: $\{X_1,...,X_n,...\},\ \ \{Z_1,...,Z_n,...\}$ que denominaremos, respectivamente, _variables de entrada_ y _variables de trabajo o auxiliares_.
+   *   Un conjunto de símbolos, también numerable, distinto de los anteriores, y que denominaremos _etiquetas_: $\{A_1,B_1,C_1,D_1,E_1,A_2,...,E_2,...\}$
+   *   Para cada variable de GOTO, $V$, y etiqueta, $L$, las siguientes expresiones son instrucciones:
+       *   $V \leftarrow V + 1$
+       *   $V \leftarrow V - 1$
+       *   $V\leftarrow V$
+       *   $IF\ V \neq 0 \ GOTO\ L$
+   *   Si $K$ es una etiqueta, e $I$ es una de las instrucciones anteriores, entonces la siguiente expresión es una instrucción:
+       *   $[K]\ I$
+
+!!!def:#
+   Un programa de GOTO es una sucesión finita de instrucciones con o sin etiquetas. Es decir, un programa, $P$, es una sucesión $I_1,...,I_k$, donde $I_j \in Ins$. Al número $k$ se le denomina la _longitud_ de $P$.
+
+!!!note
+   Tenemos que:
+   *   Como única salvedad, prohibiremos que la última instrucción de $P$ sea la instrucción $Y\leftarrow Y$ sin etiqueta, por motivos que veremos en temas posteriores. De hecho, debido a su interpretación (no tiene efecto), una instrucción de este tipo al final de un programa puede ser eliminada sin alterar el comportamiento de éste.
+   *   Un caso límite de programa es el programa vacío, es decir, el programa sin instrucciones, que se considera de longitud $0$.
+
+!!!def:#
+   Para cada instrucción, $I$, de un programa, $P$, definimos $var(I)$ como:
+   
+   $$var(I)=V \text{ si } I\ \in \{V\leftarrow V,\ V\leftarrow V + 1,\ V \leftarrow V - 1,\ IF\ V \neq 0 \ GOTO \ L\}$$
+   
+   El conjunto de variables del programa $P=I_1,...,I_k$ es:
+   
+   $$var(P)=\{var(I_j):\ j=1,...,k\}$$
+
+!!!def:#
+   Dado un programa, $P$, de GOTO, un estado de $P$ es un conjunto finito, $\sigma$, de pares ordenados, $\sigma \subseteq Var\times \mathbb{N}$, tal que para cada variable $V\in var(P)$ existe un único par $(V,m)\in \sigma$.
+
+Esencialmente, $\sigma$ se puede ver como una función $\sigma:Var \dashrightarrow \mathbb{N}$, con $var(P)\subseteq dom(\sigma)$. Como es habitual cuando tratamos con funciones, denotaremos por $\sigma(V)$ al único número natural tal que $(V,\sigma(V))\in \sigma$, y diremos que es el valor de $V$ en $\sigma$.
+
+Una forma de representar habitualmente los estados de un programa es como un conjunto finito de ecuaciones de la forma $V=m$.
+
+!!!ejemplo:#
+   Si $P$ es el programa del [[#ej-identidad]], entonces $\{X=5,\ Y=7,\ Z=3\}$ es un estado de $P$ (aunque nunca se llegue a alcanzar), $\{X=5,\ Y=3,\ Z=3\}$ es otro estado; sin embargo, $\{X=5,\ Z=3\}$ y $\{X=5,\ X=3,\ Z=2,\ Y=0\}$ no son estados de $P$.
+
+!!!def:#
+   Dado un programa, $P$, de longitud $n$, una descripción instantánea de $P$ es un par $(i,\sigma)$, donde $\sigma$ es un estado de $P$, y $1\leq i \leq n+1$.
+   
+   Si $i=n+1$ diremos que $(i,\sigma)$ es terminal.
+   
+   Si $V \in var(P)$, el valor de $V$ en la descripción instantánea $s=(i,\sigma)$ es $\sigma(V)$, y se denota por $s(V)$.
+
+!!!def:#
+   Sea $P=I_1,...,I_n$ un programa en GOTO. Dada una descripción instantánea no terminal, $s=(i,\sigma)$, definimos el sucesor de $s$ como la descripción instantánea $(j,\tau)$ dada como:
+   
+   *   Caso 1: Si $I_i$ es $V\leftarrow V$, entonces $j=i+1$, y $\tau=\sigma$.
+   *   Caso 2: Si $I_i$ es $V\leftarrow V + 1$ entonces $j=i+1$ y $\tau(W)=\begin{cases} \sigma(V)+1& \text{si } W=V\\ \sigma(W) & \text{si } W \neq V\end{cases}$
+   *   Caso 3: Si $I_i$ es $V\leftarrow V - 1$, entonces $j=i+1$ y $\tau(W)=\begin{cases} \sigma(W) & \text{si }W \neq V\\ 0 & \text{si } \sigma(V)=0\\ \sigma(V)-1 & \text{si } \sigma(V)\neq 0\end{cases}$.
+   *   Caso 4: Si $I_i$ es $IF\ V\neq 0\ GOTO\ L$, entonces $\tau=\sigma$ y 
+       *   Si $\sigma(V)=0$ entonces $j=i+1$.
+       *   Si $\sigma(V)\neq 0$ y existe una instrucción de $P$ con la etiqueta $L$, entonces $j=\min\{l:\ I_l\text{ tiene }L\text{ como etiqueta}\}$
+       *   En otro caso $j=n+1$.
+   
+   Para instrucciones etiquetadas la definición es la misma.
+
+!!!def:#
+   Una computación de un programa $P$ es una sucesión finita $s_1,...,s_k$ de descripciones instantáneas tal que:
+   
+   *   Para cada $i=1,...,k-1$, $s_{i+1}$ es el sucesor de $s_i$.
+   *   $s_k$ es una descripción instantánea terminal.
+   *   $s_1=(1,\sigma)$, donde $\sigma$ es un estado de $P$.
+
+!!!ejemplo:#
+   Para el programa del [[#ej-identidad]], si tomamos $s_1=(1,\{X=3,\ Y=0 ,\ Z=0\})$, la computación que se obtiene es:
+   ```none
+       IF X != 0 GOTO B
+       Z <- Z + 1
+       IF Z != 0 GOTO E
+   [B] X <- X - 1
+       Y <- Y + 1
+       IF X != 0 GOTO B
+   ```
+   $$\begin{array}{l}
+   s_1=(1,\{X=3,\ Y=0,\ Z=0\})\\
+   s_2=(4,\{X=3,\ Y=0,\ Z=0\})\\
+   s_3=(5,\{X=2,\ Y=0,\ Z=0\})\\
+   s_4=(6,\{X=2,\ Y=1,\ Z=0\})\\
+   s_5=(4,\{X=2,\ Y=1,\ Z=0\})\\
+   s_6=(5,\{X=1,\ Y=1,\ Z=0\})\\
+   s_7=(6,\{X=1,\ Y=2,\ Z=0\})\\
+   s_8=(4,\{X=1,\ Y=2,\ Z=0\})\\
+   s_9=(5,\{X=0,\ Y=2,\ Z=0\})\\
+   s_{10}=(6,\{X=0,\ Y=3,\ Z=0\})\\
+   s_{11}=(7,\{X=0,\ Y=3,\ Z=0\})\end{array}$$
+
+El intérprete escribe esta misma computación, con la instrucción que se ejecuta en cada paso:
+
+~~~~ JS live
+const identidad = goto`
+    IF X != 0 GOTO B
+    Z <- Z + 1
+    IF Z != 0 GOTO E
+[B] X <- X - 1
+    Y <- Y + 1
+    IF X != 0 GOTO B
+`
+traza(identidad, 3)
+~~~~
+
+Lo que no puede hacer el intérprete es saber si un programa va a parar (veremos más adelante que ningún programa puede saberlo). Si tras diez millones de pasos (`limiteDePasos()`) no ha parado, lo dice y se detiene:
+
+~~~~ JS live
+const bucle = goto`[A] GOTO A`
+try { bucle() } catch (e) { console.log(e.message) }
+~~~~
+
+!!!def:#
+   Dado un programa $P$, y $k\geq 1$, $P$ define una función $\psi_P^{(k)}: \mathbb{N}^k \dashrightarrow \mathbb{N}$ como sigue:
+   
+   Dado $(n_1,...,n_k) \in \mathbb{N}^k$, sea $\sigma$ el estado de $P$ definido por:
+   
+   *   $\sigma(X_i)=n_i,\ 1\leq i \leq k$.
+   *   $\sigma(Y)=0$.
+   *   $\sigma(V)=0,\ \forall\ V\in var(P),\ V \neq X_i\ (i=1,...,k)$.
+   
+   Sea $s_1=(1,\sigma)$. Distinguimos dos casos:
+   
+   *   Caso 1: Existe una computación $s_1,...,s_r$ de $P$. Entonces $\psi_P^{(k)}(n_1,...,n_k) \downarrow$ y $\psi_P^{(k)}(n_1,...,n_k)=s_r(Y)$.
+   *   Caso 2: No existe una computación de $P$ cuya descripción instantánea inicial sea $s_1$. Entonces $\psi_P^{(k)}(n_1,...,n_k) \uparrow$.
+   
+   $\psi_P^{(k)}$ es la función $k$-aria calculada por el programa $P$.
+
+!!!def:#
+   Diremos que una función $f:\mathbb{N}^k \dashrightarrow \mathbb{N}$ es GOTO-computable si existe un programa $P$ de GOTO tal que $\psi_P^{(k)}=f$, es decir, $\forall \vec{x} \in \mathbb{N}^k,\ f(\vec{x})\simeq \psi_P^{(k)}(\vec{x})$
+
+## Macros
+
+Sea $P$ un programa de GOTO que calcula una función $f:\mathbb{N}^n \dashrightarrow \mathbb{N}$. Podemos suponer que $var(P)=\{Y,X_1,...,X_n,Z_1,...,Z_k\}$ y que todas las etiquetas que aparecen en $P$ son $E,A_1,...,A_r$. Cumpliéndose además que para cada instrucción de la forma $IF\ V\neq 0\ GOTO\ A_i$ existe otra instrucción en $P$ etiquetada por $A_i$. (En caso de que $P$ no verificase estas condiciones podemos conseguir otro programa $P'$ a partir de él sustituyendo convenientemente las etiquetas que aparecen en $P$ y trabajaríamos con este nuevo programa $P'$, que calcula la misma función).
+
+Escribiremos este programa como $P=P(Y;X_1,...,X_n,Z_1,...,Z_k;E,A_1,...,A_r)$, para cada $m$ sea
+
+$$Q_m=P(Z_m;Z_{m+1},...,Z_{m+n},Z_{m+n+1},...,Z_{m+n+k};E_m,A_{m+1},...,A_{m+r})$$
+
+el programa obtenido sustituyendo convenientemente variables y etiquetas.
+
+Ahora podemos definir el siguiente procedimiento para la expansión de la macro:
+
+$$W \leftarrow f(V_1,...,V_n)$$
+
+(donde $W,V_1,...,V_n$ son variables distintas entre sí).
+
+Cuando aparece la macro anterior en un programa, deberá sustituirse por:
+```none
+      Z_m <- 0
+      Z_{m+1} <- V1
+      ...
+      Z_{m+n} <- Vn
+      Z_{m+n+1} <- 0
+      ...
+      Z_{m+n+k} <- 0
+      Q_m
+[E_m] W <- Z_m
+```
+
+siendo $m \in \mathbb{N}$ tal que no existe $j\geq m$ tal que $X_j$ o $Z_j$ esté entre las variables del programa en que estamos realizando la expansión de la macro, ni $A_j$ entre las etiquetas.
+
+!!!note
+   Tenemos que:
+   *   La expansión anterior evidentemente no es válida para el caso en que la macro sea la de asignación, en cuyo caso habrá que usar la vista en el [[#ej-asignacion]], teniendo presente las observaciones hechas con respecto al uso de las etiquetas y variables auxiliares.
+   *   La expansión de macros debe llevarse a cabo de modo que cada vez solo se realice sobre una macro.
+   *   Las variables de la macro $W\leftarrow f(V_1,...,V_n)$ son distintas entre sí. Es peligroso identificar variables.
+   *   Por ejemplo, el siguiente programa, que usa la macro de asignación, calcula la función $f(x)=2x+1$:
+       ```none
+            Z <- X
+            Y <- Y + 1
+       [A1] IF Z != 0 GOTO A2
+            GOTO E
+       [A2] Y <- Y + 1
+            Y <- Y + 1
+            Z <- Z - 1
+            GOTO A1
+       ```
+       y esta es su expansión (la de la asignación $Z\leftarrow X$):
+       ```none
+       [A3] IF X != 0 GOTO B1
+            GOTO C1
+       [B1] X <- X - 1
+            Z <- Z + 1
+            Z2 <- Z2 + 1
+            GOTO A3
+       [C1] IF Z2 != 0 GOTO D1
+            GOTO E2
+       [D1] Z2 <- Z2 - 1
+            X <- X + 1
+            GOTO C1
+       [E2] Y <- Y + 1
+       [A1] IF Z != 0 GOTO A2
+            GOTO E
+       [A2] Y <- Y + 1
+            Y <- Y + 1
+            Z <- Z - 1
+            GOTO A1
+       ```
+
+El intérprete expande las macros así, de una en una: `expandirUna` sustituye la primera, y `expandir`, todas. Compara con la expansión anterior: las variables y etiquetas nuevas pueden llevar otros índices, y la asignación pone antes a $0$ la variable de destino (aquí ya lo estaba, pero dentro de un bucle podría no estarlo).
+
+~~~~ JS live
+const dobleMasUno = goto`
+     Z <- X
+     Y <- Y + 1
+[A1] IF Z != 0 GOTO A2
+     GOTO E
+[A2] Y <- Y + 1
+     Y <- Y + 1
+     Z <- Z - 1
+     GOTO A1
+`
+mostrar(expandirUna(dobleMasUno))
+dobleMasUno(5)
+~~~~
+
+Un programa de un bloque anterior se usa como macro por su nombre, $W\leftarrow f(V_1,\dots,V_n)$, y se expande como se ha descrito arriba:
+
+~~~~ JS live
+const triple = goto`
+    Z <- suma(X, X)
+    Y <- suma(Z, X)
+`
+triple(5)
+~~~~
+
+Si $p(x_1,...,x_n)$ es un predicado GOTO-computable podemos considerar la macro:
+
+$$IF\ p(V_1,\dots,V_n)\ GOTO\ L$$
+
+que se expande en:
+```none
+W <- p(V1,...,Vn)
+IF W != 0 GOTO L
+```
+
+!!!ejercicio:# La resta acotada
+   Escribe un programa de GOTO que calcule la resta acotada, $x ∸ y$, que vale $x-y$ si $x\geq y$, y $0$ en otro caso. Puedes usar las macros de este capítulo (también `IF V = 0 GOTO L`).
+
+   ~~~~ JS live ejercicio
+   const resta = goto`
+       # tu programa: al acabar, Y = X1 ∸ X2
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   resta(7, 3) === 4
+   resta(3, 7) === 0                 // si y > x, 0
+   resta(5, 0) === 5                 // restar 0
+   resta(4, 4) === 0                 // iguales
+   ~~~~
+
+   ~~~~ JS solucion
+   const resta = goto`
+       Y <- X1
+       Z <- X2
+   [A] IF Z = 0 GOTO E
+       Y <- Y - 1
+       Z <- Z - 1
+       GOTO A
+   `
+   ~~~~

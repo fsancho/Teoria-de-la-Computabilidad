@@ -1,0 +1,45 @@
+{
+ "partes": [
+  {
+   "titulo": "Introducción",
+   "banda": true,
+   "capitulos": [
+    {
+     "carpeta": "Introduccion",
+     "titulo": "Introducción",
+     "descripcion": "Qué estudia la Teoría de la Computabilidad, de dónde surge (Tietze, Hilbert, el Entscheidungsproblem) y la tesis de Church-Turing; el camino de este libro.",
+     "numerado": false
+    }
+   ]
+  },
+  {
+   "titulo": "Capítulos",
+   "capitulos": [
+    {
+     "carpeta": "Preliminares",
+     "titulo": "Preliminares",
+     "descripcion": "Conjuntos, tuplas, funciones parciales, predicados y cuantificadores, cadenas, métodos de demostración, cardinalidad y una primera idea de algoritmo.",
+     "numerado": true
+    },
+    {
+     "carpeta": "Programas",
+     "titulo": "Programas y Funciones Computables",
+     "descripcion": "El lenguaje GOTO como modelo de cómputo: sintaxis, semántica por descripciones instantáneas, funciones GOTO-computables y macros.",
+     "numerado": true
+    },
+    {
+     "carpeta": "Funciones_Recursivas",
+     "titulo": "Funciones Recursivas",
+     "descripcion": "Composición, recursión primitiva y minimización; predicados recursivos, números de Gödel, aritmetización de programas y el teorema de la forma normal.",
+     "numerado": true
+    },
+    {
+     "carpeta": "Conjuntos_RE",
+     "titulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+     "descripcion": "El problema de la parada, los conjuntos recursivamente enumerables y sus caracterizaciones, el teorema de parametrización (S-m-n) y el teorema de Rice.",
+     "numerado": true
+    }
+   ]
+  }
+ ]
+}

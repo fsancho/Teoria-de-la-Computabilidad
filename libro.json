@@ -1,0 +1,100 @@
+{
+ "titulo": "Teoría de la Computabilidad",
+ "autor": "Fernando Sancho Caparrini",
+ "descripcion": "Programas GOTO, funciones recursivas e indecidibilidad",
+ "licencia": {
+  "textos": "CC BY-NC-SA 4.0",
+  "codigo": "MIT",
+  "detalles": "LICENCIA.md"
+ },
+ "edicion": "2026",
+ "web": "https://fsancho.github.io/Teoria-de-la-Computabilidad/",
+ "generado": "2026-12-21",
+ "idioma": "es",
+ "portal": {
+  "area": [
+   "Informática",
+   "Matemáticas"
+  ],
+  "palabras": [
+   "computabilidad",
+   "teoría de la recursión",
+   "lenguaje GOTO",
+   "funciones recursivas",
+   "funciones primitivas recursivas",
+   "números de Gödel",
+   "forma normal de Kleene",
+   "problema de la parada",
+   "conjuntos recursivamente enumerables",
+   "teorema de Rice",
+   "teorema S-m-n",
+   "JavaScript"
+  ],
+  "portada": "img/portada.jpg"
+ },
+ "cifras": {
+  "capitulos": 5,
+  "conceptos": 66,
+  "bloques_ejecutables": 22,
+  "practicas": 0,
+  "imagenes": 15
+ },
+ "bloques": [
+  {
+   "id": "introduccion",
+   "titulo": "Introducción"
+  },
+  {
+   "id": "capitulos",
+   "titulo": "Capítulos"
+  }
+ ],
+ "unidades": [
+  {
+   "id": "introduccion",
+   "titulo": "Introducción",
+   "bloque": "introduccion",
+   "numero": "",
+   "pagina": "Temas/Introduccion/index.html",
+   "descripcion": "Qué estudia la Teoría de la Computabilidad, de dónde surge (Tietze, Hilbert, el Entscheidungsproblem) y la tesis de Church-Turing; el camino de este libro."
+  },
+  {
+   "id": "preliminares",
+   "titulo": "Preliminares",
+   "bloque": "capitulos",
+   "numero": "1",
+   "pagina": "Temas/Preliminares/index.html",
+   "descripcion": "Conjuntos, tuplas, funciones parciales, predicados y cuantificadores, cadenas, métodos de demostración, cardinalidad y una primera idea de algoritmo."
+  },
+  {
+   "id": "programas",
+   "titulo": "Programas y Funciones Computables",
+   "bloque": "capitulos",
+   "numero": "2",
+   "pagina": "Temas/Programas/index.html",
+   "descripcion": "El lenguaje GOTO como modelo de cómputo: sintaxis, semántica por descripciones instantáneas, funciones GOTO-computables y macros."
+  },
+  {
+   "id": "funciones_recursivas",
+   "titulo": "Funciones Recursivas",
+   "bloque": "capitulos",
+   "numero": "3",
+   "pagina": "Temas/Funciones_Recursivas/index.html",
+   "descripcion": "Composición, recursión primitiva y minimización; predicados recursivos, números de Gödel, aritmetización de programas y el teorema de la forma normal."
+  },
+  {
+   "id": "conjuntos_re",
+   "titulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+   "bloque": "capitulos",
+   "numero": "4",
+   "pagina": "Temas/Conjuntos_RE/index.html",
+   "descripcion": "El problema de la parada, los conjuntos recursivamente enumerables y sus caracterizaciones, el teorema de parametrización (S-m-n) y el teorema de Rice."
+  }
+ ],
+ "recursos": {
+  "mapa_conceptos": "Mapa/conceptos.json",
+  "cursos": "Cursos/cursos.json",
+  "librerias": "Julia/Librerias/",
+  "empieza": "Julia/empieza.html"
+ }
+}
