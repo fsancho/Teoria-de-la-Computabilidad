@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="430" height="416" viewBox="0 0 430 416">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <text x="234.0" y="18" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555">¿para φ<tspan font-size="11" dy="4">n</tspan><tspan dy="-4"> con la entrada </tspan><tspan font-style="italic">m</tspan>?</text>
+  <text x="119.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">0</text>
+  <text x="165.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">1</text>
+  <text x="211.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">2</text>
+  <text x="257.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">3</text>
+  <text x="303.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">4</text>
+  <text x="349.0" y="40" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">5</text>
+  <line x1="119.0" y1="94" x2="119.0" y2="360" stroke="#1d3a5f" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>
+  <line x1="165.0" y1="140" x2="165.0" y2="360" stroke="#1d3a5f" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>
+  <line x1="211.0" y1="186" x2="211.0" y2="360" stroke="#1d3a5f" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>
+  <line x1="257.0" y1="232" x2="257.0" y2="360" stroke="#1d3a5f" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>
+  <line x1="303.0" y1="278" x2="303.0" y2="360" stroke="#1d3a5f" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>
+  <line x1="349.0" y1="324" x2="349.0" y2="360" stroke="#1d3a5f" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>
+  <text x="82" y="81.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">φ<tspan font-size="11" dy="4">0</tspan></text>
+  <rect x="98" y="54" width="42" height="42" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="2.4"/>
+  <path d="M119.0,66.0 L119.0,84.0 M114.0,78.0 L119.0,84.0 L124.0,78.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="54" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M165.0,84.0 L165.0,66.0 M160.0,72.0 L165.0,66.0 L170.0,72.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="54" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M211.0,66.0 L211.0,84.0 M206.0,78.0 L211.0,84.0 L216.0,78.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="54" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M257.0,66.0 L257.0,84.0 M252.0,78.0 L257.0,84.0 L262.0,78.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="54" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M303.0,84.0 L303.0,66.0 M298.0,72.0 L303.0,66.0 L308.0,72.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="54" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M349.0,66.0 L349.0,84.0 M344.0,78.0 L349.0,84.0 L354.0,78.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="81.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+  <text x="82" y="127.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">φ<tspan font-size="11" dy="4">1</tspan></text>
+  <rect x="98" y="100" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M119.0,130.0 L119.0,112.0 M114.0,118.0 L119.0,112.0 L124.0,118.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="100" width="42" height="42" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="2.4"/>
+  <path d="M165.0,130.0 L165.0,112.0 M160.0,118.0 L165.0,112.0 L170.0,118.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="100" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M211.0,130.0 L211.0,112.0 M206.0,118.0 L211.0,112.0 L216.0,118.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="100" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M257.0,130.0 L257.0,112.0 M252.0,118.0 L257.0,112.0 L262.0,118.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="100" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M303.0,130.0 L303.0,112.0 M298.0,118.0 L303.0,112.0 L308.0,118.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="100" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M349.0,130.0 L349.0,112.0 M344.0,118.0 L349.0,112.0 L354.0,118.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="127.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+  <text x="82" y="173.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">φ<tspan font-size="11" dy="4">2</tspan></text>
+  <rect x="98" y="146" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M119.0,158.0 L119.0,176.0 M114.0,170.0 L119.0,176.0 L124.0,170.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="146" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M165.0,158.0 L165.0,176.0 M160.0,170.0 L165.0,176.0 L170.0,170.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="146" width="42" height="42" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="2.4"/>
+  <path d="M211.0,158.0 L211.0,176.0 M206.0,170.0 L211.0,176.0 L216.0,170.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="146" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M257.0,158.0 L257.0,176.0 M252.0,170.0 L257.0,176.0 L262.0,170.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="146" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M303.0,158.0 L303.0,176.0 M298.0,170.0 L303.0,176.0 L308.0,170.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="146" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M349.0,158.0 L349.0,176.0 M344.0,170.0 L349.0,176.0 L354.0,170.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="173.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+  <text x="82" y="219.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">φ<tspan font-size="11" dy="4">3</tspan></text>
+  <rect x="98" y="192" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M119.0,222.0 L119.0,204.0 M114.0,210.0 L119.0,204.0 L124.0,210.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="192" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M165.0,204.0 L165.0,222.0 M160.0,216.0 L165.0,222.0 L170.0,216.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="192" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M211.0,222.0 L211.0,204.0 M206.0,210.0 L211.0,204.0 L216.0,210.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="192" width="42" height="42" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="2.4"/>
+  <path d="M257.0,222.0 L257.0,204.0 M252.0,210.0 L257.0,204.0 L262.0,210.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="192" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M303.0,204.0 L303.0,222.0 M298.0,216.0 L303.0,222.0 L308.0,216.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="192" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M349.0,204.0 L349.0,222.0 M344.0,216.0 L349.0,222.0 L354.0,216.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="219.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+  <text x="82" y="265.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">φ<tspan font-size="11" dy="4">4</tspan></text>
+  <rect x="98" y="238" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M119.0,250.0 L119.0,268.0 M114.0,262.0 L119.0,268.0 L124.0,262.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="238" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M165.0,268.0 L165.0,250.0 M160.0,256.0 L165.0,250.0 L170.0,256.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="238" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M211.0,268.0 L211.0,250.0 M206.0,256.0 L211.0,250.0 L216.0,256.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="238" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M257.0,250.0 L257.0,268.0 M252.0,262.0 L257.0,268.0 L262.0,262.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="238" width="42" height="42" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="2.4"/>
+  <path d="M303.0,250.0 L303.0,268.0 M298.0,262.0 L303.0,268.0 L308.0,262.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="238" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M349.0,268.0 L349.0,250.0 M344.0,256.0 L349.0,250.0 L354.0,256.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="265.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+  <text x="82" y="311.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">φ<tspan font-size="11" dy="4">5</tspan></text>
+  <rect x="98" y="284" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M119.0,314.0 L119.0,296.0 M114.0,302.0 L119.0,296.0 L124.0,302.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="284" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M165.0,296.0 L165.0,314.0 M160.0,308.0 L165.0,314.0 L170.0,308.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="284" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M211.0,296.0 L211.0,314.0 M206.0,308.0 L211.0,314.0 L216.0,308.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="284" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M257.0,314.0 L257.0,296.0 M252.0,302.0 L257.0,296.0 L262.0,302.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="284" width="42" height="42" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1"/>
+  <path d="M303.0,296.0 L303.0,314.0 M298.0,308.0 L303.0,314.0 L308.0,308.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="284" width="42" height="42" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="2.4"/>
+  <path d="M349.0,296.0 L349.0,314.0 M344.0,308.0 L349.0,314.0 L354.0,308.0" fill="none" stroke="#1d3a5f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="311.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+  <text x="234.0" y="346" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#555">⋮</text>
+  <text x="82" y="391.0" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#1d3a5f"><tspan font-style="italic">P</tspan></text>
+  <rect x="98" y="364" width="42" height="42" rx="6" fill="#1d3a5f"/>
+  <path d="M119.0,394.0 L119.0,376.0 M114.0,382.0 L119.0,376.0 L124.0,382.0" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="364" width="42" height="42" rx="6" fill="#1d3a5f"/>
+  <path d="M165.0,376.0 L165.0,394.0 M160.0,388.0 L165.0,394.0 L170.0,388.0" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="190" y="364" width="42" height="42" rx="6" fill="#1d3a5f"/>
+  <path d="M211.0,394.0 L211.0,376.0 M206.0,382.0 L211.0,376.0 L216.0,382.0" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="364" width="42" height="42" rx="6" fill="#1d3a5f"/>
+  <path d="M257.0,376.0 L257.0,394.0 M252.0,388.0 L257.0,394.0 L262.0,388.0" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="282" y="364" width="42" height="42" rx="6" fill="#1d3a5f"/>
+  <path d="M303.0,394.0 L303.0,376.0 M298.0,382.0 L303.0,376.0 L308.0,382.0" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="364" width="42" height="42" rx="6" fill="#1d3a5f"/>
+  <path d="M349.0,394.0 L349.0,376.0 M344.0,382.0 L349.0,376.0 L354.0,382.0" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="395.0" y="391.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#555">…</text>
+</svg>

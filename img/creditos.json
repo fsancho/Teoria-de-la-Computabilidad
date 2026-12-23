@@ -13,9 +13,47 @@
    "Temas/Conjuntos_RE/index.html"
   ],
   "contexto": [
-   "# Conjuntos Recursivamente Enumerables. Indecidibilidad ![](./img/Kurt_godel_1926.jpg align=\"left\" width=130px) Se presentan en este capítulo los conjuntos recursivamente enumerables, y se estudian los primeros casos de separación entre estos y los conjuntos recursivos por medio del problema de la parada y el Teorema de Rice. ## El Problema de la Parada"
+   "# Conjuntos Recursivamente Enumerables. Indecidibilidad ![](./img/Kurt_godel_1926.jpg align=\"left\" width=130px) Se presentan en este capítulo los conjuntos recursivamente enumerables, y se estudian los primeros casos de separación entre estos y los conjuntos recursivos por medio del problema de la parada y el Teorema de Rice, que se apoya en el Teorema de Parametrización ($S^m_n$). Es el capítulo "
   ],
   "alt": "",
+  "existe": true
+ },
+ "Temas/Conjuntos_RE/img/clases.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Conjuntos_RE/img/figuras.jl: los recursivos, los r.e. y los de complementario r.e., con K, N − K y TOT.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_RE/index.html"
+  ],
+  "contexto": [
+   "Con esto, los conjuntos de este capítulo quedan cada uno en su sitio (figura [clases]). Los recursivos son exactamente los que son r.e. y tienen el complementario r.e. ([[#teo-complemento]]). $K$ es r.e. y no es recursivo, así que $\\mathbb{N}-K$ **no es r.e.**: si lo fuera, el [[#teo-complemento]] haría recursivo a $K$. Ni siquiera se pueden reconocer, entonces, los programas que no paran con su p"
+  ],
+  "alt": "Figura [clases]: Los subconjuntos de $\\mathbb{N}$. Los r.e. se pueden reconocer; los de complementario r.e., refutar; los recursivos, las dos cosas. $K$ y $\\mathbb{N}-K$ están cada uno en una sola clase, y $TOT$ en ninguna.",
+  "existe": true
+ },
+ "Temas/Conjuntos_RE/img/diagonal_parada.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Conjuntos_RE/img/figuras.jl: la tabla de la parada y su diagonal.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Conjuntos_RE/index.html"
+  ],
+  "contexto": [
+   "Es el argumento de Cantor, y el del segundo intento de definir los algoritmos en los [Preliminares](../Preliminares/index.html#el_concepto_intuitivo_de_algoritmo/segundo_intento), con una diferencia: allí lo que fallaba era la definición de algoritmo; aquí la lista es la de todos los programas, y lo que falla es la suposición de que la tabla se puede rellenar. ![Figura [diagonal-parada]: La tabla "
+  ],
+  "alt": "Figura [diagonal-parada]: La tabla de la parada: la casilla $(n,m)$ dice si $\\varphi_n(m)$ para ($\\downarrow$) o no ($\\uparrow$) (los valores son inventados). El programa $P$ de la demostración hace lo contrario que la diagonal: no es ninguna fila, pero, si $HALT$ fuera computable, tendría que serlo.",
   "existe": true
  },
  "Temas/Conjuntos_RE/img/parada.svg": {
@@ -35,6 +73,196 @@
    "$$[A]\\ IF\\ HALT(x,x)\\ GOTO\\ A$$ ![](./img/parada.svg width=300px) Sea $f\\simeq \\psi_P^{(1)}$. Entonces:"
   ],
   "alt": "",
+  "existe": true
+ },
+ "Temas/Funciones_Recursivas/img/arbol_suma.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Funciones_Recursivas/img/figuras.jl: la suma, R(Π¹₁, C(S, Π³₃)), como árbol.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Funciones_Recursivas/index.html"
+  ],
+  "contexto": [
+   "Era la función `f4` que vimos anteriormente. Una expresión como ${\\bf R}(\\Pi_1^1,{\\bf C}(S;\\Pi_3^3))$ es un árbol, cuyas hojas son funciones básicas y cuyos nodos son operadores; leído de abajo arriba, es la construcción paso a paso de la caracterización de la sección anterior: ![Figura [arbol-suma]: La suma, ${\\bf R}(\\Pi_1^1,{\\bf C}(S;\\Pi_3^3))$, como árbol. ${\\bf R}$ toma dos funciones: la del c"
+  ],
+  "alt": "Figura [arbol-suma]: La suma, ${\\bf R}(\\Pi_1^1,{\\bf C}(S;\\Pi_3^3))$, como árbol. ${\\bf R}$ toma dos funciones: la del caso $y=0$ y la del paso de $y$ a $y+1$, que recibe $(x, y, sum(x,y))$ y se queda con el tercero, más uno.",
+  "existe": true
+ },
+ "Temas/Funciones_Recursivas/img/codigo_instruccion.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Funciones_Recursivas/img/figuras.jl: el número de la instrucción [B] X ← X − 1 (91), por capas.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Funciones_Recursivas/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [codigo-instruccion]: El número de una instrucción, por capas: primero se juntan el tipo y la variable, y luego la etiqueta.](./img/codigo_instruccion.svg width=75%) !!!note: Codificación (continuación)"
+  ],
+  "alt": "Figura [codigo-instruccion]: El número de una instrucción, por capas: primero se juntan el tipo y la variable, y luego la etiqueta.",
+  "existe": true
+ },
+ "Temas/Funciones_Recursivas/img/modelos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Funciones_Recursivas/img/figuras.jl: modelos de cálculo equivalentes (los del libro y otros).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Funciones_Recursivas/index.html"
+  ],
+  "contexto": [
+   "Todos los modelos de computación conocidos dan lugar a la misma clase de funciones computables: la clase de las funciones recursivas. La tesis no es un teorema, porque «algorítmicamente computable» no es un concepto matemático preciso; lo que la sostiene es que cada modelo que se ha propuesto, por distinto que sea de los demás, ha resultado equivalente a ellos ^[Dos de los más conocidos, de 1936: "
+  ],
+  "alt": "Figura [modelos]: Algunos modelos de cálculo que definen las mismas funciones. Las equivalencias en trazo continuo se demuestran en este libro; las discontinuas, en otros.",
+  "existe": true
+ },
+ "Temas/Funciones_Recursivas/img/universal.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Funciones_Recursivas/img/figuras.jl: el bucle del programa universal U_n.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Funciones_Recursivas/index.html"
+  ],
+  "contexto": [
+   "Sin los detalles de la codificación, el programa universal es un **intérprete**: guarda el programa que simula en $Z$, su estado en $S$ y la instrucción por la que va en $K$, y repite siempre lo mismo: leer la instrucción $K$, hacer lo que dice sobre $S$ y elegir la siguiente. Es lo que hace la librería `Goto.js` con los programas de este libro, con la diferencia de que $U_n$ está escrito en el pr"
+  ],
+  "alt": "Figura [universal]: El bucle del programa universal $U_n$. Sumar $1$ a la variable de primo $P$ es multiplicar $S$ por $P$, y restarle $1$, dividir (si $P\\mid S$; si no, la variable vale $0$).",
+  "existe": true
+ },
+ "Temas/Introduccion/img/linea_del_tiempo.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Introduccion/img/figuras.jl: los hitos de la Introducción, de Hilbert (1900) a Matiyasevich (1970).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Introduccion/index.html"
+  ],
+  "contexto": [
+   "Fue precisamente este problema, en la forma en que lo plantearon Hilbert y Ackermann en 1928 (*la decidibilidad de la lógica de predicados*), lo que llevó a proponer diversas formalizaciones del concepto informal de función mecánicamente computable ^[Principalmente, por parte de investigadores como Gödel, Church, Kleene, Post y Turing.]. Hacía falta algo que hasta entonces no se había necesitado: "
+  ],
+  "alt": "Figura [linea-tiempo]: De los problemas de Hilbert a la respuesta a su décimo problema. Los años no están a escala: son los hitos de esta introducción, en su orden.",
+  "existe": true
+ },
+ "Temas/Introduccion/img/mapa_del_libro.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Introduccion/img/figuras.jl: los capítulos del libro y lo que aporta cada uno.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Introduccion/index.html"
+  ],
+  "contexto": [
+   "Este libro está dedicado al estudio de diferentes clases de aplicaciones recursivas, desde las recursivas primitivas, hasta las parciales recursivas, pasando por las recursivas generales, así como al de diversas clases de relaciones, como las recursivas primitivas, las recursivamente enumerables y las recursivas, donde veremos ciertos teoremas fundamentales de la Teoría de la Recursión. Para ello,"
+  ],
+  "alt": "Figura [mapa-libro]: Los capítulos del libro, en su orden. Los tres sombreados son tres formas de definir lo computable que resultarán ser la misma.",
+  "existe": true
+ },
+ "Temas/Listas/img/arbol_lista.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Listas/img/figuras.jl: la lista [2, nil, 1] como árbol binario.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "Como la única hoja es $nil$, tomando colas se llega siempre a $nil$: **toda** lista es de la forma $[a_1,\\dots,a_k]$, de una única manera. Los numerales hacen el papel de los números: $\\overline{n+1}=cons(nil,\\overline{n})$ y $\\overline{n-1}=tl(\\overline{n})$. ![Figura [arbol-lista]: La lista $[\\overline2,nil,\\overline1]$ como árbol. Cada nodo es un $cons$, con su cabeza ($hd$) a la izquierda y su"
+  ],
+  "alt": "Figura [arbol-lista]: La lista $[\\overline2,nil,\\overline1]$ como árbol. Cada nodo es un $cons$, con su cabeza ($hd$) a la izquierda y su cola ($tl$) a la derecha; cada hoja, $nil$. La rama de las colas, en trazo grueso, es el esqueleto de la lista, y lo que cuelga de ella, sus elementos.",
+  "existe": true
+ },
+ "Temas/Listas/img/torre.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Listas/img/figuras.jl: el programa universal ejecutando su propio código, que ejecuta el de rev.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Listas/index.html"
+  ],
+  "contexto": [
+   "~~~~ ![Figura [torre]: El último bloque, por dentro: tres programas, cada uno simulado por el de fuera. Cada paso de un programa cuesta muchos pasos al que lo simula, y por eso los pasos se multiplican de un nivel al siguiente.](./img/torre.svg width=80%) Con números, en GOTO, esto era impensable: el programa universal existía, pero su número no se podía ni escribir."
+  ],
+  "alt": "Figura [torre]: El último bloque, por dentro: tres programas, cada uno simulado por el de fuera. Cada paso de un programa cuesta muchos pasos al que lo simula, y por eso los pasos se multiplican de un nivel al siguiente.",
+  "existe": true
+ },
+ "Temas/Maquinas_de_Turing/img/cinta_goto.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Maquinas_de_Turing/img/figuras.jl: la cinta de la máquina que simula un programa de GOTO, y X2 ← X2 + 1.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Maquinas_de_Turing/index.html"
+  ],
+  "contexto": [
+   "Por inducción sobre el número de pasos, si $(i,\\sigma)$ es la descripción instantánea de $P$ tras $r$ pasos, la máquina llega, en algún momento, a la primera casilla en el primer estado del grupo de $I_i$ con el estado $\\sigma$ escrito en la cinta. Así, $M$ para si y solo si $P$ para, y entonces deja en la cinta exactamente $\\sigma(Y)$ unos: $\\psi_M^{(n)}=\\psi_P^{(n)}$. ![Figura [cinta-goto]: La c"
+  ],
+  "alt": "Figura [cinta-goto]: La cinta de la máquina que simula un programa, con $X_1=2$, $X_2=1$, $Z=0$ e $Y=3$, y lo que hace con ella la instrucción $X_2\\leftarrow X_2+1$: lo que está a la izquierda del bloque de $X_2$ se corre una casilla a la izquierda, y en el sitio del separador queda un $1$ más para $X_2$.",
+  "existe": true
+ },
+ "Temas/Maquinas_de_Turing/img/maquina.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Maquinas_de_Turing/img/figuras.jl: la cinta, la cabeza y el control de una máquina de Turing.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Maquinas_de_Turing/index.html"
+  ],
+  "contexto": [
+   "Una máquina de Turing trabaja sobre una **cinta** dividida en casillas, infinita en las dos direcciones, en la que cada casilla tiene un símbolo de un alfabeto finito; uno de ellos, $B$, es el **blanco**, y todas las casillas salvo un número finito están en blanco. Una **cabeza** lee la casilla en la que está, y la máquina está, en cada momento, en uno de un número finito de **estados**. En cada p"
+  ],
+  "alt": "Figura [maquina]: Una máquina de Turing. El control está en el estado $q_2$ y la cabeza lee un $B$, así que se aplica la quíntupla $q_2\\,B\\,B\\,L\\,q_3$: deja el $B$, mueve la cabeza a la izquierda y pasa al estado $q_3$.",
   "existe": true
  },
  "Temas/Preliminares/img/Bijection.svg": {
@@ -70,7 +298,7 @@
    "Temas/Preliminares/index.html"
   ],
   "contexto": [
-   "Se escribirá $f(a)=b$ para expresar que $(a,b)\\in f$. ![](./img/Codomain2.svg align=\"left\" width=220px)Dada una función $f$ se definen el dominio y el rango de $f$, respectivamente como los conjuntos: $$\\begin{cases} dom(f)&=&\\{a:\\exists b\\ (f(a)=b)\\}\\\\"
+   "Se escribirá $f(a)=b$ para expresar que $(a,b)\\in f$. ![](./img/Codomain2.svg align=\"left\" width=220px)Dada una función $f$ se definen el dominio y el rango de $f$, respectivamente como los conjuntos: $$\\begin{cases} dom(f)&=&\\{a\\in A:\\exists b\\in B\\ (f(a)=b)\\}\\\\"
   ],
   "alt": "",
   "existe": true
@@ -89,7 +317,7 @@
    "Temas/Preliminares/index.html"
   ],
   "contexto": [
-   "### Principio de Inducción Débil ![](./img/Dominoeffect.png align=\"right\" width=220px)Dado $P$, predicado sobre los números naturales, si se verifica: 1. $P(0)$ (es decir, $0$ verifica el predicado), y además"
+   "### Principio de Inducción Débil ![](./img/Dominoeffect.png align=\"right\" width=220px)Dado $P$, predicado sobre los números naturales ^[Definir una función por recursión, dando $f(0)$ y $f(n+1)$ a partir de $f(n)$, es la otra cara de la inducción. Será la forma de construir funciones del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html), y sus propiedades se demostrarán por in"
   ],
   "alt": "",
   "existe": true
@@ -108,7 +336,7 @@
    "Temas/Preliminares/index.html"
   ],
   "contexto": [
-   "!!!note ![](./img/LampFlowchart-es.svg align=\"right\" width=170px)Tenemos que: * Un algoritmo debe proporcionar, a partir de un dato de entrada $x$, un resultado mediante un procedimiento totalmente mecánico, que pueda ser llevado a cabo por un ordenador. * Un algoritmo debe poder representarse a partir de una cadena finita de caracteres en un alfabeto finito."
+   "!!!note ![](./img/LampFlowchart-es.svg align=\"right\" width=170px)Tenemos que: * Un algoritmo debe proporcionar, a partir de un dato de entrada $x$, un resultado mediante un procedimiento totalmente mecánico, que pueda ser llevado a cabo por un ordenador ^[Hasta los años cuarenta, un *computer* era una persona que calculaba con lápiz y papel. Turing analizó en 1936 qué puede hacer una persona así, "
   ],
   "alt": "",
   "existe": true
@@ -184,7 +412,7 @@
    "Temas/Preliminares/index.html"
   ],
   "contexto": [
-   "* $\\mathbb{N}, \\mathbb{Z} , \\mathbb{N}^2$ y $\\mathbb{Q}$ tienen el mismo cardinal, es decir, todos ellos son numerables. Una función biyectiva que _numera_ $\\mathbb{N}^2$ es la llamada función $J$ de Cantor, que tiene la expresión: $$J(x,y)=\\frac{(x+y)(x+y+1)}{2}+x$$ ![](./img/cantor.svg width=300px) * $\\mathcal{P}(\\mathbb{N})$ no es numerable, en consecuencia, $\\mathbb{R}$ no es numerable, es dec"
+   "* $\\mathbb{N},\\ \\mathbb{Z},\\ \\mathbb{N}^2$ y $\\mathbb{Q}$ tienen el mismo cardinal, es decir, todos ellos son numerables. Una función biyectiva que _numera_ $\\mathbb{N}^2$ es la llamada función $J$ de Cantor, que tiene la expresión: $$J(x,y)=\\frac{(x+y)(x+y+1)}{2}+x$$ ![](./img/cantor.svg width=300px) * $\\mathcal{P}(\\mathbb{N})$ no es numerable, en consecuencia, $\\mathbb{R}$ no es numerable, es de"
   ],
   "alt": "",
   "existe": true
@@ -206,6 +434,44 @@
    "Si $f:A\\to B$, $g:B\\to C$ son dos aplicaciones, definimos la composición de $f$ y $g$, $g\\circ f: A\\to C$, por: $(g\\circ f)(x)=g(f(x))$. ![](./img/composicion.svg width=60%) !!!ejemplo:#"
   ],
   "alt": "",
+  "existe": true
+ },
+ "Temas/Preliminares/img/diagonal_algoritmos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Preliminares/img/figuras.jl: el argumento diagonal con los algoritmos A_n y D(n) = A_n(n) + 1.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "``` ![Figura [diagonal-algoritmos]: El argumento de la figura [diagonal-cantor], con algoritmos: la fila $n$ son los valores de $A_n$, y $D$ suma $1$ a la diagonal, así que difiere de cada $A_n$ en la entrada $n$.](./img/diagonal_algoritmos.svg width=60%) Como $D$ es un algoritmo que recibe como entrada un número natural, y devuelve un número, debe aparecer en la enumeración de los algoritmos que "
+  ],
+  "alt": "Figura [diagonal-algoritmos]: El argumento de la figura [diagonal-cantor], con algoritmos: la fila $n$ son los valores de $A_n$, y $D$ suma $1$ a la diagonal, así que difiere de cada $A_n$ en la entrada $n$.",
+  "existe": true
+ },
+ "Temas/Preliminares/img/diagonal_cantor.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Preliminares/img/figuras.jl: el argumento diagonal de Cantor para P(N).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Preliminares/index.html"
+  ],
+  "contexto": [
+   "![Figura [diagonal-cantor]: El argumento diagonal. Cada fila es un subconjunto $f(n)$, con un $1$ en la columna $m$ si $m\\in f(n)$. $D$ se obtiene cambiando la diagonal: difiere de la fila $n$ al menos en la columna $n$, así que no es ninguna de las filas.](./img/diagonal_cantor.svg width=60%) Este razonamiento, el **argumento diagonal**, reaparecerá varias veces: en la última sección de este capí"
+  ],
+  "alt": "Figura [diagonal-cantor]: El argumento diagonal. Cada fila es un subconjunto $f(n)$, con un $1$ en la columna $m$ si $m\\in f(n)$. $D$ se obtiene cambiando la diagonal: difiere de la fila $n$ al menos en la columna $n$, así que no es ninguna de las filas.",
   "existe": true
  },
  "Temas/Preliminares/img/producto_cartesiano.svg": {
@@ -244,6 +510,158 @@
    "3. **Biyectiva:** Si es inyectiva y sobreyectiva. ![](./img/tipos_de_funciones.svg width=85%) Si $f:A\\to B$, diremos que $A$ es cerrado bajo $f$ si $rang(f)\\subseteq A$."
   ],
   "alt": "",
+  "existe": true
+ },
+ "Temas/Programas/img/descripcion_instantanea.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Programas/img/figuras.jl: la descripción instantánea (4, {X=2, Y=1, Z=0}) del programa identidad.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Programas/index.html"
+  ],
+  "contexto": [
+   "Una descripción instantánea es una fotografía de la ejecución: dice por qué instrucción va el programa y qué vale cada variable, que es todo lo que hace falta para continuar ^[Es lo que enseña un depurador cuando se detiene un programa: la línea que se va a ejecutar y el valor de las variables.]. El $i=n+1$ de las terminales es una instrucción que no existe: el programa ha acabado. ![Figura [descr"
+  ],
+  "alt": "Figura [descripcion]: La descripción instantánea $(4,\\{X=2,\\ Y=1,\\ Z=0\\})$ del programa del [[#ej-identidad]]: la instrucción $4$ es la siguiente que se ejecutará, y las cajas son el estado.",
+  "existe": true
+ },
+ "Temas/Programas/img/flujo_copia.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Programas/img/figuras.jl: los diagramas de flujo de los programas copia e identidad.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Programas/index.html"
+  ],
+  "contexto": [
+   "La diferencia entre los dos programas anteriores está en el orden: *copia* resta y suma antes de preguntar nada, y por eso con $X=0$ devuelve $1$; *identidad* pregunta primero. Se ve mejor dibujándolos como diagramas de flujo: ![Figura [flujo-copia]: Los programas de los ejemplos [[##ej-copia]] y [[##ej-identidad]] como diagramas de flujo. Cada salto condicional es un rombo; una flecha que vuelve "
+  ],
+  "alt": "Figura [flujo-copia]: Los programas de los ejemplos [[##ej-copia]] y [[##ej-identidad]] como diagramas de flujo. Cada salto condicional es un rombo; una flecha que vuelve hacia arriba es un bucle.",
+  "existe": true
+ },
+ "Temas/Reducciones/img/fichas.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Reducciones/img/figuras.jl: un juego de fichas de Post y una solución.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Reducciones/index.html"
+  ],
+  "contexto": [
+   "El **problema de correspondencia de Post** consiste en decidir, dado un juego de fichas, si tiene solución. ![Figura [fichas]: Un juego de tres fichas y una solución: con las fichas $1,1,3,2,2$, arriba y abajo se lee $aabaabbbb$. Las fronteras entre fichas no coinciden; solo tienen que coincidir las letras.](./img/fichas.svg width=55%) Si un juego tiene solución, una búsqueda la encuentra: basta p"
+  ],
+  "alt": "Figura [fichas]: Un juego de tres fichas y una solución: con las fichas $1,1,3,2,2$, arriba y abajo se lee $aabaabbbb$. Las fronteras entre fichas no coinciden; solo tienen que coincidir las letras.",
+  "existe": true
+ },
+ "Temas/Reducciones/img/grados.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Reducciones/img/figuras.jl: los conjuntos del libro ordenados por la reducción.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Reducciones/index.html"
+  ],
+  "contexto": [
+   "Así, un conjunto r.e. $A$ es completo si y solo si $K\\leq A$ (por la transitividad de $\\leq$). Lo son $H$ y $\\{e:\\ dom(\\varphi_e)\\neq\\emptyset\\}$, con las reducciones de antes; y, como veremos, los conjuntos de ecuaciones diofánticas con solución y de juegos de fichas de Post que tienen solución. Que un problema sea r.e. completo dice que, salvo una traducción computable, **es** el problema de la "
+  ],
+  "alt": "Figura [grados]: Los conjuntos de este libro, ordenados por la reducción. Cada flecha, $A\\to B$, es una reducción $A\\leq B$. $K$ y $\\mathbb{N}-K$ no se reducen el uno al otro: uno es r.e. y el otro no, y si $\\mathbb{N}-K\\leq K$, también lo sería.",
+  "existe": true
+ },
+ "Temas/Reducciones/img/incompletitud.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Reducciones/img/figuras.jl: los x con N_x teorema, un conjunto r.e. dentro de ℕ − K que no lo llena.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Reducciones/index.html"
+  ],
+  "contexto": [
+   "El enunciado $N_d$ dice, en el fondo, «el programa que busca una demostración de este enunciado no la encuentra»: es una versión con programas de la frase de Gödel que dice de sí misma que no se puede demostrar. Es otra vez el argumento diagonal, aplicado ahora a las demostraciones. Hay otra forma de verlo, sin construir $N_d$: los $x$ tales que $N_x$ es un teorema forman un conjunto r.e., conteni"
+  ],
+  "alt": "Figura [incompletitud]: Por qué hay verdades que no se demuestran. Los $x$ tales que $N_x$ es un teorema están todos en $\\mathbb{N}-K$, porque la teoría es correcta, y forman un conjunto r.e. Como $\\mathbb{N}-K$ no es r.e., no pueden ser todos: queda fuera al menos uno, como el $d$ de la demostración.",
+  "existe": true
+ },
+ "Temas/Reducciones/img/post.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Reducciones/img/figuras.jl: la idea de la demostración del teorema de Post con una máquina pequeña (el script comprueba que las dos filas coinciden).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Reducciones/index.html"
+  ],
+  "contexto": [
+   "Dadas una máquina $M$ y una entrada $x$, se construye un juego de fichas cuyas palabras escriben configuraciones de $M$, separadas por un símbolo $\\#$. La primera ficha tiene abajo la configuración inicial, y arriba casi nada, de modo que la fila de abajo empieza con ventaja. Para cada quíntupla de $M$ hay fichas que, arriba, copian un trozo de la configuración que va por delante y, abajo, escribe"
+  ],
+  "alt": "Figura [post]: La idea de la demostración, con una máquina que empieza con las quíntuplas $p\\,B\\,B\\,R\\,q$ y $q\\,1\\,1\\,R\\,q$, y la entrada $2$. Cada configuración se escribe como su cinta, con el estado delante de la casilla que lee: $c_0=pB11$, $c_1=Bq11$, $c_2=B1q1$. Arriba, las fichas que se usan: la de inicio; una por quíntupla (sombreadas), que hacen un paso de la máquina; y las que copian una casilla o el separador. Abajo, las nueve primeras fichas de una partida: la fila de abajo escribe la computación, y la de arriba la sigue, siempre una configuración por detrás.",
+  "existe": true
+ },
+ "Temas/Reducciones/img/reduccion.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Reducciones/img/figuras.jl: una reducción f de A a B, que conserva la respuesta.",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Reducciones/index.html"
+  ],
+  "contexto": [
+   "La función $f$ traduce cada pregunta sobre $A$ a una pregunta sobre $B$ con la misma respuesta, así que quien sepa responder a las preguntas sobre $B$ sabe responder a las de $A$: $A\\leq B$ se lee «$A$ no es más difícil que $B$»^[Hay otras formas de reducir un problema a otro. Esta, en la que cada pregunta sobre $A$ se cambia por **una** pregunta sobre $B$, se llama a veces reducción *muchos a uno"
+  ],
+  "alt": "Figura [reduccion]: Una reducción $f$ de $A$ a $B$: lleva los elementos de $A$ dentro de $B$, y los de fuera de $A$, fuera de $B$. No tiene por qué ser inyectiva (aquí, $f(x)=f(x')$) ni alcanzar todo $\\mathbb{N}$: solo tiene que conservar la respuesta.",
+  "existe": true
+ },
+ "Temas/Reducciones/img/wang.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "",
+  "licencia": "CC BY-NC-SA 4.0",
+  "accion": "mantener",
+  "nota": "Generada por Temas/Reducciones/img/figuras.jl: un juego de cuatro baldosas de Wang y un trozo de su cubrimiento periódico del plano (el patrón lo comprueba el script).",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Reducciones/index.html"
+  ],
+  "contexto": [
+   "Otro juego indecidible es el de las **baldosas de Wang**, que Hao Wang propuso en 1961 [@wang1961]: cuadrados con cada lado de un color, que se colocan sin girarlos, de modo que los lados que se tocan tengan el mismo color. El problema es decidir si, con copias de un juego finito de baldosas, se puede cubrir el plano entero. ![Figura [wang]: Un juego de cuatro baldosas de Wang y un trozo de un cub"
+  ],
+  "alt": "Figura [wang]: Un juego de cuatro baldosas de Wang y un trozo de un cubrimiento del plano con ellas. Donde dos baldosas se tocan, el lado es del mismo color, y sus dos triángulos forman un rombo. El trozo se repite cada cuatro baldosas, a lo ancho y a lo alto, así que este juego cubre el plano entero.",
   "existe": true
  },
  "img/portada.jpg": {

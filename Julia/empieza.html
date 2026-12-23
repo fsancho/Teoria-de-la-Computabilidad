@@ -29,20 +29,22 @@ suma(3, 4)
 
 ## Las librerías del libro
 
-Los bloques cargan, con `cargar(…)`, tres librerías escritas para el libro, fieles a lo que cuenta el texto:
+Los bloques cargan, con `cargar(…)`, cinco librerías escritas para el libro, fieles a lo que cuenta el texto:
 
 * `cargar("Goto.js")`: el lenguaje GOTO. Los programas se escriben como en el capítulo, entre comillas invertidas tras `goto` (como en el bloque de arriba), y el programa es también la función que calcula: `P(3, 4)` es $\psi_P^{(2)}(3,4)$. El intérprete solo ejecuta las cuatro instrucciones del lenguaje; las macros se expanden antes, una a una, como en la sección «Macros». Con `traza(P, 3, 4)` se ve la computación paso a paso, y con `mostrar(expandir(P))`, el programa sin macros.
 * `cargar("Recursivas.js")`: las funciones recursivas del capítulo [Funciones Recursivas](../Temas/Funciones_Recursivas/index.html), con la notación de las definiciones (`R(Π(1,1), C(S, Π(3,3)))`) o con sus ecuaciones, entre comillas invertidas tras `recursiva` (como en el ejemplo de Node, al final de esta página). Una función recursiva se puede usar como macro en un programa de GOTO, y `programa(f)` da el programa que la calcula.
 * `cargar("Aritmetizacion.js")`: los números de Gödel, la aritmetización de los programas, el predicado $STP$, la $T$ de Kleene, el programa universal y $S^m_n$. Los números grandes son `BigInt` (escritos con una `n` al final: `12345678901234567890n`).
+* `cargar("Turing.js")`: las máquinas de Turing del capítulo [Máquinas de Turing](../Temas/Maquinas_de_Turing/index.html). Se escriben como sus quíntuplas, una por línea, entre comillas invertidas tras `turing`, y la máquina es también la función que calcula. Con `traza(M, 3)` se ve la cinta paso a paso, y `maquinaDe(P, n)` construye la máquina que simula un programa de GOTO.
+* `cargar("Listas.js")`: el lenguaje GOTO-L del capítulo [Programas sobre Listas](../Temas/Listas/index.html), que trabaja con listas en lugar de números (`gotoL`), con su programa universal escrito en el propio lenguaje.
 
-Los dos últimos cargan también `Goto.js`.
+Las cuatro últimas cargan también `Goto.js`.
 
 !!!note: Lo que no se puede saber
     Un programa puede no parar nunca, y no hay forma de saberlo de antemano: es el problema de la parada, del capítulo [Conjuntos Recursivamente Enumerables](../Temas/Conjuntos_RE/index.html). Por eso, si un cálculo no ha terminado tras un número de pasos (de entrada, diez millones), se corta con un aviso que lo dice. Eso **no** significa que no pare nunca: con `limiteDePasos(n)` se cambia ese límite (sin argumento, dice el que hay).
 
 ## En tu ordenador (si quieres)
 
-No hace falta, pero las librerías también funcionan con [Node.js](https://nodejs.org), fuera del navegador. Descarga [Goto.js](../Javascript/Librerias/Goto.js), [Recursivas.js](../Javascript/Librerias/Recursivas.js) y [Aritmetizacion.js](../Javascript/Librerias/Aritmetizacion.js) en una misma carpeta y, junto a ellas, escribe un fichero como este (`prueba.js`, que se ejecuta con `node prueba.js`):
+No hace falta, pero las librerías también funcionan con [Node.js](https://nodejs.org), fuera del navegador. Descarga [Goto.js](../Javascript/Librerias/Goto.js), [Recursivas.js](../Javascript/Librerias/Recursivas.js), [Aritmetizacion.js](../Javascript/Librerias/Aritmetizacion.js), [Turing.js](../Javascript/Librerias/Turing.js) y [Listas.js](../Javascript/Librerias/Listas.js) (las que vayas a usar, siempre con `Goto.js`) en una misma carpeta y, junto a ellas, escribe un fichero como este (`prueba.js`, que se ejecuta con `node prueba.js`):
 
 ```none
 const { goto } = require("./Goto.js");

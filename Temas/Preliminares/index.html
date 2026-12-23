@@ -2,7 +2,9 @@
 
 # Preliminares
 
-Este capítulo está dedicado a introducir de forma muy somera los fundamentos de los conceptos y herramientas matemáticas que necesitaremos a lo largo del curso. Ha de tenerse en cuenta que un curso de Teoría de la Computabilidad de estas características es prácticamente autocontenido, pues todo se define desde la base, aunque son necesarios algunos conceptos habituales en matemáticas como los que aquí se presentan.
+Este capítulo está dedicado a introducir de forma muy somera los fundamentos de los conceptos y herramientas matemáticas que necesitaremos a lo largo del libro. La Teoría de la Computabilidad, tal como la presentamos, es prácticamente autocontenida, pues todo se define desde la base, aunque son necesarios algunos conceptos habituales en matemáticas como los que aquí se presentan.
+
+Casi todo resultará familiar, pero dos ideas merecen una atención especial, porque serán protagonistas del resto del libro: las **funciones parciales**, que no tienen por qué estar definidas en todos los puntos (como un programa, que con algunas entradas puede no parar nunca), y el **argumento diagonal**, con el que Cantor demostró que hay infinitos más grandes que otros y con el que, al final de este capítulo, descubriremos que la idea intuitiva de algoritmo necesita un retoque.
 
 ## Conjuntos
 
@@ -79,15 +81,15 @@ Se escribirá $f(a)=b$ para expresar que $(a,b)\in f$.
 
 ![](./img/Codomain2.svg align="left" width=220px)Dada una función $f$ se definen el dominio y el rango de $f$, respectivamente como los conjuntos:
 
-$$\begin{cases} dom(f)&=&\{a:\exists b\ (f(a)=b)\}\\
-rang(f)&=&\{b:\exists a\ (f(a)=b)\}\end{cases}$$
+$$\begin{cases} dom(f)&=&\{a\in A:\exists b\in B\ (f(a)=b)\}\\
+rang(f)&=&\{b\in B:\exists a\in A\ (f(a)=b)\}\end{cases}$$
 
 Si $C\subseteq A, D\subseteq B$, notaremos:
 
 $$\begin{cases} f(C) &=&\{f(x): x\in C\}\\
 f^{-1}(D) &=&\{x\in A: f(x)\in D\}\end{cases}$$
 
-Si $f$ es una función entre $A$ y $B$, en general se tiene que $dom(f)\subseteq A$, y se notará $f:A \dashrightarrow B$. Cuando $dom(f)=A$ diremos que la función es total, y se escribirá $f:A\to B$. En este caso, si $a\in A-dom(f)$, escribiremos $f(a)\uparrow$, y si $a\in dom(f)$, $f(a)\downarrow$.
+Si $f$ es una función entre $A$ y $B$, en general se tiene que $dom(f)\subseteq A$, y se notará $f:A \dashrightarrow B$ (observa la flecha discontinua). Cuando $dom(f)=A$ diremos que la función es total, y se escribirá $f:A\to B$ (observa la flecha continua). En este caso, si $a\in A-dom(f)$, escribiremos $f(a)\uparrow$, y si $a\in dom(f)$, $f(a)\downarrow$.
 
 !!!def:#
    Dadas $f,g:A \dashrightarrow B$, escribiremos $f(x)\simeq g(x)$ para notar
@@ -96,8 +98,8 @@ Si $f$ es una función entre $A$ y $B$, en general se tiene que $dom(f)\subseteq
    
    Algunos tipos especiales de funciones son:
    
-   1.  **Inyectiva:** $f(x_1)=f(x_2)\Rightarrow x_1=x_2$ (esto es: $x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)$)
-   2.  **Sobreyectiva:** $rang(f)=B$, es decir, $\forall y\in B\exists x\ (f(x)=y)$
+   1.  **Inyectiva:** $f(x_1)=f(x_2)\Rightarrow x_1=x_2$ (esto es: $x_1\neq x_2\Rightarrow f(x_1)\neq f(x_2)$).
+   2.  **Sobreyectiva:** $rang(f)=B$, es decir, $\forall y\in B\ \exists x\in A\ (f(x)=y)$.
    3.  **Biyectiva:** Si es inyectiva y sobreyectiva.
 
 ![](./img/tipos_de_funciones.svg width=85%)
@@ -116,23 +118,50 @@ En general, diremos que una función es $n$-aria cuando el conjunto de partida s
    2.  $f:\mathbb{N}\times \mathbb{N}\to \mathbb{N}$, dada por $f(n,m)=m-n\ (m\geq n)$. Es parcial, no inyectiva y sobreyectiva.
    3.  $f:\mathbb{N}\to \mathbb{Q}$, dada por $f(n)=\frac{n}{2}$. Es total, inyectiva, no sobreyectiva. Además, $\mathbb{N}$ no es cerrado bajo $f$.
 
+Las funciones parciales aparecen solas en cuanto un cálculo consiste en **buscar**. Sea $g:\mathbb{N}\dashrightarrow\mathbb{N}$ la función que a cada $n$ le asigna el menor número par $m\geq n$, con $m > 2$, que **no** es suma de dos primos. Calcular $g(n)$ es fácil de describir: se prueba con $m=n$ (o $n+1$, si $n$ es impar), luego con $m+2$, $m+4$…, y para cada uno se miran las parejas de primos que suman $m$. Si se encuentra un $m$ que no es suma de dos primos, ese es $g(n)$; si no, la búsqueda no acaba y $g(n)\uparrow$.
+
+Pues bien, incluso con este problema tan, aparentemente, sencillo: nadie sabe hoy si $g(4)\downarrow$. La **conjetura de Goldbach** ^[Goldbach la planteó en una carta a Euler de 1742. Se ha comprobado con ordenador para, al menos, todos los pares hasta $4\cdot 10^{18}$ [@oliveira2014].] afirma que todo número par mayor que $2$ es suma de dos primos, es decir, que $dom(g)=\emptyset$; si fuera falsa, $g(n)$ estaría definido al menos para todos los $n$ hasta el primer contraejemplo. Tenemos un procedimiento perfectamente mecánico para calcular $g$, y no sabemos cuál es su dominio. Esta situación, la de un procedimiento que no sabemos si acabará, es el corazón de este libro.
+
+~~~~ JS live
+// g(n): el menor par m ≥ n, m > 2, que no es suma de dos primos.
+// La búsqueda se rinde tras probar «intentos» números.
+function esPrimo(p) {
+    if (p < 2) return false;
+    for (let d = 2; d * d <= p; d++) if (p % d === 0) return false;
+    return true;
+}
+function sumaDeDosPrimos(m) {
+    for (let p = 2; p <= m / 2; p++)
+        if (esPrimo(p) && esPrimo(m - p)) return `${p} + ${m - p}`;
+    return null;
+}
+function g(n, intentos) {
+    let m = Math.max(4, n % 2 === 0 ? n : n + 1);
+    for (let i = 0; i < intentos; i++, m += 2)
+        if (sumaDeDosPrimos(m) === null) return m;
+    return `ninguno hasta ${m - 2}: ¿g(${n})↓ o g(${n})↑?`;
+}
+for (const m of [4, 28, 100, 1000]) console.log(m, "=", sumaDeDosPrimos(m));
+console.log("g(4):", g(4, 100000));
+~~~~
+
 ## Predicados
 
 !!!def:#
    Un predicado definido sobre un conjunto, $A$, es una función total, $P:A\to\{0,1\}$. Identificaremos el valor $0$ como _falso_, y el $1$ como _verdadero_, diciendo:
    
-   $$P(x)\text{ verdad, si } P(x)=1$$ $$P(x)\text{ falso, si } P(x)=0$$
+   $$P(x)\text{ verdad, si y solo si } P(x)=1$$ $$P(x)\text{ falso, si y solo si } P(x)=0$$
 
 Usualmente, los predicados se escriben como sentencias o propiedades, así: $(x < 5)$ es el predicado que toma el valor de $1$ si $x < 5$ y $0$ en caso contrario.
 
 Si $P$ y $Q$ son dos predicados, definimos:
 
-| $P$ | $Q$ | $\neg P$ | $P\wedge Q$ | $P\vee Q$ |
-|-------|-------|------------|---------------|-------------|
-| 0     | 0     | 1          | 0             | 0           |
-| 0     | 1     | 1          | 0             | 1           |
-| 1     | 0     | 0          | 0             | 1           |
-| 1     | 1     | 0          | 1             | 1           |
+| $P$   | $Q$   | $\neg P$ | $P\wedge Q$ | $P\vee Q$ |
+|:-----:|:-----:|:--------:|:-----------:|:---------:|
+| $0$   | $0$   | $1$      | $0$         | $0$       |
+| $0$   | $1$   | $1$      | $0$         | $1$       |
+| $1$   | $0$   | $0$      | $0$         | $1$       |
+| $1$   | $1$   | $0$      | $1$         | $1$       |
 
 Si $A$ es un conjunto, se define la función característica de $A$, $\chi_A$, como el predicado:
 
@@ -196,11 +225,16 @@ $$P\vee Q\Leftrightarrow\neg(\neg P\wedge\neg Q)$$
    
    se dice que se obtiene por **cuantificación universal** a partir de $P$, y se denota: $(\forall t)\ P(t,x_1,...,x_k)$.
 
+!!!note Acotados y no acotados
+   La diferencia entre los cuantificadores acotados y los que no lo están es la que hay entre un bucle de búsqueda con final y sin él. Para saber si $(\exists t)_{\leq y}\ P(t,x_1,...,x_k)$ basta comprobar $P$ con $t=0,1,\dots,y$: si $P$ se puede calcular, la respuesta llega siempre. Para $(\exists t)\ P(t,x_1,...,x_k)$ no hay más remedio que seguir probando: si existe tal $t$, se acaba encontrando; si no, la búsqueda no termina.
+
+   La conjetura de Goldbach tiene esta forma: es $(\forall m)\ G(m)$, donde $G(m)$ dice que «$m$ es impar, o $m\leq 2$, o $(\exists p)_{\leq m}(\exists q)_{\leq m}$ ($p$ y $q$ son primos y $m=p+q$)». El predicado $G$ solo lleva cuantificadores acotados, y se calcula con bucles; el cuantificador de fuera, no. En el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html) veremos que los cuantificadores acotados conservan las funciones más sencillas, las *primitivas recursivas*: aplicar $(\exists t)_{\leq y}$ o $(\forall t)_{\leq y}$ a un predicado de ese tipo produce otro predicado del mismo tipo.
+
 ## Alfabetos, Cadenas y Lenguajes
 
 Un alfabeto será un conjunto no vacío, $\Sigma$, cuyos elementos denominaremos _símbolos_.
 
-Una _cadena_ (o _palabra_) de $\Sigma$ será una tupla de elementos de $\Sigma$, pero en vez de notarla $(a_1,...,a_n)$, escribiremos directamente: $a_1...a_n$.
+Una _cadena_ (o _palabra_) de $\Sigma$ será una tupla de elementos de $\Sigma$, pero en vez de notarla $(a_1,...,a_n)$, escribiremos directamente: $a_1...a_n$ (como letras agrupadas de una palabra de cualquier lenguaje).
 
 Si $u=a_1...a_n$, diremos que su _longitud_ es $n$, y se escribirá: $|u|=n$. Como caso especial, permitimos una palabra de longitud $0$, llamada _palabra vacía_, y que se notará por $\lambda$.
 
@@ -219,14 +253,20 @@ Notaremos: $u^n=\underbrace{u\cdot ...\cdot u}_{n\text{ veces}}$, $\quad u^0=\la
 
 Diremos que $u$ es _subcadena_ de $v$ si existen dos palabras $x,y$ tales que: $xuy=v$ (pudiendo ser alguna de ellas $\lambda$). Si $v=xy$, diremos que $x$ es _prefijo_ de $v$ y que $y$ es _sufijo_ de $v$.
 
+Las palabras volverán a aparecer: son lo que hay escrito en la cinta de una [máquina de Turing](../Maquinas_de_Turing/index.html), y las piezas de uno de los problemas indecidibles más fáciles de enunciar, el de las fichas de Post, en el capítulo de [Reducciones y Problemas Indecidibles](../Reducciones/index.html).
+
 ## Pruebas Matemáticas
+
+Si hay algo característico de las matemáticas, y que la distingue fundamentalmente de otras áreas de conocimiento, es que fundamenta sus avances en el concepto de la confirmación sin dudas de sus afirmaciones. Para ello, ha construido (y sigue construyendo) con el paso del tiempo mecanismos para asegurar la validez de muchos de sus resultados.
+
+Una **demostración** es un razonamiento que, partiendo de proposiciones ya aceptadas —axiomas, definiciones y resultados previamente probados—, establece la verdad de una afirmación matemática. En esta sección repasamos algunos de los métodos de demostración que se emplearán en el resto del libro (que cubren una pequeña parte de los mecanismos disponibles). Comenzamos con la *reducción al absurdo*, que prueba una proposición obteniendo una contradicción a partir de su negación; a continuación presentamos el *principio de inducción débil* y el *principio de inducción fuerte*, dos formas de probar que un predicado sobre los números naturales se verifica para todo $n\in\mathbb{N}$; y terminamos con el *principio del menor elemento*, que garantiza la existencia de un mínimo en todo subconjunto no vacío de $\mathbb{N}$. Cada método se ilustra con un ejemplo, y se señala que los tres principios mencionados son equivalentes.
 
 ### Reducción al absurdo
 
-Este método de demostración se basa en suponer que la proposición que queremos probar es falsa, y a continuación, usando su negación como punto de partida, obtener una contradicción. Como consecuencia, la proposición que queríamos probar es cierta.
+Este método de demostración se basa en suponer que la proposición que queremos probar es falsa, y a continuación, usando su negación como punto de partida, obtener una contradicción. Como consecuencia, la proposición que queríamos probar es cierta. Internamente, se basa en que las únicas opciones para toda posible afirmación bien definida son su veracidad o su falsedad (*principio del tercer excluido*).
 
 !!!ejemplo:# $\sqrt{2}$ es irracional
-   Observación previa: Si $m^2$ es par, entonces $m$ es par. Para probar esta observación basta notar que los factores primos de $m^2$ son los mismos que los de $m$, con exponente doble.
+   Observación previa: Si $m^2$ es par, entonces $m$ es par. Para probar esta observación basta notar que los factores primos de $m^2$ son los mismos que los de $m$, pero con exponente doble, es decir, si la descomposición prima de $m=p_1^{a_1} \dots p_n^{a_n}$, entonces $m^2=p_1^{2a_1} \dots p_n^{2a_n}$, por tanto, si $m^2$ es par, alguno de sus primos debe ser $2$ y, por tanto, la descomposición de $m$ también contiene $2$,... y $m$ es par.
    
    **Demostración.** Supongamos lo contrario, es decir, supongamos que
    
@@ -236,14 +276,16 @@ Este método de demostración se basa en suponer que la proposición que queremo
 
 ### Principio de Inducción Débil
 
-![](./img/Dominoeffect.png align="right" width=220px)Dado $P$, predicado sobre los números naturales, si se verifica:
+![](./img/Dominoeffect.png align="right" width=220px)Dado $P$, predicado sobre los números naturales ^[Definir una función por recursión, dando $f(0)$ y $f(n+1)$ a partir de $f(n)$, es la otra cara de la inducción. Será la forma de construir funciones del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html), y sus propiedades se demostrarán por inducción.], si se verifica:
 
 1.  $P(0)$ (es decir, $0$ verifica el predicado), y además
 2.  Para cada $n\in \mathbb{N}$, si se tiene $P(n)$, entonces se tiene $P(n+1)$.
 
 Entonces, para todo $n\in \mathbb{N}$ se verifica $P(n)$.
 
-!!!ejemplo:# $1+...+n=\frac{n(n+1)}{2}$
+!!!ejemplo:# 
+   $1+...+n=\frac{n(n+1)}{2}$
+   
    **Demostración:** Por inducción débil sobre $n$:
    
    El caso $n=0$ es obvio, ya que $0=\frac{0\cdot(0+1)}{2}$.
@@ -267,7 +309,9 @@ Dado $P$, predicado sobre los números naturales, si se verifica:
 
 Entonces, para todo $n\in \mathbb{N}$ se verifica $P(n)$.
 
-!!!ejemplo:# Todo número natural, $n\geq 2$, se puede descomponer en producto de primos
+!!!ejemplo:# 
+    Todo número natural, $n\geq 2$, se puede descomponer en producto de primos
+   
    **Demostración:** Lo haremos por inducción fuerte sobre $n$:
    
    Si $n=2$, es obvio, ya que $2$ es primo.
@@ -278,13 +322,15 @@ Entonces, para todo $n\in \mathbb{N}$ se verifica $P(n)$.
    2.  Caso 2: $n$ no primo, por lo que existen $m_1,m_2$, con $1 < m_1,m_2 < n$ tales que $n=m_1 m_2$. Por hipótesis de inducción aplicada sobre $m_1$, $m_2$, se tiene que $m_1=p_1\cdots p_k$, $m_2=q_1\cdots q_l$, donde los $p_i,q_j$ son primos, y por tanto $n=p_1\cdots p_k q_1\cdots q_l$ es producto de primos. 
 
 !!!note
-   Si en vez de verificarse $P(0)$, tenemos que se verifica $P(a)$, para cierto $a\in \mathbb{N}$, entonces el resultado que se obtiene es: $\forall n\geq a\ P(n)$.
+   Al igual que con la inducción débil, si en vez de verificarse $P(0)$, tenemos que se verifica $P(a)$, para cierto $a\in \mathbb{N}$, entonces el resultado que se obtiene es: $\forall n\geq a\ P(n)$.
 
 ### Principio del menor elemento
 
 Dado $A\subseteq \mathbb{N}$, con $A\neq\emptyset$, entonces existe $m=\min(A)$; es decir, existe $m\in A$ tal que $\forall x\in A (m\leq x)$.
 
-!!!ejemplo:# Todo número natural mayor que $1$ es primo o tiene un divisor primo
+!!!ejemplo:# 
+    Todo número natural mayor que $1$ es primo o tiene un divisor primo
+
    **Demostración:** Dado $n\geq 2$, definimos
    
    $$A_n=\{m\in \mathbb{N}:\ 1 < m\leq n\wedge m\text{ divide a } n\}$$
@@ -300,30 +346,81 @@ Dado $A\subseteq \mathbb{N}$, con $A\neq\emptyset$, entonces existe $m=\min(A)$;
 
 ## Cardinalidad
 
+Para medir el tamaño de los conjuntos que aparecerán en este libro necesitamos una forma precisa de compararlos, incluso cuando son infinitos. A lo largo del texto manejaremos conjuntos de números, de sucesiones y de objetos de muy diversa índole, y en más de una ocasión tendremos que decidir si un conjunto se puede poner en fila, es decir, si sus elementos se pueden ir nombrando uno detrás de otro sin dejar ninguno fuera. 
+
+La noción que formaliza esa idea es la de **cardinal**, y se apoya en una observación sencilla: dos conjuntos tienen el mismo tamaño cuando es posible emparejar sus elementos uno a uno. Aplicada a conjuntos infinitos, esa idea produce resultados que chocan con la intuición -- un conjunto infinito puede tener el mismo cardinal que una parte propia suya -- y conduce a una jerarquía de infinitos de tamaños distintos. En esta sección fijamos las definiciones y los ejemplos que usaremos después; en particular, veremos que $\mathbb{N}^2$ es numerable, lo que nos permitirá codificar pares -- y más adelante listas enteras -- de números mediante un solo número natural.
+
 !!!def:#
    * ![](./img/Bijection.svg align="right" width=150px)Dos conjuntos, $A,B$, diremos que tienen el mismo **cardinal**, si existe una aplicación biyectiva entre ellos.
    * Un conjunto, $A$, diremos que es **finito**, si existe $n\in \mathbb{N}$ de forma que $A$ y $\{1,2,...,n\}$ tienen igual cardinal. En este caso se dirá que el cardinal de $A$ es $n$.
    * Un conjunto se dirá **infinito** cuando no sea finito.
-   * Un conjunto, $A$, se dirá numerable si tiene el mismo cardinal que $\mathbb{N}$ (en particular, dicho conjunto es infinito), es decir, existe $f:\mathbb{N}\to A$ biyectiva.
+   * Un conjunto, $A$, se dirá numerable si tiene el mismo cardinal que $\mathbb{N}$ (en particular, $A$ es infinito), es decir, existe $f:\mathbb{N}\to A$ biyectiva.
 
 !!!note
    Tenemos que:
    *   Un conjunto infinito puede tener el mismo cardinal que un subconjunto propio suyo (por ejemplo, $\mathbb{N}$ y el conjunto de los pares). Pero esta posibilidad no se da en los conjuntos finitos.
-   *   $\mathbb{N}, \mathbb{Z} , \mathbb{N}^2$ y $\mathbb{Q}$ tienen el mismo cardinal, es decir, todos ellos son numerables. Una función biyectiva que _numera_ $\mathbb{N}^2$ es la llamada función $J$ de Cantor, que tiene la expresión: $$J(x,y)=\frac{(x+y)(x+y+1)}{2}+x$$
+   *   $\mathbb{N},\ \mathbb{Z},\ \mathbb{N}^2$ y $\mathbb{Q}$ tienen el mismo cardinal, es decir, todos ellos son numerables. Una función biyectiva que _numera_ $\mathbb{N}^2$ es la llamada función $J$ de Cantor, que tiene la expresión: $$J(x,y)=\frac{(x+y)(x+y+1)}{2}+x$$
 
       ![](./img/cantor.svg width=300px)
 
    *   $\mathcal{P}(\mathbb{N})$ no es numerable, en consecuencia, $\mathbb{R}$ no es numerable, es decir, que no existe ninguna biyección entre los números naturales y los números reales.
 
+Veamos el ejemplo de la función $J$ con algo más de detalle:
+
+!!!ejemplo:# La función $J$ de Cantor
+    La función $J$ recorre $\mathbb{N}^2$ por diagonales: primero el par con $x+y=0$, luego los dos con $x+y=1$, luego los tres con $x+y=2$… El primer sumando de $J(x,y)$, $\frac{(x+y)(x+y+1)}{2}=1+2+\dots+(x+y)$, cuenta los pares de las diagonales anteriores, y el segundo, $x$, la posición del par dentro de la suya. Mueve $n$ (o pulsa ▶) para ver qué par recibe cada número:
+
+    :::pieza escena n=0..44@12 animar=n duracion=15 x=-0.6..9 y=-0.6..9 escala=libre d="segmento((0, floor((sqrt(8n+1)-1)/2)), (floor((sqrt(8n+1)-1)/2), 0), discontinua, color=4)" P="punto(n - floor((sqrt(8n+1)-1)/2)*(floor((sqrt(8n+1)-1)/2)+1)/2, floor((sqrt(8n+1)-1)/2) - n + floor((sqrt(8n+1)-1)/2)*(floor((sqrt(8n+1)-1)/2)+1)/2, rastro, radio=6, color=0)" e="texto(P, 'J({P.x}, {P.y}) = {n}')" leyenda="$n$ = {n}; diagonal $x+y$ = {floor((sqrt(8n+1)-1)/2)}"
+
+    Que $J$ sea biyectiva quiere decir que también se puede ir hacia atrás: dado $n$, se busca la diagonal $s=x+y$ en la que cae, y dentro de ella la posición $x$. Las dos direcciones son cálculos sencillos, y eso será importante: en el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html) usaremos una codificación de pares parecida para meter varios números, y luego programas enteros, en un solo número.
+
+~~~~ JS live
+// La función J de Cantor y su inversa
+const J = (x, y) => (x + y) * (x + y + 1) / 2 + x;
+function Jinversa(n) {
+    let s = 0;                        // la diagonal x + y = s en la que cae n
+    while ((s + 1) * (s + 2) / 2 <= n) s++;
+    const x = n - s * (s + 1) / 2;   // la posición dentro de la diagonal
+    return [x, s - x];
+}
+for (let n = 0; n < 10; n++) {
+    const [x, y] = Jinversa(n);
+    console.log(`${n} → (${x}, ${y}) → ${J(x, y)}`);
+}
+console.log("J(1000, 2026) =", J(1000, 2026), "→", Jinversa(J(1000, 2026)));
+~~~~
+
+No todos los conjuntos infinitos se pueden numerar así. El último punto de la nota anterior es un resultado de Cantor, y su demostración es tan importante para este libro como el resultado:
+
+!!!teorema:#cantor-partes $\mathcal{P}(\mathbb{N})$ no es numerable ^[Cantor publicó este argumento en 1891; ya en 1874 había probado, de otra forma, que $\mathbb{R}$ no es numerable.]
+   No existe ninguna aplicación sobreyectiva $f:\mathbb{N}\to\mathcal{P}(\mathbb{N})$; en particular, no existe ninguna biyectiva.
+
+!!!demo
+   Sea $f:\mathbb{N}\to\mathcal{P}(\mathbb{N})$ una aplicación cualquiera. Veamos que $f$ no puede ser sobreyectiva. Para ello, construimos el siguiente subconjunto de $\mathbb{N}$ que se diferencia de cada $f(n)$ (que es un subconjunto de $\mathbb{N}$) precisamente en el número $n$:
+
+   $$D=\{n\in\mathbb{N}: n\notin f(n)\}$$
+
+   Si $f$ fuera sobreyectiva, podríamos alcanzar cualquier subconjunto de $\mathbb{N}$, en particular este conjunto $D$, por lo que existiría $e\in \mathbb{N}$ con $f(e)=D$. Solo hay dos opciones:
+    1. Si $e\in D$, por la definición de $D$ sería $e\notin f(e)=D$.
+    2. Si $e\notin D$, sería $e\in f(e)=D$. 
+   Las dos posibilidades llevan a contradicción, así que $D$ no está en el rango de $f$.
+    
+
+![Figura [diagonal-cantor]: El argumento diagonal. Cada fila es un subconjunto $f(n)$, con un $1$ en la columna $m$ si $m\in f(n)$. $D$ se obtiene cambiando la diagonal: difiere de la fila $n$ al menos en la columna $n$, así que no es ninguna de las filas.](./img/diagonal_cantor.svg width=60%)
+
+Este razonamiento, el **argumento diagonal**, reaparecerá varias veces: en la última sección de este capítulo, para descubrir que los algoritmos tienen que poder no parar; y en el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html), para demostrar que ningún programa puede decidir si otro programa para.
+
 ## El concepto intuitivo de algoritmo
+
+La palabra *algoritmo* pertenece al lenguaje cotidiano: todos hemos seguido alguna vez una receta, un método de cálculo o un procedimiento de resolución de problemas y sabemos reconocer, sin demasiadas dudas, cuándo estamos ante uno. Sin embargo, ese acuerdo intuitivo se desvanece en cuanto se intenta convertir en una definición precisa. ¿Qué es exactamente una instrucción? ¿Qué operaciones deben considerarse admisibles? ¿Cómo exigir que el procedimiento termine y que lo haga con recursos finitos? ¿Basta una descripción en lenguaje natural o hace falta un formalismo? Y, sobre todo, ¿cómo evitar que la palabra «mecánico» con la que explicamos qué es un algoritmo se apoye, a su vez, en la noción de algoritmo? Ninguna de estas preguntas tiene una respuesta inmediata, y elecciones distintas dan lugar a nociones ligeramente distintas. Por eso conviene empezar por una descripción informal, como la que sigue, y dejar para más adelante la tarea de fijar con precisión el formalismo con el que se trabajará.
 
 ### Primer intento
 
-Un **algoritmo**, $A$, es una sucesión finita de instrucciones $I_1,...,I_n$, que para cada dato de entrada, $x$, nos proporciona al cabo de un número finito de pasos un dato de salida, que denominamos resultado de aplicar el algoritmo $A$ sobre $x$, y denotamos $A(x)$
+Un **algoritmo**, $A$, es una sucesión finita de instrucciones $I_1,...,I_n$, que para cada dato de entrada, $x$, nos proporciona al cabo de un número finito de pasos un dato de salida, que denominamos resultado de aplicar el algoritmo $A$ sobre $x$, y denotamos $A(x)$.
 
 !!!note
    ![](./img/LampFlowchart-es.svg align="right" width=170px)Tenemos que:
-   *   Un algoritmo debe proporcionar, a partir de un dato de entrada $x$, un resultado mediante un procedimiento totalmente mecánico, que pueda ser llevado a cabo por un ordenador.
+   *   Un algoritmo debe proporcionar, a partir de un dato de entrada $x$, un resultado mediante un procedimiento totalmente mecánico, que pueda ser llevado a cabo por un ordenador ^[Hasta los años cuarenta, un *computer* era una persona que calculaba con lápiz y papel. Turing analizó en 1936 qué puede hacer una persona así, y de ese análisis salió su máquina: lo veremos en el capítulo de [Máquinas de Turing](../Maquinas_de_Turing/index.html).].
    *   Un algoritmo debe poder representarse a partir de una cadena finita de caracteres en un alfabeto finito.
    *   Cada una de las instrucciones de un algoritmo debe especificar de manera precisa una operación efectiva, es decir, que debe poder realizarse en un tiempo finito y con unos recursos finitos (espacio).
 
@@ -348,7 +445,7 @@ Un **algoritmo**, $A$, es una sucesión finita de instrucciones $I_1,...,I_n$, q
    Fin Para
    Devolver SI.
    ```
-   3. Como ejemplo de un algoritmo que no trabaja con números damos el siguiente de ordenación alfabética de cadenas. Para ello, suponemos dado un alfabeto finito, $\Sigma$, en el que los símbolos tienen un orden dado (por ejemplo, piénsese en el alfabeto con la ordenación habitual). Dadas dos palabras $u,v$ sobre dicho alfabeto, el orden de los símbolos induce un orden sobre las palabras, similar al que se utiliza en los diccionarios. El siguiente algoritmo, dadas $u,v$ devuelve el valor del predicado $u < v$:
+   3. Como ejemplo de un algoritmo que no trabaja con números damos el siguiente de ordenación alfabética de cadenas. Para ello, suponemos dado un alfabeto finito, $\Sigma$, en el que los símbolos tienen un orden dado (por ejemplo, piénsese en el alfabeto occidental con la ordenación habitual). Dadas dos palabras $u,v$ sobre dicho alfabeto, el orden de los símbolos induce un orden sobre las palabras, similar al que se utiliza en los diccionarios. El siguiente algoritmo, dadas $u,v$ devuelve el valor del predicado $u < v$:
    ```none
    ALF :Entrada : u=u_1...u_n, v=v_1...v_m
    k <- min(n,m)
@@ -367,9 +464,73 @@ Un **algoritmo**, $A$, es una sucesión finita de instrucciones $I_1,...,I_n$, q
    ALF(u,v)
    ```
 
-Vamos a restringirnos a algoritmos que trabajen sobre números naturales. Puesto que los algoritmos vienen descritos por una sucesión de caracteres en un alfabeto finito fijo, podemos ordenar las palabras de dicho alfabeto, usando el algoritmo VAR, descrito anteriormente, asignándole a cada algoritmo el número correspondiente a la posición que ocupa. Además, y lo que es de vital importancia, la forma en que somos capaces de asignar a cada algoritmo su número y viceversa (es decir, conocido el número, _decodificarlo_ para obtener el algoritmo correspondiente) es un proceso mecanizable, es decir, que se puede calcular de manera efectiva por medio de un algoritmo.
+Los cinco ejemplos anteriores se traducen directamente a cualquier lenguaje de programación. Aquí están en JavaScript, línea a línea como arriba:
 
-Supongamos que $A_0,A_1,...,A_n,...$ es la numeración de los algoritmos codificados. Es decir, $A_k$ es el algoritmo que ocupa la posición $k$-ésima. En este caso, podemos definir el siguiente algoritmo:
+~~~~ JS live
+function Q(m, n) {             // el cociente de m entre n (n > 0)
+    for (let k = 0; k <= m; k++)
+        if ((k + 1) * n > m) return k;
+}
+function R(m, n) {             // el resto
+    const q = Q(m, n);
+    return m - n * q;
+}
+function P(n) {                // ¿es primo n (n > 1)?
+    for (let k = 2; k <= n - 1; k++)
+        if (R(n, k) === 0) return "NO";
+    return "SI";
+}
+function ALF(u, v) {           // ¿u < v en el orden alfabético?
+    const k = Math.min(u.length, v.length);
+    for (let i = 0; i < k; i++) {
+        if (u[i] < v[i]) return "SI";
+        if (v[i] < u[i]) return "NO";
+    }
+    if (u.length < v.length) return "SI";
+    return "NO";
+}
+function VAR(u, v) {           // primero las más cortas
+    if (u.length < v.length) return "SI";
+    if (v.length < u.length) return "NO";
+    return ALF(u, v);
+}
+console.log("Q(17, 5) =", Q(17, 5), " R(17, 5) =", R(17, 5));
+console.log([2, 9, 13, 91, 97].map(n => `P(${n}) = ${P(n)}`).join(", "));
+console.log('ALF("zz", "aaa") =', ALF("zz", "aaa"));
+console.log('VAR("zz", "aaa") =', VAR("zz", "aaa"));
+~~~~
+
+En este libro vamos a restringirnos a algoritmos que trabajen sobre números naturales. Puesto que los algoritmos vienen descritos por una sucesión de caracteres en un alfabeto finito fijo, podemos ordenar las palabras de dicho alfabeto, usando el algoritmo VAR, descrito anteriormente, asignándole a cada algoritmo el número correspondiente a la posición que ocupa. Además, y lo que es de vital importancia, la forma en que somos capaces de asignar a cada algoritmo su número y viceversa (es decir, conocido el número, _decodificarlo_ para obtener el algoritmo correspondiente) es un proceso mecanizable, es decir, que se puede calcular de manera efectiva por medio de un algoritmo.
+
+Con un alfabeto de dos símbolos, $\{a,b\}$, la numeración es esta: $0$ es la palabra vacía, $1$ y $2$ son $a$ y $b$, de $3$ a $6$ van las cuatro palabras de longitud $2$… Las dos direcciones, de número a palabra y de palabra a número, son algoritmos:
+
+~~~~ JS live
+const alfabeto = ["a", "b"];
+function palabra(k) {             // la palabra número k en el orden de VAR
+    let u = "";
+    while (k > 0) {
+        k--;
+        u = alfabeto[k % alfabeto.length] + u;
+        k = Math.floor(k / alfabeto.length);
+    }
+    return u;
+}
+function numero(u) {              // el número de la palabra u
+    let k = 0;
+    for (const c of u) k = k * alfabeto.length + alfabeto.indexOf(c) + 1;
+    return k;
+}
+for (let k = 0; k < 15; k++) console.log(k, JSON.stringify(palabra(k)));
+console.log('numero("abba") =', numero("abba"), "→", palabra(numero("abba")));
+// es el orden de VAR: cada palabra va antes que la siguiente
+const enOrden = [...Array(500).keys()]
+    .every(k => VAR(palabra(k), palabra(k + 1)) === "SI");
+console.log("¿en el orden de VAR?", enOrden);
+~~~~
+
+Con el alfabeto de un lenguaje de programación, la palabra que ocupa la posición $k$ casi nunca es un programa correcto; pero se puede comprobar si lo es, y saltar las que no. Así se obtiene una lista de todos los algoritmos efectivos.
+
+Supongamos que $A_0,A_1,...,A_n,...$ es la numeración de los algoritmos codificados. Es decir, $A_k$ es el algoritmo que ocupa la posición $k$-ésima en ese orden. En este caso, podemos definir el siguiente algoritmo:
 ```none
 D :Entrada : n de N
 Hallar A_n
@@ -377,9 +538,11 @@ Calcular A_n(n)
 Devolver A_n(n)+1 y Parar.
 ```
 
-Como $D$ es un algoritmo que recibe como entrada un número natural, y devuelve un número, debe aparecer en la enumeración de los algoritmos que dimos anteriormente, es decir, existe $e\in \mathbb{N}$ tal que $D=A_e$, pero en este caso: $D(e)=A_e(e)$; y por otra parte, por la definición de $D$, $D(e)=A_e(e)+1$.
+![Figura [diagonal-algoritmos]: El argumento de la figura [diagonal-cantor], con algoritmos: la fila $n$ son los valores de $A_n$, y $D$ suma $1$ a la diagonal, así que difiere de cada $A_n$ en la entrada $n$.](./img/diagonal_algoritmos.svg width=60%)
 
-Esto es: $A_e(e)+1=A_e(e)\rightarrow 1=0$, lo que nos lleva a una contradicción.
+Como $D$ es un algoritmo que recibe como entrada un número natural, y devuelve un número, debe aparecer en la enumeración de los algoritmos que dimos anteriormente, es decir, existe $e\in \mathbb{N}$ tal que $D=A_e$, pero en este caso, siguiendo un razonamiento similar al método diagonal de Cantor que vimos anteriormente, obtenemos que, por una parte: $D(e)=A_e(e)$ (porque $D = A_e$); y, por otra parte, por la definición de $D$, tenemos que $D(e)=A_e(e)+1$.
+
+Como ambos valores deben ser iguales: $A_e(e)+1=A_e(e)$ se deduce que $1=0$, lo que nos lleva a una contradicción.
 
 Si analizamos todo lo dicho anteriormente, observamos que la contradicción se debe a que la definición intuitiva de algoritmo que hemos dado no es la apropiada, ya que no podemos exigir que un algoritmo pare siempre sobre cualquier dato de entrada y mantener simultáneamente la exigencia de que sea posible describir los algoritmos como cadenas de caracteres de un alfabeto finito fácilmente reconocibles. Esto nos lleva a modificar nuestra definición, permitiendo que incluya la posibilidad de que, en ciertos datos de entrada, el algoritmo no proporcione ningún resultado:
 
@@ -391,4 +554,12 @@ Un algoritmo, $A$, es una sucesión finita de instrucciones $I_1,...,I_n$, que a
 2.  Cuál es la siguiente instrucción que debe llevarse a cabo. Si tal instrucción no existe, decimos que el algoritmo para y debe, entonces, proporcionar un dato de salida, o resultado, que notaremos por $A(x)$.
 
 !!!note
-   Dado $x$, escribiremos $A(x)\downarrow$ para indicar que el algoritmo $A$ para sobre el dato de entrada $x$, y $A(x)\uparrow$ para indicar que no para.
+   Dado $x$, escribiremos $A(x)\downarrow$ para indicar que el algoritmo $A$ para sobre el dato de entrada $x$, y $A(x)\uparrow$ para indicar que no para (no devuelve nada).
+
+Con esta definición, el algoritmo $D$ que hemos definido anteriormente sigue existiendo, y sigue siendo algún $A_e$. Pero ahora $D(e)$ se calcula ejecutando $A_e(e)$, es decir, ejecutando el propio $D$ sobre $e$, que vuelve a ejecutar $A_e(e)$… y nunca para. Así que debe ocurrir que $D(e)\uparrow$ y $A_e(e)\uparrow$, y la igualdad $D(e)\simeq A_e(e)+1$ no es ninguna contradicción: los dos lados están indefinidos. 
+
+Lo que el argumento diagonal permitirá demostrar ahora es otra cosa, que nos ocupará buena parte del libro: si los algoritmos pueden no parar, no hay ningún algoritmo que sepa de antemano cuáles paran a partir del número que tiene asociado ($e$). Lo haremos con todo rigor en el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html), una vez que hayamos precisado qué es un algoritmo.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

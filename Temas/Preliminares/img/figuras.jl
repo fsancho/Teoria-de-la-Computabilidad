@@ -8,6 +8,9 @@ Julia (escribe el SVG a mano), así que no necesita ningún paquete:
 - tipos_de_funciones.svg: una función cualquiera, una inyectiva, una sobreyectiva y una biyectiva, con flechas.
 - composicion.svg: la composición g ∘ f de f: A → B y g: B → C.
 - cantor.svg: la función J de Cantor, J(x, y) = (x + y)(x + y + 1)/2 + x, que recorre ℕ² por diagonales.
+- diagonal_cantor.svg: el argumento diagonal de Cantor: los subconjuntos f(0), f(1), … de ℕ como filas de 0 y 1, y D,
+  la diagonal cambiada, que no es ninguna fila.
+- diagonal_algoritmos.svg: el mismo argumento con los algoritmos A₀, A₁, … y sus valores: D(n) = A_n(n) + 1.
 =#
 
 const TINTA = "#1d3a5f"         # el acento del códice
@@ -164,7 +167,71 @@ function cantor(fichero; n = 4)
     escribir_svg(fichero, px(n) + 60, y0 + 42, t)
 end
 
+# ── El argumento diagonal ─────────────────────────────────────────────────────────────────────────────────────────
+
+"""
+Una tabla infinita (se ven sus primeras filas y columnas) con la DIAGONAL resaltada y, debajo, la fila nueva que se
+construye cambiando cada valor de la diagonal: no puede ser ninguna de las filas, porque difiere de la fila n en la
+columna n. La misma figura sirve para los subconjuntos de ℕ (filas de 0 y 1) y para los algoritmos (filas de valores).
+"""
+function diagonal(fichero, filas, valores, nueva, columna)
+    n = length(valores)                       # filas y columnas que se ven
+    celda, x0, y0 = 46, 86, 40
+    t = String[]
+    for j in 0:n-1                            # las columnas: 0, 1, 2, …
+        push!(t, texto(x0 + (j + 0.5) * celda, y0 - 12, "$j"; tam = 15, color = GRIS))
+    end
+    push!(t, texto(x0 + (n + 0.5) * celda, y0 - 12, "…"; tam = 15, color = GRIS))
+    push!(t, texto(x0 + n * celda / 2, y0 - 30, columna; tam = 14, cursiva = true, color = GRIS))
+    for i in 0:n-1
+        y = y0 + i * celda
+        push!(t, texto(x0 - 12, y + celda / 2 + 6, filas[i+1]; tam = 16, ancla = "end"))
+        for j in 0:n-1
+            diag = i == j
+            push!(t, """<rect x="$(x0 + j * celda + 2)" y="$(y + 2)" width="$(celda - 4)" height="$(celda - 4)" rx="6" fill="$(diag ? SUAVE : "white")" stroke="$TINTA" stroke-width="$(diag ? 2.4 : 1)"/>""")
+            push!(t, texto(x0 + (j + 0.5) * celda, y + celda / 2 + 6, valores[i+1][j+1]; tam = 16,
+                           color = diag ? TINTA : "#222"))
+        end
+        push!(t, texto(x0 + (n + 0.5) * celda, y + celda / 2 + 6, "…"; tam = 15, color = GRIS))
+    end
+    push!(t, texto(x0 + n * celda / 2, y0 + n * celda + 18, "⋮"; tam = 18, color = GRIS))
+    # la fila nueva, la diagonal cambiada
+    yD = y0 + n * celda + 34
+    push!(t, texto(x0 - 12, yD + celda / 2 + 6, nueva[1]; tam = 16, ancla = "end", color = TINTA))
+    for j in 0:n-1
+        push!(t, """<rect x="$(x0 + j * celda + 2)" y="$(yD + 2)" width="$(celda - 4)" height="$(celda - 4)" rx="6" fill="$TINTA"/>""")
+        push!(t, texto(x0 + (j + 0.5) * celda, yD + celda / 2 + 6, nueva[2][j+1]; tam = 16, color = "white"))
+        # de la diagonal a la fila nueva (al principio: las casillas, blancas, la tapan)
+        pushfirst!(t, """<line x1="$(x0 + (j + 0.5) * celda)" y1="$(y0 + (j + 1) * celda - 4)" x2="$(x0 + (j + 0.5) * celda)" y2="$(yD - 2)" stroke="$TINTA" stroke-width="1" stroke-dasharray="3,4" opacity="0.6"/>""")
+    end
+    push!(t, texto(x0 + (n + 0.5) * celda, yD + celda / 2 + 6, "…"; tam = 15, color = GRIS))
+    escribir_svg(fichero, x0 + (n + 1) * celda + 12, yD + celda + 8, t)
+end
+
+"Los subconjuntos f(0), f(1), … de ℕ, como filas de 0 y 1 (1 si m ∈ f(n)), y D = {n : n ∉ f(n)}."
+function diagonal_cantor(fichero)
+    bits = ["1 0 1 1 0 1", "0 0 0 0 0 0", "1 1 1 1 1 1", "0 1 0 0 1 1", "1 0 0 1 0 0", "0 1 1 0 1 1"]
+    valores = [split(b) for b in bits]
+    nueva = [v[i] == "1" ? "0" : "1" for (i, v) in enumerate(valores)]
+    filas = ["<tspan font-style=\"italic\">f</tspan>($i)" for i in 0:5]
+    diagonal(fichero, filas, valores, ("<tspan font-style=\"italic\">D</tspan>", nueva),
+             "¿pertenece m a f(n)? (1 sí, 0 no)")
+end
+
+"Los algoritmos A₀, A₁, … y sus valores A_n(m), y D(n) = A_n(n) + 1."
+function diagonal_algoritmos(fichero)
+    numeros = [[0, 1, 2, 3, 4, 5], [7, 7, 7, 7, 7, 7], [0, 2, 4, 6, 8, 10],
+               [1, 0, 1, 0, 1, 0], [0, 1, 4, 9, 16, 25], [3, 1, 4, 1, 5, 9]]
+    valores = [string.(f) for f in numeros]
+    nueva = [string(numeros[i][i] + 1) for i in 1:6]
+    filas = ["<tspan font-style=\"italic\">A</tspan><tspan font-size=\"11\" dy=\"4\">$i</tspan>" for i in 0:5]
+    diagonal(fichero, filas, valores, ("<tspan font-style=\"italic\">D</tspan>", nueva),
+             "A<tspan font-size=\"10\" dy=\"4\">n</tspan><tspan dy=\"-4\">(m): el valor de A</tspan><tspan font-size=\"10\" dy=\"4\">n</tspan><tspan dy=\"-4\"> en la entrada m</tspan>")
+end
+
 producto_cartesiano(joinpath(@__DIR__, "producto_cartesiano.svg"))
 tipos_de_funciones(joinpath(@__DIR__, "tipos_de_funciones.svg"))
 composicion(joinpath(@__DIR__, "composicion.svg"))
 cantor(joinpath(@__DIR__, "cantor.svg"))
+diagonal_cantor(joinpath(@__DIR__, "diagonal_cantor.svg"))
+diagonal_algoritmos(joinpath(@__DIR__, "diagonal_algoritmos.svg"))

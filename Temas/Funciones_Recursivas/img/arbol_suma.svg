@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <polyline points="240,64 110,118" fill="none" stroke="#1d3a5f" stroke-width="1.6"/>
+  <polyline points="240,64 370,118" fill="none" stroke="#1d3a5f" stroke-width="1.6"/>
+  <polyline points="370,160 300,214" fill="none" stroke="#1d3a5f" stroke-width="1.6"/>
+  <polyline points="370,160 440,214" fill="none" stroke="#1d3a5f" stroke-width="1.6"/>
+  <circle cx="240" cy="44" r="22" fill="#1d3a5f"/>
+  <text x="240" y="50" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="white"><tspan font-weight="bold">R</tspan></text>
+  <rect x="81.0" y="120.0" width="58" height="40" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="110" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">Π<tspan font-size="70%" dy="-7">1</tspan><tspan font-size="70%" dx="-6" dy="12">1</tspan><tspan dy="-5"></tspan></text>
+  <circle cx="370" cy="140" r="22" fill="#1d3a5f"/>
+  <text x="370" y="146" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="white"><tspan font-weight="bold">C</tspan></text>
+  <rect x="271.0" y="216.0" width="58" height="40" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="300" y="242" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222"><tspan font-style="italic">S</tspan></text>
+  <rect x="411.0" y="216.0" width="58" height="40" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="440" y="242" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">Π<tspan font-size="70%" dy="-7">3</tspan><tspan font-size="70%" dx="-6" dy="12">3</tspan><tspan dy="-5"></tspan></text>
+  <text x="274" y="38" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">sum</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)</text>
+  <text x="110" y="184" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>) = <tspan font-style="italic">x</tspan></text>
+  <text x="110" y="202" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">el caso <tspan font-style="italic">y</tspan> = 0</text>
+  <text x="404" y="136" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">h</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>, <tspan font-style="italic">z</tspan>) = <tspan font-style="italic">z</tspan> + 1</text>
+  <text x="404" y="154" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">el paso de <tspan font-style="italic">y</tspan> a <tspan font-style="italic">y</tspan> + 1</text>
+  <text x="440" y="280" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">toma <tspan font-style="italic">z</tspan> = <tspan font-style="italic">sum</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)</text>
+</svg>

@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="304" viewBox="0 0 590 304">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <text x="20" y="34" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">las baldosas</text>
+  <polygon points="24,50 76,50 50.0,76.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="76,50 76,102 50.0,76.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="76,102 24,102 50.0,76.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="24,102 24,50 50.0,76.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="24" y="50" width="52" height="52" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="50.0" y="120" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">1</text>
+  <polygon points="98,50 150,50 124.0,76.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="150,50 150,102 124.0,76.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="150,102 98,102 124.0,76.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="98,102 98,50 124.0,76.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="98" y="50" width="52" height="52" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="124.0" y="120" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">2</text>
+  <polygon points="24,136 76,136 50.0,162.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="76,136 76,188 50.0,162.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="76,188 24,188 50.0,162.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="24,188 24,136 50.0,162.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="24" y="136" width="52" height="52" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="50.0" y="206" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">3</text>
+  <polygon points="98,136 150,136 124.0,162.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="150,136 150,188 124.0,162.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="150,188 98,188 124.0,162.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="98,188 98,136 124.0,162.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="98" y="136" width="52" height="52" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="124.0" y="206" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">4</text>
+  <text x="480" y="38" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">un trozo del</text>
+  <text x="480" y="54" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">cubrimiento</text>
+  <polygon points="200,24 238,24 219.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,24 238,62 219.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,62 200,62 219.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,62 200,24 219.0,43.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,24 276,24 257.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,24 276,62 257.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,62 238,62 257.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,62 238,24 257.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,24 314,24 295.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,24 314,62 295.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,62 276,62 295.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,62 276,24 295.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,24 352,24 333.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,24 352,62 333.0,43.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,62 314,62 333.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,62 314,24 333.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,24 390,24 371.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,24 390,62 371.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,62 352,62 371.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,62 352,24 371.0,43.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,24 428,24 409.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,24 428,62 409.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,62 390,62 409.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,62 390,24 409.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,24 466,24 447.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,24 466,62 447.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,62 428,62 447.0,43.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,62 428,24 447.0,43.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="24" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="200,62 238,62 219.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,62 238,100 219.0,81.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,100 200,100 219.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,100 200,62 219.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,62 276,62 257.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,62 276,100 257.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,100 238,100 257.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,100 238,62 257.0,81.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,62 314,62 295.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,62 314,100 295.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,100 276,100 295.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,100 276,62 295.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,62 352,62 333.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,62 352,100 333.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,100 314,100 333.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,100 314,62 333.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,62 390,62 371.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,62 390,100 371.0,81.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,100 352,100 371.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,100 352,62 371.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,62 428,62 409.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,62 428,100 409.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,100 390,100 409.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,100 390,62 409.0,81.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,62 466,62 447.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,62 466,100 447.0,81.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,100 428,100 447.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,100 428,62 447.0,81.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="62" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="200,100 238,100 219.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,100 238,138 219.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,138 200,138 219.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,138 200,100 219.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,100 276,100 257.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,100 276,138 257.0,119.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,138 238,138 257.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,138 238,100 257.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,100 314,100 295.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,100 314,138 295.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,138 276,138 295.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,138 276,100 295.0,119.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,100 352,100 333.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,100 352,138 333.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,138 314,138 333.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,138 314,100 333.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,100 390,100 371.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,100 390,138 371.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,138 352,138 371.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,138 352,100 371.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,100 428,100 409.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,100 428,138 409.0,119.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,138 390,138 409.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,138 390,100 409.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,100 466,100 447.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,100 466,138 447.0,119.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,138 428,138 447.0,119.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,138 428,100 447.0,119.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="100" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="200,138 238,138 219.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,138 238,176 219.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,176 200,176 219.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,176 200,138 219.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,138 276,138 257.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,138 276,176 257.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,176 238,176 257.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,176 238,138 257.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,138 314,138 295.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,138 314,176 295.0,157.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,176 276,176 295.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,176 276,138 295.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,138 352,138 333.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,138 352,176 333.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,176 314,176 333.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,176 314,138 333.0,157.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,138 390,138 371.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,138 390,176 371.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,176 352,176 371.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,176 352,138 371.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,138 428,138 409.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,138 428,176 409.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,176 390,176 409.0,157.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,176 390,138 409.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,138 466,138 447.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,138 466,176 447.0,157.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,176 428,176 447.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,176 428,138 447.0,157.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="138" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="200,176 238,176 219.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,176 238,214 219.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,214 200,214 219.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,214 200,176 219.0,195.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,176 276,176 257.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,176 276,214 257.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,214 238,214 257.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,214 238,176 257.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,176 314,176 295.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,176 314,214 295.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,214 276,214 295.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,214 276,176 295.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,176 352,176 333.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,176 352,214 333.0,195.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,214 314,214 333.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,214 314,176 333.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,176 390,176 371.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,176 390,214 371.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,214 352,214 371.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,214 352,176 371.0,195.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,176 428,176 409.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,176 428,214 409.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,214 390,214 409.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,214 390,176 409.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,176 466,176 447.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,176 466,214 447.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,214 428,214 447.0,195.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,214 428,176 447.0,195.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="176" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="200,214 238,214 219.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,214 238,252 219.0,233.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,252 200,252 219.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,252 200,214 219.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,214 276,214 257.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,214 276,252 257.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,252 238,252 257.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,252 238,214 257.0,233.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,214 314,214 295.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,214 314,252 295.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,252 276,252 295.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,252 276,214 295.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,214 352,214 333.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,214 352,252 333.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,252 314,252 333.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,252 314,214 333.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,214 390,214 371.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,214 390,252 371.0,233.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,252 352,252 371.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,252 352,214 371.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,214 428,214 409.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,214 428,252 409.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,252 390,252 409.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,252 390,214 409.0,233.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,214 466,214 447.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,214 466,252 447.0,233.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,252 428,252 447.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,252 428,214 447.0,233.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="214" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="200,252 238,252 219.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,252 238,290 219.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,290 200,290 219.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="200,290 200,252 219.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="200" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="238,252 276,252 257.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,252 276,290 257.0,271.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,290 238,290 257.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="238,290 238,252 257.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="238" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="276,252 314,252 295.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,252 314,290 295.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,290 276,290 295.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="276,290 276,252 295.0,271.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="276" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="314,252 352,252 333.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,252 352,290 333.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,290 314,290 333.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="314,290 314,252 333.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <rect x="314" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="352,252 390,252 371.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,252 390,290 371.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,290 352,290 371.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="352,290 352,252 371.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="352" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="390,252 428,252 409.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,252 428,290 409.0,271.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,290 390,290 409.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="390,290 390,252 409.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <rect x="390" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+  <polygon points="428,252 466,252 447.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,252 466,290 447.0,271.0" fill="#56b4e9" stroke="white" stroke-width="0.8"/>
+  <polygon points="466,290 428,290 447.0,271.0" fill="#009e73" stroke="white" stroke-width="0.8"/>
+  <polygon points="428,290 428,252 447.0,271.0" fill="#e69f00" stroke="white" stroke-width="0.8"/>
+  <rect x="428" y="252" width="38" height="38" fill="none" stroke="#1d3a5f" stroke-width="1"/>
+</svg>

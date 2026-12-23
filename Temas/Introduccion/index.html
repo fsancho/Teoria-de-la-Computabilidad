@@ -2,19 +2,63 @@
 
 # Introducción
 
+Imagina que te encargan un programa muy útil: uno que lea el código de cualquier otro programa y diga, antes de ejecutarlo, si acabará o se quedará dando vueltas para siempre. Sería una herramienta magnífica, que impediría meterse en bucles infinitos, evitar errores y ahorrar computación y soluciones inválidas... Ningún compilador lo trae, y no es por falta de ingenio: **ese programa no se puede escribir**. Este libro cuenta por qué, y lo cuenta con la precisión de las matemáticas: qué quiere decir exactamente que algo «se puede calcular», qué se puede calcular y qué no, y por qué la frontera está justo donde está.
+
 La **Teoría de la Computabilidad** ^[También llamada **Teoría de la Recursión**... veremos por qué a lo largo de este libro.] es una de las cuatro grandes patas en las que se basa la Lógica Matemática ^[Junto a la Teoría de Conjuntos, la Teoría de Modelos y la Teoría de la Demostración.], y el fundamento de la Informática Teórica ^[Junto con la Teoría de Autómatas, Teoría de Lenguajes y Máquinas.], y se ocupa del estudio y clasificación de las relaciones y aplicaciones computables.
 
-Desde los inicios del razonamiento formal, se reconoce una metodología clara en la resolución de problemas, destacando aquellos para los que se conoce un algoritmo o procedimiento mecánico que permite obtener su solución ^[Por ejemplo, calcular el máximo común divisor de dos números enteros (algoritmo de Euclides), o el cálculo de los números primos (la criba de Eratóstenes).]. De hecho, hasta principios del siglo XX se pensaba que siempre existían estos algoritmos, pero que era cuestión de tiempo poder determinarlos.
+Desde los inicios del razonamiento formal, se reconoce una metodología clara en la resolución de problemas, destacando aquellos para los que se conoce un algoritmo o procedimiento mecánico que permite obtener su solución ^[Por ejemplo, calcular el máximo común divisor de dos números enteros (algoritmo de Euclides), o el cálculo de los números primos (la criba de Eratóstenes).]. De hecho, hasta principios del siglo XX se pensaba que siempre existían estos algoritmos, y que era solo cuestión de tiempo poder determinarlos.
 
 Es posible que la primera exposición explícita acerca de la posibilidad de no existencia de un algoritmo concreto se deba a Tietze, que en 1908 dijo de los grupos de presentación finita:
 
 > ...*la cuestión acerca de cuándo dos grupos son isomorfos
 > no es soluble en general*.
 
-En realidad, el detonante puede provenir de las cuestiones fundamentales que David Hilbert formuló en 1900, en el Congreso Internacional de Matemáticos de París: entre sus problemas, el décimo pedía un procedimiento que decidiera, en un número finito de pasos, si una ecuación diofántica tiene solución entera. Años después, con su programa para fundamentar las matemáticas, Hilbert pretendía crear un sistema matemático formal completo y consistente en el cual todas las aseveraciones fueran planteadas con precisión. En el centro de este objetivo estaba encontrar un algoritmo que determinara la verdad o falsedad de cualquier proposición en el sistema formal de las matemáticas ^[Conocido como *Entscheidungsproblem* (problema de la decisión).]. En caso de que Hilbert hubiese cumplido su objetivo, cualquier problema bien definido se resolvería simplemente al ejecutar dicho algoritmo.
+En realidad, el detonante puede provenir de las cuestiones fundamentales que David Hilbert formuló en 1900, en el Congreso Internacional de Matemáticos de París: entre sus problemas, el famoso décimo problema pedía *un procedimiento que decidiera, en un número finito de pasos, si una ecuación diofántica tiene solución entera*.
 
-Fue precisamente este problema, en la forma en que lo plantearon Hilbert y Ackermann en 1928 (la decidibilidad de la lógica de predicados), lo que llevó a proponer diversas formalizaciones del concepto informal de función mecánicamente computable ^[Principalmente, por parte de investigadores como Gödel, Church, Kleene, Post y Turing.].
+!!!note:Ecuaciones Diofánticas
+    Una **ecuación diofántica** es una ecuación polinómica con coeficientes enteros de la que solo interesan las soluciones enteras. Algunas se resuelven a simple vista: $x^2+y^2=z^2$ tiene la solución $x=3$, $y=4$, $z=5$ (y muchas más). Otras no tienen ninguna, y se ve con un pequeño argumento: $x^2+y^2=3$ no tiene solución, porque los cuadrados de los enteros son $0,1,4,9,\dots$ y ninguna suma de dos de ellos da $3$. Y otras esconden su respuesta muy lejos: la solución más pequeña de $x^2-61y^2=1$ con $y\neq 0$ es $x=1\,766\,319\,049$, $y=226\,153\,980$.
 
-Las diversas formalizaciones se demostraron equivalentes, dando lugar a la *Hipótesis de Church-Turing-Post-Kleene*, que afirma la equivalencia entre el concepto informal de *función mecánica* (o algorítmicamente computable), y el concepto formal de *aplicación recursiva* ^[Esta hipótesis no es demostrable, y su fundamento último reside en las equivalencias antes mencionadas.].
+Buscar soluciones es un trabajo mecánico: basta probar todas las tuplas de enteros, una tras otra, empezando por las más cercanas al origen. Si hay solución, la búsqueda acaba encontrándola. Pero si no la hay, la búsqueda no termina nunca, y en ningún momento nos dice «no hay»; y si nos cansamos antes, tampoco sabemos si la solución estaba un poco más allá. Pruébalo: este bloque se ejecuta en la página (cambia las ecuaciones o el límite y vuelve a ejecutarlo).
+
+~~~~ JS live
+// Busca una solución entera de p(x, y) = 0 probando los pares (x, y)
+// cada vez más lejos del origen: primero los de |x|, |y| ≤ 0, luego ≤ 1, …
+// Se rinde al llegar a «hasta».
+function buscarSolucion(p, hasta) {
+    for (let r = 0; r <= hasta; r++)
+        for (let x = -r; x <= r; x++)
+            for (let y = -r; y <= r; y++)
+                if (Math.max(Math.abs(x), Math.abs(y)) === r && p(x, y) === 0)
+                    return `x = ${x}, y = ${y}`;
+    return `ninguna con |x|, |y| ≤ ${hasta}... ¿y más allá?`;
+}
+console.log("x² + y² = 25:", buscarSolucion((x, y) => x*x + y*y - 25, 300));
+console.log("x² + y² = 3:", buscarSolucion((x, y) => x*x + y*y - 3, 300));
+// la de Pell, sin la solución x = ±1, y = 0, que no interesa
+console.log("x² − 61y² = 1:",
+    buscarSolucion((x, y) => y === 0 ? 1 : x*x - 61*y*y - 1, 300));
+~~~~
+
+Las dos últimas respuestas son idénticas, y sin embargo una ecuación no tiene solución y la otra sí. Lo que pedía Hilbert era otra cosa: un procedimiento que respondiera **siempre**, en un número finito de pasos, «sí» o «no».
+
+Años después, con su programa para fundamentar las matemáticas, Hilbert pretendía crear un sistema matemático formal completo y consistente en el cual todas las aseveraciones fueran planteadas con precisión. En el centro de este objetivo estaba encontrar un algoritmo que determinara la verdad o falsedad de cualquier proposición en el sistema formal de las matemáticas ^[Conocido como *Entscheidungsproblem* (problema de la decisión).]. En caso de que Hilbert hubiese cumplido su objetivo, cualquier problema bien definido se resolvería simplemente al ejecutar dicho algoritmo. No pudo ser: en 1931, Gödel demostró que un sistema formal que contenga la aritmética, y cuyas demostraciones se puedan comprobar mecánicamente, si solo demuestra verdades, no las demuestra todas. Lo veremos, con las herramientas de este libro, al final del capítulo de [Reducciones y Problemas Indecidibles](../Reducciones/index.html#la_incompletitud).
+
+Fue precisamente este problema, en la forma en que lo plantearon Hilbert y Ackermann en 1928 (*la decidibilidad de la lógica de predicados*), lo que llevó a proponer diversas formalizaciones del concepto informal de función mecánicamente computable ^[Principalmente, por parte de investigadores como Gödel, Church, Kleene, Post y Turing.]. Hacía falta algo que hasta entonces no se había necesitado: para **dar** un algoritmo basta con escribirlo, y todos reconocerán que lo es; pero para demostrar que un algoritmo **no existe** hay que poder hablar de todos los algoritmos posibles, y para eso hace falta una definición precisa de qué es un algoritmo.
+
+![Figura [linea-tiempo]: De los problemas de Hilbert a la respuesta a su décimo problema. Los años no están a escala: son los hitos de esta introducción, en su orden.](./img/linea_del_tiempo.svg width=85%)
+
+Las diversas formalizaciones se demostraron equivalentes, dando lugar a la *Hipótesis de Church-Turing-Post-Kleene*, que afirma la equivalencia entre el concepto informal de *función mecánica* (o algorítmicamente computable), y el concepto formal de *aplicación recursiva* ^[Esta hipótesis no es demostrable, y su fundamento último reside en las equivalencias antes mencionadas. Por eso se denomina *Hipótesis* y no se ha intentado probar por medios serios.].
+
+El décimo problema de Hilbert tuvo que esperar más: en 1970, Matiyasevich, completando el trabajo de Davis, Putnam y Robinson, demostró que el algoritmo que pedía Hilbert no existe. Su resultado dice algo más preciso: los conjuntos que se pueden describir con ecuaciones diofánticas son exactamente los **recursivamente enumerables**, los que se pueden recorrer con una búsqueda como la del bloque de arriba, y que estudiaremos en el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html). Allí veremos que hay conjuntos así para los que ninguna búsqueda puede responder también «no», y en el capítulo de [Reducciones y Problemas Indecidibles](../Reducciones/index.html), cómo se sigue de ello que el algoritmo de Hilbert no existe.
 
 Este libro está dedicado al estudio de diferentes clases de aplicaciones recursivas, desde las recursivas primitivas, hasta las parciales recursivas, pasando por las recursivas generales, así como al de diversas clases de relaciones, como las recursivas primitivas, las recursivamente enumerables y las recursivas, donde veremos ciertos teoremas fundamentales de la Teoría de la Recursión. Para ello, nos basaremos inicialmente en una aproximación más mecanicista de este tipo de funciones por medio de un lenguaje de programación (de interés únicamente teórico) que permitirá acercarnos a estos conceptos abstractos de una forma más amable y sencilla.
+
+![Figura [mapa-libro]: Los capítulos del libro, en su orden. Los tres sombreados son tres formas de definir lo computable que resultarán ser la misma.](./img/mapa_del_libro.svg width=90%)
+
+El recorrido es el de la figura [mapa-libro] que sigue un camino como el de la figura [linea-tiempo] pero contado al revés: primero la definición precisa, luego sus consecuencias. Los [Preliminares](../Preliminares/index.html) reúnen las herramientas matemáticas, entre ellas dos que serán protagonistas: las funciones que no están definidas en todas partes y el argumento diagonal de Cantor. En [Programas y Funciones Computables](../Programas/index.html) se define un lenguaje de programación, GOTO, de solo cuatro instrucciones, y con él qué es una función computable. En [Funciones Recursivas](../Funciones_Recursivas/index.html) se llega a las mismas funciones por otro camino, sin programas, y se convierte cada programa en un número, de modo que los programas puedan ser datos de otros programas. [Máquinas de Turing](../Maquinas_de_Turing/index.html) presenta el modelo con el que Turing respondió a Hilbert, una cinta y una cabeza que lee y escribe, y demuestra que calcula lo mismo que GOTO. Con eso, [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) demuestra que el programa del primer párrafo no existe, y mucho más: que ninguna propiedad no trivial de lo que calculan los programas se puede decidir, y que un programa puede, sin embargo, conocer su propio código. [Programas sobre Listas](../Listas/index.html) cambia los números por listas, como hacen los lenguajes reales, y comprueba que la frontera no se mueve; allí el intérprete universal es un programa del propio lenguaje. Por último, [Reducciones y Problemas Indecidibles](../Reducciones/index.html) compara los problemas imposibles entre sí, los encuentra fuera de la informática, en ecuaciones y juegos de fichas, y acaba con el teorema de incompletitud de Gödel.
+
+!!!note Cómo leer este libro
+   * **Los programas se ejecutan aquí.** Los bloques de código que encontrarás en los diversos capítulos (como el de arriba) se ejecutan en el navegador, en JavaScript, sin instalar nada: se pueden cambiar (con **✎ Editar**) y volver a ejecutar. Cada capítulo carga las librerías del libro, que siguen fielmente el texto: un intérprete de GOTO (`Goto.js`), las funciones recursivas con su notación (`Recursivas.js`), la aritmetización de los programas (`Aritmetizacion.js`), las máquinas de Turing (`Turing.js`) y el lenguaje de listas (`Listas.js`). La página [Empieza aquí](../../Julia/empieza.html) explica cómo usarlas, también fuera del libro.
+   * **Los ejercicios que se proponen se corrigen solos**: se escribe la solución en su bloque y, con **✓ Comprobar**, la página la pone a prueba.
+   * Las secciones marcadas como **avanzadas** se pueden saltar en una primera lectura, y las **notas al margen** son comentarios y precisiones que no interrumpen el hilo.
+   * Al final de cada sección hay unas preguntas, **¿Lo has entendido?**, para comprobar si has asimilado los conceptos presentados y estás preparado para entender los siguientes.

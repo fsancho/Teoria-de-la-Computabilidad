@@ -4,7 +4,17 @@
 
 ![](./img/Kurt_godel_1926.jpg align="left" width=130px) Se presentan en este capítulo los conjuntos recursivamente enumerables, y se estudian los primeros casos de separación entre estos y los conjuntos recursivos por medio del problema de la parada y el Teorema de Rice, que se apoya en el Teorema de Parametrización ($S^m_n$).
 
+Es el capítulo que responde a la pregunta de la [Introducción](../Introduccion/index.html): ¿hay un programa que, dado otro, diga si este acabará? La herramienta es el argumento diagonal que ya usamos en los [Preliminares](../Preliminares/index.html#cardinalidad), ahora aplicado a la lista $\varphi_0,\varphi_1,\varphi_2,\dots$ de todas las funciones computables que nos dejó numerada, y ejecutable con un único programa universal, el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html). De ahí saldrá el primer problema que ningún algoritmo resuelve, el de la parada. Después aparece una clase de conjuntos a medio camino, los recursivamente enumerables: los que un programa sabe *reconocer* (si la respuesta es «sí», acaba diciéndolo) aunque no siempre *decidir* (si es «no», puede no acabar nunca). 
+
+Y al final, dos teoremas que tratan los programas como datos, el de parametrización y el de recursión, llevan al Teorema de Rice: ninguna propiedad interesante de lo que hace un programa se puede decidir mirando el programa.
+
 ## El Problema de la Parada
+
+Antes de la demostración, la idea. Como los programas están numerados, podemos imaginar una tabla infinita cuya fila $n$ dice, para cada entrada $m$, si $\varphi_n(m)$ para ($\downarrow$) o no ($\uparrow$). Si un algoritmo supiera rellenarla, podríamos escribir un programa $P$ que recorre la diagonal y hace lo contrario: con la entrada $n$, para si $\varphi_n(n)$ no para, y se queda dando vueltas si $\varphi_n(n)$ para. $P$ difiere de la fila $n$ en la columna $n$ (al igual que en el método diagonal), así que no puede ser ninguna fila; pero es un programa, así que tiene que ser alguna. 
+
+Es el argumento de Cantor, y el del segundo intento de definir los algoritmos en los [Preliminares](../Preliminares/index.html#el_concepto_intuitivo_de_algoritmo/segundo_intento), con una diferencia: allí lo que fallaba era la definición de algoritmo; aquí la lista es la de todos los programas, y lo que falla es la suposición de que la tabla se puede rellenar.
+
+![Figura [diagonal-parada]: La tabla de la parada: la casilla $(n,m)$ dice si $\varphi_n(m)$ para ($\downarrow$) o no ($\uparrow$) (los valores son inventados). El programa $P$ de la demostración hace lo contrario que la diagonal: no es ninguna fila, pero, si $HALT$ fuera computable, tendría que serlo.](./img/diagonal_parada.svg width=55%)
 
 !!!proposicion:#
    Sea $HALT(x,y)=\begin{cases} 1 & \text{si } \varphi_y(x)\downarrow\\ 0 & \text{caso contrario}\end{cases}$. Entonces, $HALT:\mathbb{N}^2\to \mathbb{N}$ no es computable.
@@ -32,10 +42,35 @@ Como consecuencia, el conjunto $K=\{n:\ \varphi_n(n)\downarrow\}$ no es recursiv
 !!!def:#
    El conjunto $K$ se denomina el **conjunto de la parada**.
 
+La tentación es esperar: ejecutar el programa un buen rato y, si no ha parado, decir que no parará. Eso es perfectamente computable (es el predicado $STP(x,e,t)$ del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html), con $t$ fijo), pero no es $HALT$: para cualquier límite hay programas que paran justo después. Este, por ejemplo, para con cualquier entrada, y tarda $2x$ pasos:
+
+~~~~ JS live
+cargar("Aritmetizacion.js")
+// Para con cualquier entrada: resta 1 hasta llegar a 0, en 2x pasos
+const cuentaAtras = goto`
+  [A] X <- X - 1
+      IF X != 0 GOTO A
+`
+// El juez impaciente: «si no ha parado en 1000 pasos, no parará»
+const juez = x => STP(x, cuentaAtras, 1000) ? "para" : "no para"
+for (const x of [10, 400, 500, 501, 600]) {
+  const pasos = computacion(cuentaAtras, x).length - 1
+  console.log(`x = ${x}: el juez dice «${juez(x)}»; para en ${pasos} pasos`)
+}
+~~~~
+
+Y no se arregla con un límite que crezca con la entrada o con el programa: si una función recursiva total $t(x,e)$ sirviera de límite para todos, entonces podríamos definir $HALT(x,e)=STP(x,e,t(x,e))$, y sería computable. Los programas que tardan muchísimo en parar son inevitables: no hay forma computable de acotar cuánto.
+
 ## Conjuntos Recursivamente Enumerables
 
+Hasta ahora, la noción de conjunto recursivo respondía a una exigencia muy fuerte: la de poder *decidir* la pertenencia. Un conjunto $A$ es recursivo cuando su función característica $\chi_A$ es total y computable, es decir, cuando hay un programa que, para cada $\vec{x}$, termina y contesta «sí» o «no». Esa exigencia de terminación para *todas* las entradas es la que vamos a relajar en esta sección.
+
+Hay situaciones en las que no sabemos decir «no», pero sí sabemos confirmar el «sí»: un programa que termina y da una respuesta afirmativa cuando $\vec{x}\in A$, y que cuando $\vec{x}\notin A$ puede quedarse trabajando indefinidamente. Los conjuntos que admiten un procedimiento así son los **recursivamente enumerables**. La definición es puramente de dominio: $A$ es r.e. si es el dominio de alguna función parcial computable, esto es, si hay un programa que termina exactamente con las entradas de $A$.
+
+El nombre no es casual: como veremos más adelante en esta misma sección, un conjunto es recursivamente enumerable exactamente cuando sus elementos pueden ser *enumerados*, producidos uno tras otro, por un procedimiento computable --quizá con repeticiones y sin orden --. La noción es, por tanto, asimétrica: comprobar que $\vec{x}\in A$ es una tarea que se termina, mientras que comprobar que $\vec{x}\notin A$ puede no terminarse nunca. Veremos que esa asimetría desaparece justo cuando el complementario también es recursivamente enumerable, y que entonces el conjunto es recursivo; y veremos también que la clase de los conjuntos recursivamente enumerables contiene a los recursivos y es cerrada por uniones e intersecciones.
+
 !!!def:# Conjunto Recursivamente Enumerable
-   Diremos que $A\subseteq \mathbb{N}^n$ es recursivamente enumerable si existe $f\in \mathcal{P}$ tal que $A=dom(f)$.
+   Diremos que $A\subseteq \mathbb{N}^n$ es recursivamente enumerable (r.e.) si existe $f\in \mathcal{P}$ tal que $A=dom(f)$.
 
 !!!proposicion:#
    Si $A\in \mathcal{R}_*$ entonces $A$ es r.e.
@@ -44,12 +79,46 @@ Como consecuencia, el conjunto $K=\{n:\ \varphi_n(n)\downarrow\}$ no es recursiv
    Si $A$ es un conjunto recursivo, entonces $\chi_A \in \mathcal{R}$. Sea $h$ la función calculada por el programa siguiente: $$[B]\ IF\ \chi_A(\vec{x})=0\ GOTO\ B$$  
    Entonces $dom( h )=A$, ya que $h(\vec{x})=\begin{cases} 0& \text{si } \vec{x} \in A\\ \uparrow & \text{si } \vec{x} \notin A\end{cases}$
 
-!!!teorema:# del Complemento
+!!!teorema:#teo-complemento del Complemento
    $A\in \mathcal{R}_*$ si y solo si $A$ y $\mathbb{N}^n-A$ son r.e.
 
 !!!demo
    *   $\Rightarrow$: $A\in \mathcal{R}_* \Rightarrow A,\ \mathbb{N}^n-A \in \mathcal{R}_* \Rightarrow A,\ \mathbb{N}^n-A$ r.e.
    *   $\Leftarrow$: Si $A,\ \mathbb{N}^n-A$ son r.e. entonces existen $f,g \in \mathcal{P}$ tales que: $A=dom(f),\ \mathbb{N}^n-A=dom(g)$. Sea $P$ el siguiente programa: (donde $f=\varphi_p,\ g=\varphi_q$) $$\begin{array}{ll} [A] & IF\ STP^{(n)}(X_1,...,X_n,p,Z)\ GOTO\ B\\ & IF\ STP^{(n)}(X_1,...,X_n,q,Z)\ GOTO\ E\\ & Z\leftarrow Z+1\\ & GOTO\ A\\ [B] & Y \leftarrow Y + 1\\ \end{array}$$ Entonces $\psi_P^{(n)}=\chi_A$.
+
+El programa de la demostración no espera a que uno de los dos programas termine para probar con el otro (eso no resolvería el problema, porque podría esperar para siempre): los ejecuta *por turnos*, con un paso más cada vez, llevando la cuenta en $Z$. Como cada $\vec x$ está en $A$ o en su complementario, uno de los dos acaba parando. En el código siguiente lo probamos con dos programas que solo paran con las entradas pares y con las impares, respectivamente:
+
+~~~~ JS live
+// Para si X es par; si es impar, se queda dando vueltas en [D]
+const siPar = goto`
+  [A] IF X != 0 GOTO B
+      GOTO E
+  [B] X <- X - 1
+      IF X != 0 GOTO C
+  [D] GOTO D
+  [C] X <- X - 1
+      GOTO A
+`
+// Para si X es impar; si es par, se queda dando vueltas en [D]
+const siImpar = goto`
+  [A] IF X != 0 GOTO B
+  [D] GOTO D
+  [B] X <- X - 1
+      IF X != 0 GOTO C
+      GOTO E
+  [C] X <- X - 1
+      GOTO A
+`
+const pPar = expandir(siPar), pImpar = expandir(siImpar)  // STP, sin macros
+// El programa de la demostración: un paso más cada vez, a uno y a otro
+function caracteristica(x) {
+  for (let z = 0; ; z++) {
+    if (STP(x, pPar, z)) return 1      // IF STP(X, p, Z) GOTO B
+    if (STP(x, pImpar, z)) return 0    // IF STP(X, q, Z) GOTO E
+  }
+}
+for (let x = 0; x < 8; x++) console.log(`χ(${x}) = ${caracteristica(x)}`)
+~~~~
 
 !!!proposicion:#
    Sean $B,C\subseteq \mathbb{N}^n$. Entonces: $$B,C\text{ r.e.}\Rightarrow B\cup C,\ B\cap C\text{ r.e.}$$
@@ -60,7 +129,9 @@ Como consecuencia, el conjunto $K=\{n:\ \varphi_n(n)\downarrow\}$ no es recursiv
    Y\leftarrow f(X_1,...,X_n)\\
    Y\leftarrow g(X_1,...,X_n)
    \end{array}$$  
-   entonces $B\cap C=dom(\psi_P^{(n)})$, y por tanto, es r.e. Si $f=\varphi_p,\ g=\varphi_q$, sea $Q$ el programa:  
+   entonces $B\cap C=dom(\psi_P^{(n)})$, y por tanto, es r.e. 
+
+    Si $f=\varphi_p,\ g=\varphi_q$, sea $Q$ el programa:  
    $$\begin{array}{ll}
    [A] & IF\ STP^{(n)}(X_1,...,X_n,p,Z)\ GOTO\ E\\
    & IF\ STP^{(n)}(X_1,...,X_n,q,Z)\ GOTO\ E\\
@@ -81,6 +152,25 @@ Como consecuencia, el conjunto $K=\{n:\ \varphi_n(n)\downarrow\}$ no es recursiv
    *   $1\Rightarrow 2$: Si $A$ es r.e., existe $e\in \mathbb{N},\ A=dom(\varphi_e)$. Sea $x_0\in A$ fijo, definimos: $$f(n)=\begin{cases} l(n) & \text{si }STP(l(n),e,r(n))\\ x_0 & \text{en otro caso} \end{cases}$$ entonces $f\in \mathcal{PR}$. Obviamente $rang(f)\subseteq A$; además, si $x\in A$, entonces existe $t\in \mathbb{N},\ STP(x,e,t)$, luego $f(\langle x,t \rangle)=x$.
    *   $2\Rightarrow 3\Rightarrow 4$: Triviales.
    *   $4\Rightarrow 1$: Sea $h=\varphi_e,\ A=rang( h )$, y $P$ el siguiente programa: $$\begin{array}{ll} [A] & IF\ \neg STP(Z_1,e,Z_2)\ GOTO\ B\\ & Z_3\leftarrow h(Z_1)\\ & IF\ Z_3=X\ GOTO\ E\\ [B] & Z_1 \leftarrow Z_1 + 1\\ & IF\ Z_1\leq Z_2\ GOTO\ A\\ & Z_2 \leftarrow Z_2 + 1\\ & Z_1\leftarrow 0\\ & GOTO\ A \end{array}$$ entonces, $dom(\psi_P)=A$. (Este último resultado se conoce como **Teorema del rango**). 
+
+La función $f$ de la demostración de $1\Rightarrow 2$ es un recorrido: cada $n$ es un par $\langle x,t\rangle$, una entrada y un número de pasos, y $f(n)$ da $x$ si el programa para con la entrada $x$ en $t$ pasos o menos (si no, repite un elemento conocido, $x_0$). Como todos los pares aparecen, cada elemento de $A$ sale tarde o temprano, muchas veces y sin orden. Con $A$ el conjunto de los pares, el dominio del programa `siPar` de antes, y $x_0=0$ el resultado sería:
+
+~~~~ JS live
+// La f de la demostración, para A = dom(siPar) y x0 = 0
+const enumera = n => STP(l(n), pPar, r(n)) ? l(n) : 0
+const primeros = Array.from({length: 100}, (_, n) => enumera(n))
+console.log("f(0), …, f(99):", primeros.join(" "))
+// Cada x par sale por primera vez en n = ⟨x, t⟩, con t los pasos que tarda
+for (let x = 0; x <= 10; x += 2) {
+  let t = 0
+  while (!STP(x, pPar, t)) t++
+  const n = par(x, t)
+  console.log(`x = ${x} para en ${t} pasos: f(⟨${x}, ${t}⟩) = f(${n}) =`,
+              enumera(n))
+}
+~~~~
+
+La lista no repite el orden de los números, y $x_0$ ocupa casi todos los huecos; pero no se deja ninguno. Con los impares no ocurriría nunca: $f$ no los da, y ningún número de pasos lo cambia.
 
 !!!def:#
    Sea $A\subseteq \mathbb{N}^n$. La función $\chi_A^*:\mathbb{N}^n \dashrightarrow \mathbb{N}$ definida por  
@@ -115,9 +205,15 @@ Como consecuencia, el conjunto $K=\{n:\ \varphi_n(n)\downarrow\}$ no es recursiv
 !!!demo
    Si $TOT$ fuera r.e., entonces existiría una función $f\in \mathcal{R}$, tal que $TOT=rang(f)$. Sea $g:\mathbb{N} \to \mathbb{N}$, definida por $g(x)=\varphi_{f(x)}(x)+1$, que es recursiva, luego existiría $n\in \mathbb{N},\ g=\varphi_{f(n)}$, pero entonces: $g(n)=\varphi_{f(n)}(n)+1=g(n)+1$, lo que es una contradicción.
 
+Con esto, los conjuntos de este capítulo quedan cada uno en su sitio (figura [clases]). Los recursivos son exactamente los que son r.e. y tienen el complementario r.e. ([[#teo-complemento]]). $K$ es r.e. y no es recursivo, así que $\mathbb{N}-K$ **no es r.e.**: si lo fuera, el [[#teo-complemento]] haría recursivo a $K$. Ni siquiera se pueden reconocer, entonces, los programas que no paran con su propio índice. Y $TOT$ queda fuera de las dos clases: no es r.e., y tampoco lo es su complementario, aunque esto último lo demostraremos en el capítulo de [Reducciones y Problemas Indecidibles](../Reducciones/index.html). Saber si un programa para con *una* entrada es difícil; saber si para con *todas* lo es más.
+
+![Figura [clases]: Los subconjuntos de $\mathbb{N}$. Los r.e. se pueden reconocer; los de complementario r.e., refutar; los recursivos, las dos cosas. $K$ y $\mathbb{N}-K$ están cada uno en una sola clase, y $TOT$ en ninguna.](./img/clases.svg width=65%)
+
+Aquí acaba también la historia del décimo problema de Hilbert que contaba la [Introducción](../Introduccion/index.html). Según el teorema de Matiyasevich, sobre el trabajo de Davis, Putnam y Robinson, todo conjunto r.e. es diofántico: para $K$ hay un polinomio $p(n,y_1,\dots,y_k)$ con coeficientes enteros tal que $n\in K$ si y solo si la ecuación $p(n,y_1,\dots,y_k)=0$ tiene solución en números naturales. Un algoritmo que decidiera si una ecuación diofántica tiene solución decidiría si $n\in K$, y eso es imposible por el [[#teo-k]]. (Hilbert preguntaba por soluciones enteras, pero la diferencia no importa: todo número natural es suma de cuatro cuadrados, y cambiando cada $y_i$ por $a_i^2+b_i^2+c_i^2+d_i^2$ las soluciones naturales de una ecuación se convierten en soluciones enteras de otra.) La búsqueda de soluciones de la Introducción, que acaba si hay solución y sigue para siempre si no la hay, es justamente el procedimiento de semidecisión de un conjunto r.e.
+
 ## El Teorema de Parametrización
 
-Un índice $e$ es un programa, y un programa se puede manipular: añadirle instrucciones, fijar alguna de sus entradas... El siguiente resultado dice que fijar unas entradas de un programa es una transformación **efectiva** (de hecho, primitiva recursiva) sobre los índices: de $e$ y de los valores fijados se calcula el índice del nuevo programa, sin ejecutar nada.
+Un índice $e$ es un programa, y un programa se puede manipular: añadirle instrucciones, fijar alguna de sus entradas... El siguiente resultado dice que fijar unas entradas de un programa^[En programación, fijar algunos argumentos de una función para obtener otra con menos argumentos se llama *aplicación parcial* (pariente de la *currificación*, llamada así por Haskell Curry). El teorema dice que en GOTO se puede hacer sobre el texto del programa, antes de ejecutarlo.] es una transformación **efectiva** (de hecho, primitiva recursiva) sobre los índices: de $e$ y de los valores fijados se calcula el índice del nuevo programa, sin ejecutar nada.
 
 !!!teorema:#teo-smn de Parametrización ($S^m_n$)
    Para cada $m,n\geq 1$ existe una función primitiva recursiva $S^m_n:\mathbb{N}^{n+1}\to\mathbb{N}$ tal que, para todos $x_1,\dots,x_m,u_1,\dots,u_n,e\in\mathbb{N}$:
@@ -159,7 +255,7 @@ Un índice $e$ es un programa, y un programa se puede manipular: añadirle instr
    & \simeq\varphi^{(m)}_{S^m_k(u_1,\dots,u_k,S^{m+k}_1(u_{k+1},e))}(\vec{x})
    \end{array}$$
 
-Con la librería `Aritmetizacion.js` (la del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html)), `Smn(m, u1, …, un, e)` calcula $S^m_n(u_1,\dots,u_n,e)$ como en la demostración, sin ejecutar nada. Con un programa en lugar de su número da el programa $Q_u$, que se puede leer y ejecutar. Aquí, un programa $P$ con $\psi_P^{(2)}(x,u)=u$, y $S^1_1(4,\#(P))$:
+Con la librería `Aritmetizacion.js` (la del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html)), la función `Smn(m, u1, …, un, e)` calcula $S^m_n(u_1,\dots,u_n,e)$ como en la demostración, sin ejecutar nada. Con un programa en lugar de su número da el programa $Q_u$, que se puede leer y ejecutar. Aquí, un programa $P$ con $\psi_P^{(2)}(x,u)=u$, y $S^1_1(4,\#(P))$:
 
 ~~~~ JS live
 cargar("Aritmetizacion.js")
@@ -177,7 +273,8 @@ const Q = Smn(1, 4, P)
 mostrar(Q)
 console.log("ψ_Q(7) =", Q(7), "  ψ_P(7, 4) =", P(7, 4))
 const e = numero(P), s = Smn(1, 4, e)
-console.log("#(P) tiene", String(e).length, "cifras;  S¹₁(4, #(P)) = #(Q):", s === numero(Q), "  φ_s(7) =", U(7, s))
+console.log("#(P) tiene", String(e).length, "cifras")
+console.log("S¹₁(4, #(P)) = #(Q):", s === numero(Q), "  φ_s(7) =", U(7, s))
 ~~~~
 
 !!!ejemplo:#ej-composicion Un índice para la composición
@@ -186,6 +283,48 @@ console.log("#(P) tiene", String(e).length, "cifras;  S¹₁(4, #(P)) = #(Q):", 
    En efecto, la función $h(x,a,b)\simeq U_1(U_1(x,b),a)\simeq\varphi_a(\varphi_b(x))$ es recursiva, luego existe $e$ tal que $h=\varphi_e^{(3)}$. Basta tomar $c(a,b)=S^1_2(a,b,e)$, pues:
 
    $$\varphi_{c(a,b)}(x)\simeq\varphi_e^{(3)}(x,a,b)\simeq\varphi_a(\varphi_b(x))$$
+
+## El Teorema de Recursión
+
+Si $g$ es una función recursiva total, podemos verla como una transformación de programas: a cada programa, de índice $x$, le asocia otro, de índice $g(x)$. El teorema de recursión de Kleene dice que **toda** transformación de este tipo deja algún programa igual, no como texto, sino en lo que calcula. Y su demostración, que solo usa el programa universal y el [[#teo-smn]], enseña cómo un programa puede trabajar con su propio índice.
+
+!!!teorema:#teo-recursion de Recursión (Kleene)
+   Para toda función recursiva total $g:\mathbb{N}\to\mathbb{N}$ existe $e\in\mathbb{N}$ tal que $\varphi_e=\varphi_{g(e)}$.
+
+!!!demo
+   Consideremos la función
+   $$h(x,u)\simeq U_1\left(x,\ g\left(S^1_1(u,u)\right)\right)\simeq\varphi_{g(S^1_1(u,u))}(x)$$
+   que es recursiva, por ser composición de funciones recursivas ($g$ es total, así que $g(S^1_1(u,u))$ está siempre definido). Sea $d$ un índice de $h$, es decir, $h=\varphi^{(2)}_d$, y tomemos $e=S^1_1(d,d)$. Por el [[#teo-smn]], para todo $x$:
+   $$\varphi_e(x)=\varphi_{S^1_1(d,d)}(x)\simeq\varphi^{(2)}_d(x,d)=h(x,d)\simeq\varphi_{g(S^1_1(d,d))}(x)=\varphi_{g(e)}(x)$$
+
+!!!observacion:#obs-porque-recursion Por qué funciona la diagonal
+    La dificultad parece insalvable: para que un programa se comporte como el de índice $g(e)$ tendría que conocer $e$, es decir, su propio índice, y un programa no lleva escrito su propio índice. El [[#teo-smn]] elimina esa dificultad: no hace falta que el programa se conozca, porque el índice se le puede **inyectar desde fuera** como dato. La función $S^1_1(u,u)$ es exactamente eso: el programa de índice $u$ con el número $u$ incorporado como constante.
+
+    Con ese recurso, la demostración es una diagonal en dos pasos:
+    *   Primero se construye $h$, que recibe un índice $u$ cualquiera, forma el programa «$u$ con $u$ como dato», le aplica $g$ y ejecuta el resultado: $h(x,u)\simeq\varphi_{g(S^1_1(u,u))}(x)$. Aquí $u$ es un dato; $h$ no sabe nada de sí misma.
+    *   Después se le da a $h$ su propio índice $d$. El programa $e=S^1_1(d,d)$ es «$h$ con $d$ como dato», y al ejecutarse hace $h(x,d)\simeq\varphi_{g(S^1_1(d,d))}(x)=\varphi_{g(e)}(x)$: el número que $h$ recibe como dato coincide con el índice del programa que lo recibe.
+
+    Es la misma idea del argumento diagonal de Cantor, aplicar un objeto a sí mismo, pero aquí no hay paradoja: la igualdad que se obtiene no es sintáctica —no se afirma que $e=g(e)$ ni que los dos programas tengan el mismo texto— sino extensional, que calculan la misma función. Por eso $g(x)=x+1$ no es un contraejemplo: no tiene ningún punto fijo numérico, pero sí tiene un punto fijo «en lo que calcula».
+
+    Conviene subrayar que la construcción es efectiva: dado un índice de $g$ se obtiene un índice de $h$ por composición, y de ahí $e=S^1_1(d,d)$. El teorema no solo asegura que el punto fijo existe, sino que se puede calcular a partir de $g$, aunque el número que resulta sea, en la práctica, astronómico.
+
+!!!note
+   El teorema no dice que $e=g(e)$, lo que en general es falso (por ejemplo, para $g(x)=x+1$), sino que los programas de índices $e$ y $g(e)$ calculan la misma función. Y el truco de la demostración es el de una frase que se cita a sí misma: $h$ recibe un índice $u$ y aplica $S^1_1(u,u)$, es decir, construye el programa $u$ con su propio índice como dato; aplicado a $d$, ese programa es justamente $e$.
+
+La forma más útil del teorema permite que un programa use su propio índice como un dato más:
+
+!!!corolario:#cor-recursion
+   Para toda función recursiva $f:\mathbb{N}^2\dashrightarrow\mathbb{N}$ existe $e\in\mathbb{N}$ tal que, para todo $x$, $\varphi_e(x)\simeq f(x,e)$.
+
+!!!demo
+   Sea $a$ un índice de $f$, $f=\varphi^{(2)}_a$, y sea $g(u)=S^1_1(u,a)$, que es primitiva recursiva (y total). Por el [[#teo-recursion]], existe $e$ tal que $\varphi_e=\varphi_{g(e)}$, y entonces:
+   $$\varphi_e(x)\simeq\varphi_{g(e)}(x)=\varphi_{S^1_1(e,a)}(x)\simeq\varphi^{(2)}_a(x,e)=f(x,e)$$
+
+!!!ejemplo:#ej-autoindice Programas que hablan de sí mismos
+   *   Con $f(x,y)=y$, existe $e$ tal que $\varphi_e(x)=e$ para todo $x$: un programa que, con cualquier entrada, devuelve **su propio índice**.
+   *   Con $f(x,y)\simeq 0$ si $x=y$ y $f(x,y)\uparrow$ si $x\neq y$ (que es recursiva: es $f(x,y)\simeq(\mu z)(|x-y|=0)$, que vale $0$ si $x=y$ y no está definida si $x\neq y$), existe $e$ tal que $dom(\varphi_e)=\{e\}$: un programa que solo para con su propio índice.
+
+   Los índices de estos programas son números enormes (el de la suma ya tenía unas $10^{28}$ cifras), y no se pueden calcular aquí. En el capítulo [Programas sobre Listas](../Listas/index.html) veremos este mismo teorema con programas que son listas, y allí el programa que devuelve su propio código se puede construir y ejecutar.
 
 ## El Teorema de Rice
 
@@ -218,6 +357,11 @@ En lo que sigue, $f_\emptyset$ denota la función unaria que no está definida e
 
    *   $f_\emptyset\in\Gamma$. Entonces $\Gamma'=\mathcal{P}^{(1)}-\Gamma$ verifica también $\emptyset\subsetneq\Gamma'\subsetneq\mathcal{P}^{(1)}$, y $f_\emptyset\notin\Gamma'$. Además, $R_{\Gamma'}=\mathbb{N}-R_\Gamma$, que sería recursivo (los conjuntos recursivos son cerrados bajo complementario), lo que contradice el caso anterior aplicado a $\Gamma'$.
 
+!!!note: Otra demostración, con el Teorema de Recursión
+   Supongamos que $R_\Gamma$ es recursivo. Como $\Gamma$ no es vacía ni las contiene todas, hay un índice $a$ con $\varphi_a\in\Gamma$ y otro $b$ con $\varphi_b\notin\Gamma$. La función
+   $$g(x)=\begin{cases} b & \text{si } x\in R_\Gamma\\ a & \text{si } x\notin R_\Gamma\end{cases}$$
+   es recursiva y total (definida por casos), así que, por el [[#teo-recursion]], existe $e$ con $\varphi_e=\varphi_{g(e)}$. Si $e\in R_\Gamma$, entonces $\varphi_e=\varphi_b\notin\Gamma$, es decir, $e\notin R_\Gamma$; y si $e\notin R_\Gamma$, entonces $\varphi_e=\varphi_a\in\Gamma$, es decir, $e\in R_\Gamma$. En los dos casos, una contradicción. (El programa $e$ pregunta si él mismo está en $R_\Gamma$ y hace lo contrario.)
+
 !!!corolario:#
    Los siguientes conjuntos no son recursivos:
    $$\{e:\ \varphi_e \in \mathcal{PR}\},\ \{e:\ \varphi_e \in \mathcal{R}\},\ \{e:\ \text{dom}(\varphi_e)=\emptyset\}$$
@@ -228,3 +372,10 @@ En lo que sigue, $f_\emptyset$ denota la función unaria que no está definida e
 
 !!!note
    El Teorema de Rice habla de propiedades de la **función** calculada, no del programa: si $\varphi_a=\varphi_b$, entonces $a\in R_\Gamma\Leftrightarrow b\in R_\Gamma$. Propiedades del programa como «tiene menos de $10$ instrucciones» o «usa la variable $Z_3$» sí son decidibles (basta decodificar el índice).
+
+!!!note: Lo que Rice dice de la programación
+   *   **¿Calculan lo mismo dos programas?** Fijado $a$, el conjunto $\{e:\ \varphi_e=\varphi_a\}$ es $R_\Gamma$ para $\Gamma=\{\varphi_a\}$, así que no es recursivo: no hay ningún algoritmo que, dado un programa, diga si es equivalente a uno fijado, y menos aún uno que lo diga de dos programas cualesquiera. Un compilador que optimiza no comprueba que su versión calcula lo mismo que la original: solo aplica transformaciones que lo garantizan por construcción.
+   *   **¿Es correcto este programa?** Si $g$ es la función que pide un ejercicio, $\{e:\ \varphi_e=g\}$ tampoco es recursivo: ningún corrector automático puede decidir, para todos los programas, si resuelven el ejercicio. Por eso los ejercicios de este libro se comprueban con pruebas, que miran unas pocas entradas: una prueba puede encontrar un error, pero no asegurar que no lo hay.
+   *   **Lo que sí se puede es aproximar.** Los analizadores de programas responden «sí», «no» o «no lo sé», o se equivocan algunas veces. El teorema dice que esa tercera respuesta, o el error, no se puede eliminar del todo.
+
+Todo este capítulo se ha hecho con números: los programas se convierten en números, y los teoremas transforman números. Funciona, pero los números son tan grandes que los programas que fabrican los teoremas, como el que devuelve su propio índice, no se pueden ni escribir. En el capítulo siguiente, [Programas sobre Listas](../Listas/index.html), cambiaremos los números por listas, la estructura con la que trabajan los intérpretes de verdad: los resultados serán los mismos, el problema de la parada seguirá sin solución, y esta vez el programa universal, el de parametrización y el que devuelve su propio código se podrán escribir y ejecutar.

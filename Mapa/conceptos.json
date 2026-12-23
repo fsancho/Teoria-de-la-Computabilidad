@@ -48,12 +48,36 @@
    "pagina": "Funciones_Recursivas/index.html"
   },
   {
-   "id": "conjuntos_re",
-   "titulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+   "id": "maquinas_de_turing",
+   "titulo": "Máquinas de Turing",
    "bloque": "capitulos",
    "numero": "4",
    "orden": 4,
+   "pagina": "Maquinas_de_Turing/index.html"
+  },
+  {
+   "id": "conjuntos_re",
+   "titulo": "Conjuntos Recursivamente Enumerables. Indecidibilidad",
+   "bloque": "capitulos",
+   "numero": "5",
+   "orden": 5,
    "pagina": "Conjuntos_RE/index.html"
+  },
+  {
+   "id": "listas",
+   "titulo": "Programas sobre Listas",
+   "bloque": "capitulos",
+   "numero": "6",
+   "orden": 6,
+   "pagina": "Listas/index.html"
+  },
+  {
+   "id": "reducciones",
+   "titulo": "Reducciones y Problemas Indecidibles",
+   "bloque": "capitulos",
+   "numero": "7",
+   "orden": 7,
+   "pagina": "Reducciones/index.html"
   }
  ],
  "conceptos": [
@@ -72,7 +96,20 @@
     "seccion": "Introducción",
     "ancla": null
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "maquinas_de_turing",
+     "seccion": "Máquinas de Turing",
+     "ancla": null,
+     "rol": "usa"
+    },
+    {
+     "unidad": "reducciones",
+     "seccion": "Ecuaciones Diofánticas",
+     "ancla": "problemas_indecidibles_fuera_de_la_computaci%C3%B3n/ecuaciones_diof%C3%A1nticas",
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": []
   },
   {
@@ -481,7 +518,14 @@
     "seccion": "Reducción al absurdo",
     "ancla": "pruebas_matem%C3%A1ticas/reducci%C3%B3n_al_absurdo"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "preliminares",
+     "seccion": "Pruebas Matemáticas",
+     "ancla": "pruebas_matem%C3%A1ticas",
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": []
   },
   {
@@ -500,7 +544,14 @@
     "seccion": "Principio de Inducción Débil",
     "ancla": "pruebas_matem%C3%A1ticas/principio_de_inducci%C3%B3n_d%C3%A9bil"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "preliminares",
+     "seccion": "Pruebas Matemáticas",
+     "ancla": "pruebas_matem%C3%A1ticas",
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -659,7 +710,14 @@
     "seccion": "Primer intento",
     "ancla": "el_concepto_intuitivo_de_algoritmo/primer_intento"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "preliminares",
+     "seccion": "El concepto intuitivo de algoritmo",
+     "ancla": "el_concepto_intuitivo_de_algoritmo",
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "recomendable",
@@ -683,7 +741,20 @@
     "seccion": "Primer intento",
     "ancla": "el_concepto_intuitivo_de_algoritmo/primer_intento"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "El Problema de la Parada",
+     "ancla": "los_programas_son_datos/el_problema_de_la_parada",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "La Autorreferencia",
+     "ancla": "la_autorreferencia",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -800,6 +871,24 @@
      "seccion": "Sintaxis de GOTO",
      "ancla": "sintaxis_de_goto",
      "rol": "amplía"
+    },
+    {
+     "unidad": "maquinas_de_turing",
+     "seccion": "De los Programas a las Máquinas",
+     "ancla": "m%C3%A1quinas_y_programas/de_los_programas_las_m%C3%A1quinas",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "El Lenguaje GOTO-L",
+     "ancla": "el_lenguaje_gotol",
+     "rol": "amplía"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "GOTO y GOTO-L Calculan lo Mismo",
+     "ancla": "goto_y_gotol_calculan_lo_mismo",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -832,7 +921,14 @@
     "seccion": "Ejemplos",
     "ancla": "el_lenguaje_de_programaci%C3%B3n_goto/ejemplos"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Macros",
+     "ancla": "el_lenguaje_gotol/macros",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -863,6 +959,12 @@
      "unidad": "funciones_recursivas",
      "seccion": "El Teorema de la Forma Normal",
      "ancla": "el_teorema_de_la_forma_normal",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "El Lenguaje GOTO-L",
+     "ancla": "el_lenguaje_gotol",
      "rol": "usa"
     }
    ],
@@ -902,6 +1004,12 @@
      "seccion": "El Teorema de la Forma Normal",
      "ancla": "el_teorema_de_la_forma_normal",
      "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "El Lenguaje GOTO-L",
+     "ancla": "el_lenguaje_gotol",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -927,7 +1035,14 @@
     "seccion": "Sintaxis de GOTO",
     "ancla": "sintaxis_de_goto"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "El Lenguaje GOTO-L",
+     "ancla": "el_lenguaje_gotol",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -959,7 +1074,20 @@
     "seccion": "Sintaxis de GOTO",
     "ancla": "sintaxis_de_goto"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "maquinas_de_turing",
+     "seccion": "La Máquina",
+     "ancla": "la_m%C3%A1quina",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "El Lenguaje GOTO-L",
+     "ancla": "el_lenguaje_gotol",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -1043,7 +1171,14 @@
     "seccion": "Macros",
     "ancla": "macros"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Macros",
+     "ancla": "el_lenguaje_gotol/macros",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -1374,7 +1509,14 @@
     "seccion": "Funciones Recursivas Totales y Primitivas Recursivas",
     "ancla": "funciones_recursivas_totales_y_primitivas_recursivas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "maquinas_de_turing",
+     "seccion": "De las Máquinas a las Funciones Recursivas",
+     "ancla": "m%C3%A1quinas_y_programas/de_las_m%C3%A1quinas_las_funciones_recursivas",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -1552,7 +1694,14 @@
     "seccion": "Suma, Producto y Cuantificación Acotadas",
     "ancla": "predicados_y_conjuntos_recursivos/suma_producto_y_cuantificaci%C3%B3n_acotadas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "GOTO y GOTO-L Calculan lo Mismo",
+     "ancla": "goto_y_gotol_calculan_lo_mismo",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -1673,7 +1822,14 @@
     "seccion": "Codificación de Programas: Aritmetización",
     "ancla": "codificaci%C3%B3n_de_programas_aritmetizaci%C3%B3n"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Programas sobre Listas",
+     "ancla": null,
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -1870,7 +2026,14 @@
     "seccion": "El Teorema de la Forma Normal",
     "ancla": "el_teorema_de_la_forma_normal"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "conjuntos_re",
+     "seccion": "El Teorema de Recursión",
+     "ancla": "el_teorema_de_recursi%C3%B3n",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -1919,6 +2082,325 @@
    ]
   },
   {
+   "id": "maquinas_de_turing.maquina_turing",
+   "nombre": "Máquina de Turing",
+   "tipo": "modelo",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Modelo de computación de Turing (1936): una cinta infinita de casillas con símbolos de un alfabeto finito (con el blanco B), una cabeza que lee una casilla y un número finito de estados. Formalmente, un conjunto finito de quíntuplas q s s' M q' («en el estado q, si lee s, escribe s', se mueve a la izquierda o a la derecha y pasa a q'») sin dos con el mismo estado y el mismo símbolo leído.",
+   "alias": [
+    "máquinas de Turing",
+    "quíntupla",
+    "máquina determinista"
+   ],
+   "codigo": [
+    "turing"
+   ],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "La Máquina",
+    "ancla": "la_m%C3%A1quina"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "preliminares.alfabeto",
+     "por_que": "los símbolos de la cinta forman un alfabeto finito"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "programas.modelo_computacion",
+     "por_que": "es otro modelo de computación, alternativo al lenguaje GOTO"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.configuracion_turing",
+   "nombre": "Configuración de una máquina de Turing",
+   "tipo": "definicion",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Una terna (q, c, p) con el estado, la cinta y la posición de la cabeza. Su sucesor es el resultado de aplicar la quíntupla que empieza por el estado q y el símbolo leído; si no hay ninguna, la configuración es terminal y la máquina para. Una computación es una sucesión de configuraciones, cada una sucesora de la anterior.",
+   "alias": [
+    "configuración",
+    "sucesor de una configuración",
+    "configuración terminal",
+    "computación de una máquina de Turing"
+   ],
+   "codigo": [
+    "computacion",
+    "traza"
+   ],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "La Máquina",
+    "ancla": "la_m%C3%A1quina"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.maquina_turing",
+     "por_que": "el sucesor se obtiene aplicando una quíntupla de la máquina"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "programas.descripcion_instantanea",
+     "por_que": "es su análogo en GOTO, con el mismo papel del sucesor y de lo terminal"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.turing_computable",
+   "nombre": "Función Turing-computable",
+   "tipo": "definicion",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "La función ψ_M^(n) que calcula una máquina M: con los datos en unario en la cinta, B 1^x1 B … B 1^xn desde la casilla 0, su valor es el número de unos de la cinta al parar, e indefinido si no para. Una función es Turing-computable si es ψ_M^(n) para alguna máquina M.",
+   "alias": [
+    "Turing-computable",
+    "ψ_M",
+    "función calculada por una máquina de Turing"
+   ],
+   "codigo": [
+    "unos"
+   ],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "La Máquina",
+    "ancla": "la_m%C3%A1quina"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.configuracion_turing",
+     "por_que": "el resultado se lee en la configuración terminal de la computación que empieza en la inicial"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "preliminares.funcion_parcial",
+     "por_que": "la función calculada puede no estar definida si la máquina no para"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.goto_turing",
+   "nombre": "Toda función GOTO-computable es Turing-computable",
+   "tipo": "teorema",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Para cada programa P de GOTO hay una máquina de Turing M con ψ_M = ψ_P: la máquina guarda en la cinta los valores de las variables en unario, separados por #, y tiene un grupo de estados por instrucción que busca el bloque de la variable y lo cambia. La construye maquinaDe(P).",
+   "alias": [
+    "simulación de GOTO con máquinas de Turing",
+    "máquina de un programa"
+   ],
+   "codigo": [
+    "maquinaDe"
+   ],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "De los Programas a las Máquinas",
+    "ancla": "m%C3%A1quinas_y_programas/de_los_programas_las_m%C3%A1quinas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.turing_computable",
+     "por_que": "el teorema dice que la función del programa es la de una máquina"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "programas.goto_computable",
+     "por_que": "parte de una función calculada por un programa de GOTO"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "programas.descripcion_instantanea",
+     "por_que": "la demostración comprueba, por inducción, que la máquina sigue las descripciones instantáneas del programa"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "programas.expansion_macros",
+     "por_que": "la construcción trabaja con el programa sin macros"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.turing_recursiva",
+   "nombre": "Toda función Turing-computable es recursiva",
+   "tipo": "teorema",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Una configuración se codifica con cuatro números (estado, símbolo leído y lo que hay a cada lado de la cabeza, en base b); el sucesor, la configuración inicial y la configuración tras t pasos son primitivos recursivos, y ψ_M(x) ≃ UNOS(C(x, μt TERM(C(x, t)))), que es recursiva.",
+   "alias": [
+    "de las máquinas a las funciones recursivas"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "De las Máquinas a las Funciones Recursivas",
+    "ancla": "m%C3%A1quinas_y_programas/de_las_m%C3%A1quinas_las_funciones_recursivas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.turing_computable",
+     "por_que": "es la función que se demuestra recursiva"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.funcion_primitiva_recursiva",
+     "por_que": "Suc, TERM, INI, C y UNOS son primitivas recursivas"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.mu_recursion",
+     "por_que": "la única búsqueda no acotada es la del número de pasos"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.funcion_par",
+     "por_que": "la configuración se guarda como el número ⟨j, ⟨a, ⟨i, d⟩⟩⟩"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "funciones_recursivas.definicion_por_casos",
+     "por_que": "el sucesor se define por casos según el estado y el símbolo"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "funciones_recursivas.forma_normal_kleene",
+     "por_que": "es la misma idea: ejecutar t pasos es primitivo recursivo"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.equivalencia_turing_goto",
+   "nombre": "Equivalencia de las máquinas de Turing, GOTO y las funciones recursivas",
+   "tipo": "teorema",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Una función es Turing-computable si y solo si es GOTO-computable, si y solo si es recursiva. Por eso la Tesis de Church se llama también Tesis de Church-Turing, y el análisis de Turing es su argumento más directo.",
+   "alias": [
+    "Turing-computable equivale a GOTO-computable",
+    "equivalencia de modelos de computación"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "De las Máquinas a las Funciones Recursivas",
+    "ancla": "m%C3%A1quinas_y_programas/de_las_m%C3%A1quinas_las_funciones_recursivas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.goto_turing",
+     "por_que": "da una de las dos direcciones"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.turing_recursiva",
+     "por_que": "da la otra dirección"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.recursivas_goto_computables",
+     "por_que": "cierra el círculo de las recursivas a GOTO"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.maquina_universal",
+   "nombre": "Máquina universal de Turing",
+   "tipo": "teorema",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Una sola máquina de Turing 𝒰 que, con la descripción (el número) de otra y unos datos, hace lo que haría esa otra con esos datos: ψ_𝒰(x, e) ≃ φ_e(x). Existe porque la función universal es recursiva y toda función recursiva la calcula una máquina; es la idea del programa almacenado.",
+   "alias": [
+    "máquina universal",
+    "𝒰"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "La Máquina Universal",
+    "ancla": "la_m%C3%A1quina_universal"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.programa_universal",
+     "por_que": "la máquina universal calcula la función universal"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.goto_turing",
+     "por_que": "traduce a máquina el programa que calcula la función universal"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.castor_afanoso",
+   "nombre": "Castor afanoso",
+   "tipo": "definicion",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "Σ(n) es el mayor número de unos que deja en la cinta, empezando en blanco, una máquina de símbolos B y 1 con a lo sumo n estados con quíntuplas que para; la máquina que lo consigue es un castor afanoso, y S(n) es el mayor número de pasos antes de parar. Solo se conocen hasta n = 5: Σ(5) = 4 098 y S(5) = 47 176 870.",
+   "alias": [
+    "busy beaver",
+    "función del castor afanoso",
+    "Σ(n)",
+    "S(n)"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "El Castor Afanoso",
+    "ancla": "el_castor_afanoso"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.turing_computable",
+     "por_que": "se cuentan los unos que deja una máquina al parar, como en la función que calcula"
+    }
+   ]
+  },
+  {
+   "id": "maquinas_de_turing.teorema_rado",
+   "nombre": "Teorema de Radó",
+   "tipo": "teorema",
+   "unidad": "maquinas_de_turing",
+   "descripcion": "La función Σ del castor afanoso no es computable; más aún, crece más deprisa que cualquier función computable total. Se demuestra sin el argumento diagonal: una máquina que calculara Σ(2x) + 1, precedida de una que escribe n unos, daría Σ(n + c) > Σ(2n), en contra de que Σ es creciente.",
+   "alias": [
+    "Σ no es computable",
+    "no computabilidad del castor afanoso"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "maquinas_de_turing",
+    "seccion": "El Castor Afanoso",
+    "ancla": "el_castor_afanoso"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.castor_afanoso",
+     "por_que": "es el teorema sobre la función Σ"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "maquinas_de_turing.equivalencia_turing_goto",
+     "por_que": "«computable» es Turing-computable, y por la equivalencia vale para cualquier modelo"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "preliminares.reduccion_absurdo",
+     "por_que": "la demostración supone que Σ es computable y llega a una contradicción"
+    }
+   ]
+  },
+  {
    "id": "conjuntos_re.problema_parada",
    "nombre": "Problema de la parada",
    "tipo": "problema",
@@ -1942,6 +2424,30 @@
      "seccion": "Conjuntos Recursivamente Enumerables",
      "ancla": "conjuntos_recursivamente_enumerables",
      "rol": "amplía"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "El Problema de la Parada",
+     "ancla": "los_programas_son_datos/el_problema_de_la_parada",
+     "rol": "amplía"
+    },
+    {
+     "unidad": "reducciones",
+     "seccion": "Reducciones",
+     "ancla": "reducciones",
+     "rol": "ejemplo"
+    },
+    {
+     "unidad": "reducciones",
+     "seccion": "El Problema de Correspondencia de Post",
+     "ancla": "problemas_indecidibles_fuera_de_la_computaci%C3%B3n/el_problema_de_correspondencia_de_post",
+     "rol": "usa"
+    },
+    {
+     "unidad": "reducciones",
+     "seccion": "La Incompletitud",
+     "ancla": "la_incompletitud",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -2210,7 +2716,26 @@
     "seccion": "El Teorema de Rice",
     "ancla": "el_teorema_de_rice"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Rice, Otra Vez",
+     "ancla": "rice_otra_vez",
+     "rol": "amplía"
+    },
+    {
+     "unidad": "reducciones",
+     "seccion": "Reducciones y Problemas Indecidibles",
+     "ancla": null,
+     "rol": "usa"
+    },
+    {
+     "unidad": "reducciones",
+     "seccion": "Reducciones",
+     "ancla": "reducciones",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -2231,6 +2756,663 @@
      "fuerza": "recomendable",
      "id": "funciones_recursivas.programa_universal",
      "por_que": "el programa de la prueba usa U_1"
+    }
+   ]
+  },
+  {
+   "id": "conjuntos_re.teorema_recursion",
+   "nombre": "Teorema de recursión",
+   "tipo": "teorema",
+   "unidad": "conjuntos_re",
+   "descripcion": "Teorema de Kleene: para toda función recursiva total g existe un índice e con φ_e = φ_{g(e)}; en su forma más usada, para toda función recursiva f(x, y) existe e con φ_e(x) ≃ f(x, e), un programa que usa su propio índice como dato.",
+   "alias": [
+    "teorema de recursión de Kleene",
+    "teorema del punto fijo de Kleene"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "conjuntos_re",
+    "seccion": "El Teorema de Recursión",
+    "ancla": "el_teorema_de_recursi%C3%B3n"
+   },
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "El Teorema de Recursión",
+     "ancla": "parametrizaci%C3%B3n_y_recursi%C3%B3n/el_teorema_de_recursi%C3%B3n",
+     "rol": "también se presenta aquí"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.teorema_smn",
+     "por_que": "la demostración construye e = S^1_1(d, d): el programa d con su propio índice como dato"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.programa_universal",
+     "por_que": "la función h(x, u) ≃ U_1(x, g(S^1_1(u, u))) que se fija usa el programa universal"
+    }
+   ]
+  },
+  {
+   "id": "listas.lista",
+   "nombre": "Lista",
+   "tipo": "definicion",
+   "unidad": "listas",
+   "descripcion": "Los datos de GOTO-L: el menor conjunto 𝔻 que contiene la lista vacía nil y, con a y b, cons(a, b) (un árbol binario finito); hd y tl dan su cabeza y su cola, con hd(nil) = tl(nil) = nil. Toda lista es [a1, …, ak] de una única manera.",
+   "alias": [
+    "listas",
+    "nil",
+    "cons",
+    "hd",
+    "tl",
+    "lista vacía"
+   ],
+   "codigo": [
+    "lista",
+    "cons",
+    "hd",
+    "tl",
+    "nil",
+    "valor",
+    "mostrar"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "Listas",
+    "ancla": "listas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "recomendable",
+     "id": "preliminares.conjunto",
+     "por_que": "𝔻 se define como el menor conjunto cerrado bajo cons"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "preliminares.induccion_debil",
+     "por_que": "las propiedades de las listas se prueban por inducción sobre su construcción"
+    }
+   ]
+  },
+  {
+   "id": "listas.numeral",
+   "nombre": "Numeral",
+   "tipo": "definicion",
+   "unidad": "listas",
+   "descripcion": "La lista n̄ = [nil, …, nil] de n elementos nil, que representa al número n en GOTO-L: cons(nil, n̄) es n+1 y tl(n̄) es n−1.",
+   "alias": [
+    "numerales",
+    "longitud de una lista"
+   ],
+   "codigo": [
+    "numeral",
+    "aNumero"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "Listas",
+    "ancla": "listas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.lista",
+     "por_que": "un numeral es una lista de n elementos iguales a nil"
+    }
+   ]
+  },
+  {
+   "id": "listas.lenguaje_goto_l",
+   "nombre": "Lenguaje GOTO-L",
+   "tipo": "modelo",
+   "unidad": "listas",
+   "descripcion": "El lenguaje GOTO con listas en lugar de números: sus instrucciones son V ← cons(U, W), V ← hd(U), V ← tl(U) e IF V ≠ nil GOTO L, y un programa calcula una función parcial ψ_P^(k): 𝔻^k ⇢ 𝔻 con las mismas descripciones instantáneas y computaciones que en GOTO.",
+   "alias": [
+    "GOTO-L",
+    "programa de GOTO-L",
+    "función GOTO-L-computable"
+   ],
+   "codigo": [
+    "gotoL",
+    "traza",
+    "computacion",
+    "sucesor",
+    "psi"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "El Lenguaje GOTO-L",
+    "ancla": "el_lenguaje_gotol"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.lista",
+     "por_que": "las variables de GOTO-L guardan listas y las instrucciones son cons, hd y tl"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "programas.funcion_calculada",
+     "por_que": "la semántica (sucesor, computación y función calculada) se define igual que en GOTO"
+    }
+   ]
+  },
+  {
+   "id": "listas.numero_de_lista",
+   "nombre": "Número de una lista",
+   "tipo": "definicion",
+   "unidad": "listas",
+   "descripcion": "La biyección N: 𝔻 → ℕ con N(nil) = 0 y N(cons(a, b)) = ⟨N(a), N(b)⟩ + 1; con ella cons, hd y tl son funciones primitivas recursivas. Crece de forma doblemente exponencial con la profundidad de la lista.",
+   "alias": [
+    "N(d)",
+    "codificación de listas"
+   ],
+   "codigo": [
+    "numeroDeLista",
+    "listaDeNumero"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "GOTO y GOTO-L Calculan lo Mismo",
+    "ancla": "goto_y_gotol_calculan_lo_mismo"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.lista",
+     "por_que": "es una numeración de las listas, definida por su construcción"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.funcion_par",
+     "por_que": "N(cons(a, b)) es el par de N(a) y N(b) más uno"
+    }
+   ]
+  },
+  {
+   "id": "listas.equivalencia_goto_goto_l",
+   "nombre": "Equivalencia de GOTO y GOTO-L",
+   "tipo": "teorema",
+   "unidad": "listas",
+   "descripcion": "GOTO y GOTO-L calculan lo mismo: un programa de GOTO se traduce instrucción a instrucción a uno de GOTO-L que calcula sobre los numerales, y uno de GOTO-L a uno de GOTO que calcula sobre los números de las listas; así, f es GOTO-computable si y solo si un programa de GOTO-L la calcula sobre los numerales.",
+   "alias": [
+    "traducción de GOTO a GOTO-L"
+   ],
+   "codigo": [
+    "deGoto"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "GOTO y GOTO-L Calculan lo Mismo",
+    "ancla": "goto_y_gotol_calculan_lo_mismo"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.lenguaje_goto_l",
+     "por_que": "compara los programas de GOTO-L con los de GOTO"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "listas.numeral",
+     "por_que": "la traducción de GOTO a GOTO-L representa cada número con su numeral"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "listas.numero_de_lista",
+     "por_que": "la traducción de GOTO-L a GOTO representa cada lista con su número"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "programas.goto_computable",
+     "por_que": "el resultado caracteriza las funciones GOTO-computables"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "funciones_recursivas.recursivas_goto_computables",
+     "por_que": "las funciones primitivas recursivas que simulan cons, hd y tl valen como macros de GOTO"
+    }
+   ]
+  },
+  {
+   "id": "listas.codigo_programa_l",
+   "nombre": "Código de un programa de GOTO-L",
+   "tipo": "definicion",
+   "unidad": "listas",
+   "descripcion": "La lista ⌜P⌝ = [⌜I1⌝, …, ⌜In⌝] que representa un programa, con ⌜I⌝ = [a, b, v, u, w] (etiqueta, tipo y variables, como numerales, con los números de la aritmetización). Toda lista se lee como un programa, por las longitudes de sus elementos, y φ_c es la función que calcula el programa de código c.",
+   "alias": [
+    "⌜P⌝",
+    "φ_c",
+    "programas como datos"
+   ],
+   "codigo": [
+    "codigoDe",
+    "programaDe"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "Los Programas son Datos",
+    "ancla": "los_programas_son_datos"
+   },
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "El Problema de la Parada",
+     "ancla": "los_programas_son_datos/el_problema_de_la_parada",
+     "rol": "usa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.lenguaje_goto_l",
+     "por_que": "codifica las instrucciones y los programas de GOTO-L"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "listas.numeral",
+     "por_que": "cada número del código se escribe como un numeral"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "funciones_recursivas.aritmetizacion",
+     "por_que": "usa los números de variables y etiquetas de la aritmetización, y es su versión con listas"
+    }
+   ]
+  },
+  {
+   "id": "listas.programa_universal_l",
+   "nombre": "Programa universal de GOTO-L",
+   "tipo": "teorema",
+   "unidad": "listas",
+   "descripcion": "Un programa U de GOTO-L, escrito en el propio GOTO-L, tal que U(c, [x1, …, xn]) ≃ φ_c^(n)(x1, …, xn): guarda el estado en una lista y ejecuta el código instrucción a instrucción. Un solo programa sirve para todas las aridades, y puede ejecutarse a sí mismo.",
+   "alias": [
+    "universal de GOTO-L",
+    "intérprete de GOTO-L en GOTO-L"
+   ],
+   "codigo": [
+    "universal",
+    "compactar"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "El Programa Universal",
+    "ancla": "los_programas_son_datos/el_programa_universal"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.codigo_programa_l",
+     "por_que": "U recorre el código del programa que ejecuta"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "funciones_recursivas.programa_universal",
+     "por_que": "es la versión con listas del programa universal de GOTO"
+    }
+   ]
+  },
+  {
+   "id": "listas.teorema_smn_l",
+   "nombre": "Teorema de parametrización con listas",
+   "tipo": "teorema",
+   "unidad": "listas",
+   "descripcion": "Hay un programa S de GOTO-L tal que S(c, u, m̄) es el código de un programa que con x1, …, xm hace lo que el de código c con x1, …, xm, u: le antepone instrucciones que construyen u en X_{m+1}, usando Y como pila.",
+   "alias": [
+    "S con listas"
+   ],
+   "codigo": [
+    "fijar",
+    "parametrizar"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "El Teorema de Parametrización",
+    "ancla": "parametrizaci%C3%B3n_y_recursi%C3%B3n/el_teorema_de_parametrizaci%C3%B3n"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.codigo_programa_l",
+     "por_que": "S construye el código del programa nuevo a partir del código c"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "conjuntos_re.teorema_smn",
+     "por_que": "es la versión con listas del teorema S-m-n"
+    }
+   ]
+  },
+  {
+   "id": "listas.teorema_recursion_l",
+   "nombre": "Teorema de recursión con listas",
+   "tipo": "teorema",
+   "unidad": "listas",
+   "descripcion": "Para todo programa f de GOTO-L con dos entradas hay un código e con φ_e(x) ≃ f(x, e), y para todo t total hay e con φ_e = φ_{t(e)}; el programa e reconstruye su propio código con S. Con f(x, y) = y da un programa que devuelve su propio código.",
+   "alias": [
+    "programa que devuelve su propio código",
+    "quine"
+   ],
+   "codigo": [
+    "autorreferente",
+    "puntoFijo"
+   ],
+   "definido_en": {
+    "unidad": "listas",
+    "seccion": "El Teorema de Recursión",
+    "ancla": "parametrizaci%C3%B3n_y_recursi%C3%B3n/el_teorema_de_recursi%C3%B3n"
+   },
+   "aparece_en": [
+    {
+     "unidad": "listas",
+     "seccion": "Rice, Otra Vez",
+     "ancla": "rice_otra_vez",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "La Autorreferencia",
+     "ancla": "la_autorreferencia",
+     "rol": "amplía"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "listas.teorema_smn_l",
+     "por_que": "e = S(a, a, 1̄): el programa A con su propio código como dato"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "listas.programa_universal_l",
+     "por_que": "la forma φ_e = φ_{t(e)} ejecuta con U el programa de código t(e)"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "conjuntos_re.teorema_recursion",
+     "por_que": "es la versión con listas del teorema de recursión de Kleene"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.reduccion",
+   "nombre": "Reducción",
+   "tipo": "definicion",
+   "unidad": "reducciones",
+   "descripcion": "A se reduce a B (A ≤ B) si hay una función recursiva total f con x ∈ A ⇔ f(x) ∈ B: cada pregunta sobre A se traduce a una sobre B con la misma respuesta. Es transitiva, pasa a los complementarios, y si B es recursivo (o r.e.), también lo es A; leída al revés, si K ≤ B, B no es recursivo.",
+   "alias": [
+    "A ≤ B",
+    "reducción muchos a uno",
+    "reducible"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "Reducciones",
+    "ancla": "reducciones"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.funcion_recursiva_total",
+     "por_que": "la reducción es una función recursiva total"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.conjunto_recursivo",
+     "por_que": "la reducción conserva la recursividad de los conjuntos"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.conjunto_re",
+     "por_que": "la reducción conserva también ser r.e."
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "conjuntos_re.problema_parada",
+     "por_que": "K es el conjunto que se reduce a otros para demostrar que son indecidibles"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.tot_no_re",
+   "nombre": "TOT y su complementario no son r.e.",
+   "tipo": "teorema",
+   "unidad": "reducciones",
+   "descripcion": "K ≤ TOT y ℕ − K ≤ TOT, con reducciones construidas con el teorema de parametrización; como ℕ − K no es r.e., ni TOT ni ℕ − TOT lo son.",
+   "alias": [
+    "K ≤ TOT",
+    "ℕ − K ≤ TOT"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "Reducciones",
+    "ancla": "reducciones"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "reducciones.reduccion",
+     "por_que": "el resultado se obtiene con dos reducciones"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.tot",
+     "por_que": "es el conjunto del que se habla"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.teorema_smn",
+     "por_que": "las dos reducciones son S^1_1(x, a) para un índice a fijo"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.k_re_no_recursivo",
+     "por_que": "se usa que ℕ − K no es r.e."
+    },
+    {
+     "fuerza": "necesario",
+     "id": "funciones_recursivas.predicado_stp",
+     "por_que": "la segunda reducción usa STP(x, x, t) para cortar cuando el programa para"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.conjunto_completo",
+   "nombre": "Conjunto r.e. completo",
+   "tipo": "definicion",
+   "unidad": "reducciones",
+   "descripcion": "Un conjunto r.e. al que se reduce todo conjunto r.e.: el más difícil de los r.e. K lo es, y por la transitividad un conjunto r.e. A es completo si y solo si K ≤ A; lo son también H y el de los índices de dominio no vacío.",
+   "alias": [
+    "r.e. completo",
+    "K es r.e. completo"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "Conjuntos Completos",
+    "ancla": "conjuntos_completos"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "reducciones.reduccion",
+     "por_que": "la completitud se define con la reducción"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.problema_parada",
+     "por_que": "K es el conjunto completo de referencia"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.teorema_smn",
+     "por_que": "la demostración de que K es completo reduce cada dom(φ_e) a K con S^1_1"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.problema_correspondencia_post",
+   "nombre": "Problema de correspondencia de Post",
+   "tipo": "problema",
+   "unidad": "reducciones",
+   "descripcion": "Dado un juego de fichas, pares de palabras (u_i, v_i), decidir si hay una sucesión de índices, con repeticiones, con u_i1⋯u_im = v_i1⋯v_im. Es r.e. (una búsqueda encuentra las soluciones), pero Post demostró en 1946 que no es recursivo, reduciéndole la parada de las máquinas de Turing con fichas que escriben su computación.",
+   "alias": [
+    "PCP",
+    "juego de fichas de Post",
+    "teorema de Post sobre las fichas"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "El Problema de Correspondencia de Post",
+    "ancla": "problemas_indecidibles_fuera_de_la_computaci%C3%B3n/el_problema_de_correspondencia_de_post"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "preliminares.cadena",
+     "por_que": "las fichas son pares de palabras y la solución, una igualdad de concatenaciones"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "reducciones.reduccion",
+     "por_que": "la indecidibilidad se demuestra reduciéndole el problema de la parada"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "maquinas_de_turing.configuracion_turing",
+     "por_que": "las fichas escriben, configuración a configuración, la computación de una máquina"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "conjuntos_re.conjunto_re",
+     "por_que": "el conjunto de los juegos con solución es r.e. y no recursivo"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.decimo_problema_hilbert",
+   "nombre": "Indecidibilidad del décimo problema de Hilbert",
+   "tipo": "teorema",
+   "unidad": "reducciones",
+   "descripcion": "Por el teorema de Matiyasevich hay un polinomio p con n ∈ K si y solo si p(n, y_1, …, y_k) = 0 tiene solución: eso es una reducción de K al conjunto de las ecuaciones diofánticas con solución, que es r.e. completo. Decidir si una ecuación diofántica tiene solución entera es tan difícil como el problema de la parada.",
+   "alias": [
+    "décimo problema de Hilbert",
+    "ecuaciones diofánticas",
+    "teorema de Matiyasevich",
+    "DPRM"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "Ecuaciones Diofánticas",
+    "ancla": "problemas_indecidibles_fuera_de_la_computaci%C3%B3n/ecuaciones_diof%C3%A1nticas"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "reducciones.conjunto_completo",
+     "por_que": "el conjunto de las ecuaciones con solución resulta r.e. completo"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.problema_parada",
+     "por_que": "K es lo que se describe con una ecuación diofántica"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.baldosas_wang",
+   "nombre": "Baldosas de Wang",
+   "tipo": "problema",
+   "unidad": "reducciones",
+   "descripcion": "Cuadrados con cada lado de un color, que se colocan sin girar y con los lados que se tocan del mismo color; el problema es decidir si un juego finito cubre el plano. Cubre el plano si y solo si cubre todos los cuadrados n × n, así que los juegos que no lo cubren forman un conjunto r.e.; Berger (1966) demostró que el problema es indecidible y encontró un juego que solo cubre el plano de forma no periódica, en contra de la conjetura de Wang.",
+   "alias": [
+    "problema del dominó",
+    "teselación de Wang",
+    "conjetura de Wang",
+    "juego aperiódico",
+    "teorema de Berger"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "Las Baldosas de Wang",
+    "ancla": "problemas_indecidibles_fuera_de_la_computaci%C3%B3n/las_baldosas_de_wang"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.conjunto_re",
+     "por_que": "lo r.e. es el «no»: los juegos que no cubren el plano"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "reducciones.reduccion",
+     "por_que": "el problema se sitúa con las reducciones del lado de ℕ − K"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "maquinas_de_turing.configuracion_turing",
+     "por_que": "la demostración de Berger hace que las baldosas dibujen, fila a fila, una computación"
+    }
+   ]
+  },
+  {
+   "id": "reducciones.teorema_incompletitud",
+   "nombre": "Teorema de incompletitud",
+   "tipo": "teorema",
+   "unidad": "reducciones",
+   "descripcion": "En una teoría formal correcta en la que se escriben los enunciados N_x («φ_x(x)↑»), hay un d con N_d verdadero y no demostrable: los teoremas de una teoría formal forman un conjunto r.e., y la verdad sobre qué programas paran, ℕ − K, no lo es. Es una versión con programas del teorema de Gödel (1931).",
+   "alias": [
+    "incompletitud",
+    "teorema de Gödel"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reducciones",
+    "seccion": "La Incompletitud",
+    "ancla": "la_incompletitud"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.conjunto_re",
+     "por_que": "el conjunto de los teoremas de una teoría formal es r.e."
+    },
+    {
+     "fuerza": "necesario",
+     "id": "conjuntos_re.k_re_no_recursivo",
+     "por_que": "ℕ − K no es r.e., así que los teoremas no pueden ser todos los N_x verdaderos"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "preliminares.argumento_diagonal",
+     "por_que": "el enunciado N_d es otra vez un argumento diagonal, sobre las demostraciones"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "funciones_recursivas.predicado_stp",
+     "por_que": "N_x se escribe en la aritmética porque STP es primitivo recursivo"
     }
    ]
   }

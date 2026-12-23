@@ -1,0 +1,308 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Reducciones y Problemas Indecidibles
+
+Todos los problemas indecidibles que hemos visto hasta ahora hablan de programas: si un programa para, si calcula una función total, si tiene alguna propiedad de las del Teorema de Rice. Este capítulo se ocupa de dos preguntas que dejaron abiertas los anteriores. 
+
+La primera es si unos problemas indecidibles son **más difíciles** que otros: en el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) vimos que $K$ se puede reconocer y $TOT$ no, y eso sugiere que no todos los imposibles son iguales. La herramienta para compararlos es la **reducción**, que ya hemos usado sin nombrarla: la demostración del Teorema de Rice convertía cada pregunta sobre $K$ en una pregunta sobre $R_\Gamma$.
+
+La segunda es si la indecidibilidad aparece **fuera de la informática**. Aparece: en ecuaciones con números enteros, en juegos de fichas y en la propia lógica, donde da el teorema de incompletitud de Gödel, con el que se cierra este libro.
+
+## Reducciones
+
+!!!def:#def-reduccion Reducción
+   Sean $A,B\subseteq\mathbb{N}$. Diremos que $A$ **se reduce** a $B$, y escribiremos $A\leq B$, si existe una función recursiva total $f:\mathbb{N}\to\mathbb{N}$ tal que, para todo $x$,
+   $$x\in A\Leftrightarrow f(x)\in B$$
+
+La función $f$ traduce cada pregunta sobre $A$ a una pregunta sobre $B$ con la misma respuesta, así que quien sepa responder a las preguntas sobre $B$ sabe responder a las de $A$: $A\leq B$ se lee «$A$ no es más difícil que $B$»^[Hay otras formas de reducir un problema a otro. Esta, en la que cada pregunta sobre $A$ se cambia por **una** pregunta sobre $B$, se llama a veces reducción *muchos a uno*. Otra, más general, la *reducción de Turing*, permite resolver $A$ con un programa que hace a $B$ tantas preguntas como necesite.].
+
+![Figura [reduccion]: Una reducción $f$ de $A$ a $B$: lleva los elementos de $A$ dentro de $B$, y los de fuera de $A$, fuera de $B$. No tiene por qué ser inyectiva (aquí, $f(x)=f(x')$) ni alcanzar todo $\mathbb{N}$: solo tiene que conservar la respuesta.](./img/reduccion.svg width=75%)
+
+!!!proposicion:#prop-reduccion
+   Sean $A,B,C\subseteq\mathbb{N}$.
+
+   1.  $A\leq A$, y si $A\leq B$ y $B\leq C$, entonces $A\leq C$.
+   2.  Si $A\leq B$, entonces $\mathbb{N}-A\leq\mathbb{N}-B$.
+   3.  Si $A\leq B$ y $B$ es recursivo, $A$ es recursivo.
+   4.  Si $A\leq B$ y $B$ es r.e., $A$ es r.e.
+
+!!!demo
+   1.  Con la identidad, $A\leq A$; y si $f$ reduce $A$ a $B$ y $g$ reduce $B$ a $C$, $g\circ f$ reduce $A$ a $C$.
+   2.  La misma $f$: $x\notin A\Leftrightarrow f(x)\notin B$.
+   3.  $\chi_A=\chi_B\circ f$, que es recursiva por composición.
+   4.  Si $B=dom(g)$ con $g\in\mathcal{P}$, entonces $A=dom(g\circ f)$.
+
+Leídas al revés, las dos últimas son la forma de demostrar que un problema es difícil: si $K\leq B$, entonces $B$ no es recursivo, porque $K$ no lo es; y si $\mathbb{N}-K\leq B$, entonces $B$ ni siquiera es r.e. Para probar que un problema nuevo es indecidible no hace falta un argumento diagonal nuevo: basta **traducir** a él un problema indecidible conocido.
+
+!!!ejemplo:#ej-reduccion-parada
+   El problema general de la parada, $H=\{\langle x,e\rangle:\ \varphi_e(x)\downarrow\}$, no es recursivo, porque $K\leq H$ con $f(x)=\langle x,x\rangle$: $x\in K\Leftrightarrow\varphi_x(x)\downarrow\Leftrightarrow\langle x,x\rangle\in H$.
+
+Las reducciones más útiles se construyen con el [Teorema de Parametrización](../Conjuntos_RE/index.html#el_teorema_de_parametrizaci%C3%B3n): a partir de $x$ se fabrica el índice de un programa que hace algo con $x$, y la pregunta sobre $x$ se convierte en una pregunta sobre ese programa.
+
+!!!proposicion:#prop-k-tot
+   $K\leq TOT$ y $\mathbb{N}-K\leq TOT$.
+
+!!!demo
+   Para la primera, sea $h(y,x)\simeq 0\cdot U(x,x)$: si $\varphi_x(x)\downarrow$, $h(y,x)=0$ para todo $y$; si no, $h(y,x)\uparrow$ para todo $y$. Es recursiva, así que $h=\varphi^{(2)}_a$ para algún $a$; sea $f(x)=S^1_1(x,a)$, que es primitiva recursiva. Entonces $\varphi_{f(x)}(y)\simeq h(y,x)$, y $\varphi_{f(x)}$ es la constante $0$ si $x\in K$ y la función vacía si $x\notin K$. Así, $x\in K\Leftrightarrow f(x)\in TOT$.
+
+   Para la segunda, sea $h(t,x)\simeq 0$ si $\neg STP(x,x,t)$, y $h(t,x)\uparrow$ si $STP(x,x,t)$, que es recursiva (la calcula el programa $[A]\ IF\ STP(X_2,X_2,X_1)\ GOTO\ A$). Sea $h=\varphi^{(2)}_b$ y $g(x)=S^1_1(x,b)$. Si $x\notin K$, el programa $x$ no para nunca con la entrada $x$, y $\varphi_{g(x)}(t)=0$ para todo $t$; si $x\in K$ y para en $t_0$ pasos, $\varphi_{g(x)}(t)\uparrow$ para todo $t\geq t_0$. Así, $x\notin K\Leftrightarrow g(x)\in TOT$.
+
+!!!corolario:#cor-tot
+   Ni $TOT$ ni $\mathbb{N}-TOT$ son r.e.
+
+!!!demo
+   Si $TOT$ fuera r.e., por $\mathbb{N}-K\leq TOT$ lo sería $\mathbb{N}-K$; y si lo fuera $\mathbb{N}-TOT$, por $K\leq TOT$ y la [[#prop-reduccion]] (2), $\mathbb{N}-K\leq\mathbb{N}-TOT$, y también lo sería $\mathbb{N}-K$. Pero $\mathbb{N}-K$ no es r.e.
+
+Es lo que el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) dejó sin demostrar al colocar $TOT$ fuera de las dos clases. Y la demostración del Teorema de Rice era, mirada ahora, una reducción: la función $t(x)=S^1_1(x,e)$ cumplía $x\in K\Leftrightarrow t(x)\in R_\Gamma$, así que $K\leq R_\Gamma$.
+
+## Conjuntos Completos
+
+Entre los conjuntos r.e. hay uno que es, a la vez, el más difícil de todos: $K$.
+
+!!!def:#def-completo
+   Un conjunto $A\subseteq\mathbb{N}$ es **r.e. completo** si es r.e. y $B\leq A$ para todo conjunto r.e. $B\subseteq\mathbb{N}$.
+
+!!!teorema:#teo-k-completo
+   $K$ es r.e. completo.
+
+!!!demo
+   $K$ es r.e. Sea $B$ r.e., digamos $B=dom(\varphi_e)$. La función $h(y,x)\simeq\varphi_e(x)$, que no usa $y$, es recursiva; sea $h=\varphi^{(2)}_d$ y $f(x)=S^1_1(x,d)$. Entonces $\varphi_{f(x)}(y)\simeq\varphi_e(x)$ para todo $y$, y en particular para $y=f(x)$:
+   $$f(x)\in K\Leftrightarrow\varphi_{f(x)}(f(x))\downarrow\Leftrightarrow\varphi_e(x)\downarrow\Leftrightarrow x\in B$$
+
+Así, un conjunto r.e. $A$ es completo si y solo si $K\leq A$ (por la transitividad de $\leq$). Lo son $H$ y $\{e:\ dom(\varphi_e)\neq\emptyset\}$, con las reducciones de antes; y, como veremos, los conjuntos de ecuaciones diofánticas con solución y de juegos de fichas de Post que tienen solución. Que un problema sea r.e. completo dice que, salvo una traducción computable, **es** el problema de la parada.
+
+![Figura [grados]: Los conjuntos de este libro, ordenados por la reducción. Cada flecha, $A\to B$, es una reducción $A\leq B$. $K$ y $\mathbb{N}-K$ no se reducen el uno al otro: uno es r.e. y el otro no, y si $\mathbb{N}-K\leq K$, también lo sería.](./img/grados.svg width=75%)
+
+!!!note: Lo que hay en medio
+   ¿Es r.e. completo todo conjunto r.e. que no es recursivo? Post se lo preguntó en 1944, y construyó conjuntos r.e., los **conjuntos simples**, que no son recursivos y a los que $K$ no se reduce con la reducción de este capítulo [@post1944]. Para la reducción de Turing, que es más generosa, la pregunta, conocida como el *problema de Post*, tardó más: Friedberg y, de forma independiente, Muchnik demostraron a mediados de los años cincuenta que también hay conjuntos r.e. entre los recursivos y $K$ [@friedberg1957]. Y por encima de $K$ no se acaba: $K=\{x:\ \exists t\ STP(x,x,t)\}$ tiene un cuantificador delante de un predicado primitivo recursivo; $TOT=\{e:\ \forall x\ \exists t\ STP(x,e,t)\}$ tiene dos, y es más difícil. Cada cuantificador más da problemas más difíciles, sin fin.
+
+## Problemas Indecidibles Fuera de la Computación
+
+### El Problema de Correspondencia de Post
+
+En 1946, Post buscó un problema indecidible que no mencionara programas ni máquinas, y encontró un juego [@post1946]. Se tiene un juego de **fichas**, cada una con una palabra arriba y otra abajo, y hay que ponerlas en fila, repitiendo las que se quiera, de modo que se lea lo mismo arriba que abajo.
+
+!!!def:#def-pcp Problema de correspondencia de Post
+   Un **juego de fichas** es una lista finita de pares de palabras no vacías, $(u_1,v_1),\dots,(u_k,v_k)$, sobre un alfabeto finito. Una **solución** es una sucesión no vacía de índices $i_1,\dots,i_m\in\{1,\dots,k\}$ (que pueden repetirse) tal que
+   $$u_{i_1}u_{i_2}\cdots u_{i_m}=v_{i_1}v_{i_2}\cdots v_{i_m}$$
+   El **problema de correspondencia de Post** consiste en decidir, dado un juego de fichas, si tiene solución.
+
+![Figura [fichas]: Un juego de tres fichas y una solución: con las fichas $1,1,3,2,2$, arriba y abajo se lee $aabaabbbb$. Las fronteras entre fichas no coinciden; solo tienen que coincidir las letras.](./img/fichas.svg width=55%)
+
+Si un juego tiene solución, una búsqueda la encuentra: basta probar las sucesiones de índices por orden de longitud. Se puede hacer mejor, porque al poner fichas una tras otra, lo único que importa es lo que una fila lleva de ventaja a la otra (y si las dos filas dejan de coincidir, se abandona ese camino). Esta búsqueda prueba los caminos por orden de longitud y no vuelve a un estado de ventaja ya visto:
+
+~~~~ JS live
+// Lo que importa al añadir fichas: qué fila va por delante, y con qué letras
+function anadir({delante, sobra}, [u, v]) {
+  const arriba = delante === "arriba" ? sobra + u : u
+  const abajo = delante === "abajo" ? sobra + v : v
+  const m = Math.min(arriba.length, abajo.length)
+  if (arriba.slice(0, m) !== abajo.slice(0, m)) return null   // ya no coinciden
+  return arriba.length >= abajo.length
+    ? {delante: "arriba", sobra: arriba.slice(m)}
+    : {delante: "abajo", sobra: abajo.slice(m)}
+}
+// La búsqueda, por orden de longitud; se rinde tras `limite` estados
+function buscarSolucion(fichas, limite = 200000) {
+  const vistos = new Set()
+  let frontera = [{estado: {delante: "arriba", sobra: ""}, indices: []}]
+  for (let n = 0; frontera.length > 0; ) {
+    const siguiente = []
+    for (const {estado, indices} of frontera) {
+      for (let i = 0; i < fichas.length; i++) {
+        const e = anadir(estado, fichas[i])
+        if (!e) continue
+        const camino = [...indices, i + 1]
+        if (e.sobra === "") return camino                // ¡solución!
+        const clave = e.delante + e.sobra
+        if (vistos.has(clave)) continue
+        vistos.add(clave)
+        if (++n > limite) return "no la encuentra en " + limite + " estados"
+        siguiente.push({estado: e, indices: camino})
+      }
+    }
+    frontera = siguiente
+  }
+  return "no tiene solución"     // no quedan caminos: todos se han atascado
+}
+const juego1 = [["a", "aab"], ["bb", "b"], ["baa", "b"]]
+const juego2 = [["ab", "a"], ["aa", "b"], ["a", "baa"]]
+const juego3 = [["b", "bab"], ["b", "aab"], ["aa", "bb"]]
+const juego4 = [["ab", "bb"], ["b", "bab"], ["a", "ab"]]
+for (const juego of [juego1, juego2, juego3, juego4]) {
+  const r = buscarSolucion(juego)
+  console.log(JSON.stringify(juego), "→", Array.isArray(r) ? r.join(", ") : r)
+}
+~~~~
+
+El segundo juego, de tres fichas pequeñas, no tiene ninguna solución con menos de $24$ fichas. El tercero no tiene ninguna: todos los caminos acaban atascándose, y la búsqueda se queda sin nada que probar. Con el cuarto, la búsqueda se rinde: sus caminos ni se atascan ni llegan a una solución, y con más paciencia seguiría sin saber si la hay. Es lo esperable de un conjunto r.e. que no es recursivo:
+
+!!!teorema:#teo-post de Post
+   El problema de correspondencia de Post es indecidible: el conjunto de los juegos de fichas (codificados con números) que tienen solución es r.e., pero no es recursivo.
+
+!!!demo
+   Que es r.e. lo dice la búsqueda: para cuando encuentra una solución. Para ver que no es recursivo, se reduce a él el problema de la parada de las máquinas de Turing del capítulo de [Máquinas de Turing](../Maquinas_de_Turing/index.html), que es indecidible porque las máquinas calculan lo mismo que los programas. Damos solo la idea; los detalles, que son largos, están en [@post1946] y en los textos de computabilidad.
+
+   Dadas una máquina $M$ y una entrada $x$, se construye un juego de fichas cuyas palabras escriben configuraciones de $M$, separadas por un símbolo $\#$. La primera ficha tiene abajo la configuración inicial, y arriba casi nada, de modo que la fila de abajo empieza con ventaja. Para cada quíntupla de $M$ hay fichas que, arriba, copian un trozo de la configuración que va por delante y, abajo, escriben ese trozo como queda tras el paso; y hay fichas que copian sin cambios las casillas lejanas a la cabeza. Así, la única forma de seguir poniendo fichas es escribir abajo la computación de $M$, configuración a configuración, con la fila de arriba siempre una configuración por detrás (figura [post]). Si $M$ para, unas fichas finales permiten a la fila de arriba alcanzar a la de abajo; si no para, la de abajo va siempre por delante. Hay que añadir algún cuidado para obligar a empezar por la primera ficha, pero, con él, el juego tiene solución si y solo si $M$ para con la entrada $x$.
+
+![Figura [post]: La idea de la demostración, con una máquina que empieza con las quíntuplas $p\,B\,B\,R\,q$ y $q\,1\,1\,R\,q$, y la entrada $2$. Cada configuración se escribe como su cinta, con el estado delante de la casilla que lee: $c_0=pB11$, $c_1=Bq11$, $c_2=B1q1$. Arriba, las fichas que se usan: la de inicio; una por quíntupla (sombreadas), que hacen un paso de la máquina; y las que copian una casilla o el separador. Abajo, las nueve primeras fichas de una partida: la fila de abajo escribe la computación, y la de arriba la sigue, siempre una configuración por detrás.](./img/post.svg width=80%)
+
+!!!ejercicio:# Comprobar una solución
+   Escribe una función `esSolucion(fichas, indices)` que diga si la sucesión de índices (que empiezan en $1$) es una solución del juego de fichas. Decidir si un juego **tiene** solución es imposible; comprobar si una sucesión dada **es** una solución, en cambio, es fácil.
+
+   ~~~~ JS live ejercicio
+   function esSolucion(fichas, indices) {
+     // fichas: [[arriba, abajo], …]; indices: [i1, …, im], desde 1
+     return false
+   }
+   ~~~~
+
+   ~~~~ JS pruebas
+   esSolucion([["a", "aab"], ["bb", "b"], ["baa", "b"]], [1, 1, 3, 2, 2]) === true
+   esSolucion([["a", "aab"], ["bb", "b"], ["baa", "b"]], [1, 3, 2]) === false
+   esSolucion([["ab", "ab"]], [1]) === true                  // una ficha que ya coincide
+   esSolucion([["ab", "ab"]], []) === false                  // la sucesión vacía no vale
+   esSolucion([["a", "b"], ["b", "a"]], [1, 2]) === false
+   ~~~~
+
+   ~~~~ JS solucion
+   function esSolucion(fichas, indices) {
+     if (indices.length === 0) return false
+     const arriba = indices.map(i => fichas[i - 1][0]).join("")
+     const abajo = indices.map(i => fichas[i - 1][1]).join("")
+     return arriba === abajo
+   }
+   ~~~~
+
+### Ecuaciones Diofánticas
+
+El décimo problema de Hilbert, con el que empezó la [Introducción](../Introduccion/index.html), es el ejemplo más famoso. En el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) vimos que, por el teorema de Matiyasevich, $K$ se describe con una ecuación diofántica: hay un polinomio $p$ tal que $n\in K$ si y solo si $p(n,y_1,\dots,y_k)=0$ tiene solución. En el lenguaje de este capítulo, eso es una reducción: $f(n)$, la ecuación $p(n,y_1,\dots,y_k)=0$ (o su número), cumple $n\in K\Leftrightarrow f(n)$ tiene solución. Así que el conjunto de las ecuaciones diofánticas con solución es r.e. completo: decidirlo es exactamente tan difícil como el problema de la parada.
+
+### Las Baldosas de Wang
+
+Otro juego indecidible es el de las **baldosas de Wang**, que Hao Wang propuso en 1961 [@wang1961]: cuadrados con cada lado de un color, que se colocan sin girarlos, de modo que los lados que se tocan tengan el mismo color. El problema es decidir si, con copias de un juego finito de baldosas, se puede cubrir el plano entero.
+
+![Figura [wang]: Un juego de cuatro baldosas de Wang y un trozo de un cubrimiento del plano con ellas. Donde dos baldosas se tocan, el lado es del mismo color, y sus dos triángulos forman un rombo. El trozo se repite cada cuatro baldosas, a lo ancho y a lo alto, así que este juego cubre el plano entero.](./img/wang.svg width=85%)
+
+Cubrir el plano es una tarea infinita, pero se puede mirar por trozos: un juego cubre el plano si y solo si cubre todos los cuadrados $n\times n$^[Una dirección es evidente. La otra es un argumento de compacidad, el *lema de König*: hay una baldosa para la casilla central que se puede ampliar a cuadrados de todos los tamaños (hay finitas baldosas e infinitos tamaños); entre las formas de ampliarla al cuadrado $3\times 3$ que la rodea, alguna se puede seguir ampliando a todos los tamaños; y así, anillo a anillo, se cubre el plano.]. Y si un cuadrado se puede cubrir, una búsqueda con vuelta atrás lo encuentra, poniendo baldosas casilla a casilla y deshaciendo cuando una no encaja:
+
+~~~~ JS live
+// Una baldosa son sus cuatro colores: [norte, este, sur, oeste]
+const baldosasA = [[0, 0, 2, 1], [2, 2, 0, 2], [2, 1, 2, 2], [0, 2, 0, 0]]
+const baldosasB = [[0, 2, 1, 0], [0, 0, 0, 2], [0, 2, 0, 1], [1, 2, 2, 2],
+                   [2, 2, 0, 0], [2, 1, 1, 2], [0, 0, 1, 1]]
+
+// Intenta cubrir el cuadrado n × n, fila a fila: da el cuadro (qué baldosa va
+// en cada casilla) o null, y cuántas veces ha probado a poner una baldosa
+function cubrir(baldosas, n) {
+  const cuadro = new Array(n * n).fill(-1)
+  let intentos = 0
+  function poner(p) {
+    if (p === n * n) return true
+    const fila = Math.floor(p / n), col = p % n
+    for (let k = 0; k < baldosas.length; k++) {
+      intentos++
+      const [norte, , , oeste] = baldosas[k]
+      if (col > 0 && baldosas[cuadro[p - 1]][1] !== oeste) continue
+      if (fila > 0 && baldosas[cuadro[p - n]][2] !== norte) continue
+      cuadro[p] = k
+      if (poner(p + 1)) return true
+    }
+    cuadro[p] = -1                       // ninguna encaja: volver atrás
+    return false
+  }
+  return {cuadro: poner(0) ? cuadro : null, intentos}
+}
+const veces = i => i === 1 ? "1 intento" : `${i.toLocaleString("es")} intentos`
+
+for (const [nombre, juego] of [["A", baldosasA], ["B", baldosasB]]) {
+  for (let n = 1; n <= 10; n++) {
+    const {cuadro, intentos} = cubrir(juego, n)
+    if (!cuadro) {
+      console.log(`juego ${nombre}: el ${n}×${n} no se puede cubrir`,
+                  `(lo sabe tras ${veces(intentos)})`)
+      break
+    }
+    console.log(`juego ${nombre}: cubre el ${n}×${n} (${veces(intentos)})`)
+  }
+}
+~~~~
+
+El juego A es el de la figura [wang]. El B, de siete baldosas, cubre todos los cuadrados hasta el $8\times 8$, pero no el $9\times 9$, y entonces ninguno mayor, porque cada uno contiene un $9\times 9$: no cubre el plano, pero para saberlo hay que llegar al noveno cuadrado. Se ve mejor dibujado, con el tamaño en el deslizador y el otro juego en el botón:
+
+~~~~ JS live
+{
+  const colores = ["#56b4e9", "#e69f00", "#009e73"]
+  const ancho = 620, alto = 410
+  const g = lienzo(ancho, alto).getContext("2d")
+  let juego = baldosasA, nombre = "A", n = 4
+  // una baldosa: cuatro triángulos, uno por lado, del color de ese lado
+  function baldosa(x, y, s, [norte, este, sur, oeste]) {
+    const lados = [[norte, x, y, x + s, y], [este, x + s, y, x + s, y + s],
+                   [sur, x + s, y + s, x, y + s], [oeste, x, y + s, x, y]]
+    for (const [color, x1, y1, x2, y2] of lados) {
+      g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2)
+      g.lineTo(x + s / 2, y + s / 2); g.closePath()
+      g.fillStyle = colores[color]; g.fill()
+      g.strokeStyle = "white"; g.lineWidth = 0.8; g.stroke()
+    }
+    g.strokeStyle = "#1d3a5f"; g.lineWidth = 1; g.strokeRect(x, y, s, s)
+  }
+  function dibujar() {
+    g.fillStyle = "white"; g.fillRect(0, 0, ancho, alto)
+    g.font = "15px serif"; g.fillStyle = "#555"
+    g.fillText(`juego ${nombre}`, 10, 20)
+    juego.forEach((b, k) =>
+      baldosa(10 + (k % 2) * 46, 34 + Math.floor(k / 2) * 46, 38, b))
+    const {cuadro, intentos} = cubrir(juego, n)
+    const lado = Math.min(40, 340 / n), x0 = 140, y0 = 10
+    for (let p = 0; p < n * n; p++) {
+      const x = x0 + (p % n) * lado, y = y0 + Math.floor(p / n) * lado
+      if (cuadro) baldosa(x, y, lado, juego[cuadro[p]])
+      else {
+        g.strokeStyle = "#bbb"; g.lineWidth = 1; g.strokeRect(x, y, lado, lado)
+      }
+    }
+    g.fillStyle = cuadro ? "#555" : "#b22"
+    const que = cuadro ? "cubierto" : "no se puede cubrir"
+    g.fillText(`${n}×${n}: ${que} (${veces(intentos)})`, x0, y0 + n * lado + 24)
+  }
+  deslizador("n", {min: 1, max: 10, valor: 4, paso: 1, botones: true},
+             v => { n = v; dibujar() })
+  boton("otro juego", () => {
+    [juego, nombre] = juego === baldosasA ? [baldosasB, "B"] : [baldosasA, "A"]
+    dibujar()
+  })
+  dibujar()
+}
+~~~~
+
+Esto da la mitad de un procedimiento: si un juego **no** cubre el plano, probando $n=1,2,3,\dots$ se llega a un cuadrado que no se puede cubrir, así que el conjunto de los juegos que no cubren el plano es r.e. Wang observó que, si todo juego que cubre el plano lo cubriera de forma **periódica**, como el A, bastaría buscar a la vez un cuadrado imposible y un trozo que se repite: una de las dos búsquedas acabaría, y el problema sería decidible. Y conjeturó que era así.
+
+Berger demostró en 1966 que no: el problema es indecidible, con una idea parecida a la de Post, unas baldosas que solo encajan si van dibujando, fila a fila, la computación de una máquina de Turing que no para [@berger1966]. Y, por la observación de Wang, tiene que haber un juego de baldosas que cubre el plano, pero solo de formas que nunca se repiten: Berger lo construyó^[El de Berger tenía $20\,426$ baldosas; hoy se conocen juegos así de solo once.]. Así que este problema está del otro lado que el de Post: lo r.e. es el «no», y cubrir el plano está, en la figura [grados], del lado de $\mathbb{N}-K$.
+
+## La Incompletitud
+
+El último problema indecidible de este libro es el de la propia matemática. Una **teoría formal** (la aritmética de Peano, la teoría de conjuntos…) tiene unos axiomas y unas reglas para deducir unas fórmulas de otras, y una **demostración** es una sucesión de fórmulas en la que cada una es un axioma o se deduce de las anteriores. Lo que hace formal a una teoría es que se puede comprobar mecánicamente si una sucesión de fórmulas es una demostración, igual que se comprueba una solución de un juego de fichas. Por eso, el conjunto de sus **teoremas** es r.e.: un programa que recorra todas las sucesiones de fórmulas, por orden, y se quede con las que son demostraciones, los va encontrando todos.
+
+Supongamos que en la teoría se puede escribir, para cada $x$, un enunciado $N_x$ que dice «$\varphi_x(x)\uparrow$», el programa $x$ no para con la entrada $x$ (en la aritmética se puede, porque $STP$ es primitivo recursivo, y Gödel demostró que las relaciones primitivas recursivas se escriben con fórmulas de la aritmética). Y supongamos que la teoría es **correcta**: solo demuestra enunciados verdaderos.
+
+!!!teorema:#teo-incompletitud de Incompletitud
+   En una teoría formal correcta en la que se escriben los enunciados $N_x$, hay un $d$ tal que $N_d$ es verdadero pero no es un teorema.
+
+!!!demo
+   Sea $D$ el programa que, con la entrada $x$, recorre las demostraciones de la teoría y para si encuentra una de $N_x$; sea $d$ su índice. Entonces
+   $$\varphi_d(x)\downarrow\Leftrightarrow N_x\text{ es un teorema}$$
+   Si $N_d$ fuera un teorema, sería verdadero, porque la teoría es correcta: $\varphi_d(d)\uparrow$. Pero, por la equivalencia, $\varphi_d(d)\downarrow$. Luego $N_d$ no es un teorema; y entonces, por la equivalencia, $\varphi_d(d)\uparrow$: $N_d$ es verdadero.
+
+El enunciado $N_d$ dice, en el fondo, «el programa que busca una demostración de este enunciado no la encuentra»: es una versión con programas de la frase de Gödel que dice de sí misma que no se puede demostrar. Es otra vez el argumento diagonal, aplicado ahora a las demostraciones. Hay otra forma de verlo, sin construir $N_d$: los $x$ tales que $N_x$ es un teorema forman un conjunto r.e., contenido en $\mathbb{N}-K$ porque la teoría es correcta; si fueran todos los de $\mathbb{N}-K$, este sería r.e., y no lo es. Así que **ninguna** teoría formal correcta demuestra todas las verdades sobre qué programas paran: la verdad sobre los programas no es r.e., y las demostraciones sí lo son.
+
+![Figura [incompletitud]: Por qué hay verdades que no se demuestran. Los $x$ tales que $N_x$ es un teorema están todos en $\mathbb{N}-K$, porque la teoría es correcta, y forman un conjunto r.e. Como $\mathbb{N}-K$ no es r.e., no pueden ser todos: queda fuera al menos uno, como el $d$ de la demostración.](./img/incompletitud.svg width=75%)
+
+!!!note: Lo que demostró Gödel
+   Gödel demostró la incompletitud en 1931, para la aritmética, y con una hipótesis más débil que la nuestra: no hace falta que la teoría solo demuestre verdades, basta con que sea consistente (no demuestre a la vez un enunciado y su negación), más una condición técnica que Rosser eliminó en 1936. La versión de este capítulo es más modesta, pero se demuestra en tres líneas con lo que ya sabemos, y explica por qué la incompletitud y la indecidibilidad son dos caras del mismo hecho.
+
+Aquí termina el recorrido del libro. La pregunta de la [Introducción](../Introduccion/index.html), si hay un programa que decida si otro acaba, tiene respuesta, y es que no, sea cual sea el modelo: GOTO con números, GOTO-L con listas, las funciones recursivas o las máquinas de Turing (y, si se acepta la Tesis de Church-Turing, cualquier otro). Lo que empezó como una pregunta sobre programas ha resultado estar en las ecuaciones, en los juegos y en la propia matemática, y los problemas imposibles han resultado tener grados. Lo que queda fuera de este libro empieza justo aquí: entre los problemas que sí tienen solución, cuánto cuesta resolverlos, que es la teoría de la complejidad; y entre los que no la tienen, la clasificación fina de sus grados, que es la teoría de la recursión.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

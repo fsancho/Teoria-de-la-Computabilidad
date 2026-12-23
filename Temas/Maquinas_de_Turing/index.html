@@ -1,0 +1,374 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Máquinas de Turing
+
+En la primavera de 1936, Alan Turing envió a la London Mathematical Society un artículo que respondía al *Entscheidungsproblem* de Hilbert y Ackermann: no hay un procedimiento mecánico que decida si una fórmula de la lógica de predicados es válida [@turing1936]. 
+
+Para demostrarlo necesitaba lo mismo que nosotros en los capítulos anteriores, una definición precisa de qué es un procedimiento mecánico, y la buscó de un modo distinto al de Church, Kleene o Gödel: en lugar de partir de las funciones, partió de la persona que calcula. Alguien que calcula con lápiz y papel mira unos pocos símbolos cada vez, recuerda en qué punto del cálculo está, escribe o borra un símbolo y pasa a mirar otro sitio del papel; y lo hace siguiendo unas reglas fijas. Si se recorta todo lo que no es esencial, queda una cinta de casillas, una cabeza que lee una casilla y un número finito de estados: una **máquina de Turing**.
+
+Este libro ha preferido otros dos caminos hacia lo computable, los programas GOTO y las funciones recursivas, porque se manejan mejor para demostrar. Las máquinas de Turing aparecieron brevemente en el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html), en la figura de los modelos de cálculo equivalentes; en este capítulo se definen, se programan y se demuestra que calculan exactamente las mismas funciones que GOTO. Al final, las propias máquinas dan una función que ninguna de ellas puede calcular: la del castor afanoso.
+
+## La Máquina
+
+Una máquina de Turing trabaja sobre una **cinta** dividida en casillas, infinita en las dos direcciones, en la que cada casilla tiene un símbolo de un alfabeto finito; uno de ellos, $B$, es el **blanco**, y todas las casillas salvo un número finito están en blanco. Una **cabeza** lee la casilla en la que está, y la máquina está, en cada momento, en uno de un número finito de **estados**. En cada paso, según el estado y el símbolo que lee, la máquina escribe un símbolo en esa casilla, mueve la cabeza una casilla a la izquierda o a la derecha y cambia de estado (figura [maquina]).
+
+![Figura [maquina]: Una máquina de Turing. El control está en el estado $q_2$ y la cabeza lee un $B$, así que se aplica la quíntupla $q_2\,B\,B\,L\,q_3$: deja el $B$, mueve la cabeza a la izquierda y pasa al estado $q_3$.](./img/maquina.svg width=80%)
+
+!!!def:#def-maquina Máquina de Turing
+   Sean $\Gamma$ un conjunto finito de **símbolos**, con $B,1\in\Gamma$, y $Q$ un conjunto finito de **estados**, con un estado **inicial** $q_0\in Q$. Una **quíntupla** es una expresión $q\ s\ s'\ M\ q'$, con $q,q'\in Q$, $s,s'\in\Gamma$ y $M\in\{L,R\}$, que se lee «en el estado $q$, si se lee $s$, escribir $s'$, moverse a la izquierda ($L$) o a la derecha ($R$) y pasar al estado $q'$».
+
+   Una **máquina de Turing** es un conjunto finito de quíntuplas en el que no hay dos con el mismo estado y el mismo símbolo leído (es decir, la máquina es **determinista**).
+
+La condición de que no haya dos quíntuplas que empiecen igual dice que, en cada momento, la máquina sabe qué hacer, o no tiene nada que hacer: si no hay ninguna quíntupla para el estado y el símbolo que lee, **para**. Es lo mismo que en GOTO, donde un programa para cuando no le quedan instrucciones^[Hay muchas variantes de la definición: cinta infinita solo por un lado, cuádruplas en lugar de quíntuplas (escribir y moverse en pasos distintos), estados de parada explícitos, varias cintas… Todas calculan las mismas funciones; la de este capítulo, con la máquina que para cuando no tiene instrucción, es la que más se parece a GOTO.].
+
+!!!def:#def-configuracion
+   Una **configuración** de una máquina $M$ es una terna $(q,c,p)$, donde $q$ es un estado, $c:\mathbb{Z}\to\Gamma$ es una cinta (con $c(k)=B$ salvo para un número finito de casillas $k$) y $p\in\mathbb{Z}$ es la posición de la cabeza. Si $M$ tiene una quíntupla $q\ c(p)\ s'\ M'\ q'$, el **sucesor** de $(q,c,p)$ es la configuración
+   $$(q',\ c[p\mapsto s'],\ p\pm 1)$$
+   con $+1$ si $M'=R$ y $-1$ si $M'=L$ (y $c[p\mapsto s']$ es la cinta $c$ con $s'$ en la casilla $p$). Si no tiene ninguna, la configuración es **terminal**. 
+
+    Una **computación** de $M$ es una sucesión de configuraciones en la que cada una es el sucesor de la anterior; es **finita** si acaba en una configuración terminal.
+
+Como en GOTO, para que una máquina calcule una función hay que acordar cómo recibe los datos y cómo devuelve el resultado. Los números se escriben en **unario**: $n$ es una fila de $n$ unos.
+
+!!!def:#def-turing-computable Función Turing-computable
+   Sea $M$ una máquina de Turing y $n\geq 1$. Para $x_1,\dots,x_n\in\mathbb{N}$, la configuración inicial de $M$ es $(q_0,c,0)$, donde la cinta $c$ tiene escrito
+   $$B\ \underbrace{1\cdots1}_{x_1}\ B\ \underbrace{1\cdots1}_{x_2}\ B\ \cdots\ B\ \underbrace{1\cdots1}_{x_n}$$
+   empezando en la casilla $0$, y blancos en todas las demás. Si la computación de $M$ que empieza en ella es finita, $\psi_M^{(n)}(x_1,\dots,x_n)$ es el **número de unos** que hay en la cinta de su configuración terminal; si no, $\psi_M^{(n)}(x_1,\dots,x_n)\uparrow$.
+
+   Una función $f:\mathbb{N}^n\dashrightarrow\mathbb{N}$ es **Turing-computable** si $f=\psi_M^{(n)}$ para alguna máquina de Turing $M$.
+
+Leer el resultado contando unos es muy cómodo para escribir máquinas, y tiene una consecuencia curiosa: la máquina **vacía**, sin ninguna quíntupla, para nada más empezar y calcula $x_1+\dots+x_n$. Otros libros piden que la cinta acabe con el resultado escrito en un solo bloque, en una posición fija; eso alarga las máquinas, pero no cambia las funciones que se pueden calcular (una máquina siempre puede, al final, juntar sus unos en un bloque).
+
+La librería `Turing.js` escribe una máquina como sus quíntuplas, una por línea, con el estado inicial en la primera. La máquina es también la función que calcula: `M(x1, …, xn)` devuelve el número de unos de la cinta al parar, y `traza` escribe la computación, con la casilla de la cabeza entre corchetes y el estado al final de cada línea. Esta máquina calcula $x+1$: en su única quíntupla escribe un $1$ sobre el primer $B$, se mueve, y para porque en el estado $q_1$ no tiene nada que hacer:
+
+~~~~ JS live
+cargar("Turing.js")
+const masUno = turing`
+  q0 B 1 L q1
+`
+console.log("masUno(3) =", masUno(3), "   masUno(0) =", masUno(0))
+traza(masUno, 3)
+~~~~
+
+!!!ejemplo:#ej-doble El doble de un número
+   Para calcular $2x$ hay que escribir un $1$ más por cada $1$ de la entrada, y la máquina tiene que llevar la cuenta de cuáles ha copiado ya. Lo hace con dos símbolos más: marca con $a$ cada $1$ de la entrada que ha copiado, y escribe las copias como $b$, para no confundirlas con los unos que faltan por copiar. En el estado $q_1$ busca, de izquierda a derecha, el primer $1$ sin marcar; lo marca y, en $q_2$, va hasta el final y escribe una $b$; en $q_3$ vuelve a la última $a$, y otra vez a $q_1$. Cuando $q_1$ encuentra una $b$, ya no quedan unos por copiar: en $q_4$ convierte las $b$ en unos hacia la derecha y, en $q_5$, las $a$ en unos hacia la izquierda.
+
+~~~~ JS live
+const doble = turing`
+  q0 B B R q1      # empieza: al primer 1 (o al B, si x = 0)
+  q1 a a R q1      # q1: busca el primer 1 sin copiar
+  q1 1 a R q2      #     lo marca, y va a copiarlo
+  q1 b 1 R q4      #     no quedan: a deshacer las marcas
+  q1 B B L q5
+  q2 1 1 R q2      # q2: va hasta el final…
+  q2 b b R q2
+  q2 B b L q3      #     …y escribe la copia
+  q3 b b L q3      # q3: vuelve a la última a
+  q3 1 1 L q3
+  q3 a a R q1
+  q4 b 1 R q4      # q4: las b, unos (hacia la derecha)
+  q4 B B L q5
+  q5 1 1 L q5      # q5: las a, unos (hacia la izquierda)
+  q5 a 1 L q5
+  q5 B B R q6      #     y para: q6 no tiene quíntuplas
+`
+console.log([0, 1, 2, 3, 10].map(x => `doble(${x}) = ${doble(x)}`).join(",  "))
+traza(doble, 2)
+~~~~
+
+La computación se ve mejor en movimiento. El deslizador recorre la de `doble` con la entrada $3$:
+
+~~~~ JS live
+{
+    const cs = computacion(doble, 3);
+    const izq = Math.min(...cs.map(c => c.desde));
+    const der = Math.max(...cs.map(c => c.desde + c.celdas.length));
+    const lado = 36, ancho = 620, alto = 150;
+    const x0 = (ancho - (der - izq) * lado) / 2;
+    const g = lienzo(ancho, alto).getContext("2d");
+    function dibujar(k) {
+        const c = cs[k];
+        g.fillStyle = "white"; g.fillRect(0, 0, ancho, alto);
+        g.font = "18px serif"; g.textAlign = "center";
+        for (let p = izq; p < der; p++) {
+            const i = p - c.desde;
+            const s = i >= 0 && i < c.celdas.length ? c.celdas[i] : "B";
+            const x = x0 + (p - izq) * lado, cabeza = i === c.cabeza;
+            g.fillStyle = cabeza ? "#e8eef5" : "white";
+            g.fillRect(x, 30, lado, lado);
+            g.strokeStyle = "#1d3a5f"; g.strokeRect(x, 30, lado, lado);
+            g.fillStyle = s === "B" ? "#999" : "#222";
+            g.fillText(s, x + lado / 2, 54);
+            if (cabeza) {
+                g.fillStyle = "#1d3a5f";
+                g.beginPath(); g.moveTo(x + lado / 2, 72);
+                g.lineTo(x + lado / 2 - 8, 86); g.lineTo(x + lado / 2 + 8, 86);
+                g.fill();
+                g.fillText(c.estado, x + lado / 2, 108);
+            }
+        }
+        g.textAlign = "left"; g.fillStyle = "#555"; g.font = "15px serif";
+        const fin = k === cs.length - 1 ? "  (para)" : "";
+        g.fillText(`paso ${k} de ${cs.length - 1}${fin}`, 10, 140);
+    }
+    deslizador("paso", {min: 0, max: cs.length - 1, valor: 0, paso: 1,
+                         botones: true},
+               k => dibujar(k));
+    dibujar(0);
+}
+~~~~
+
+!!!ejercicio:# Restar uno
+   Escribe una máquina de Turing que calcule $x∸1$ (es decir, $x-1$ si $x > 0$, y $0$ si $x=0$).
+
+   ~~~~ JS live ejercicio
+   const menosUno = turing`
+     # tus quíntuplas: estado símbolo escribe movimiento estado
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   menosUno(5) === 4
+   menosUno(1) === 0
+   menosUno(0) === 0         // 0 ∸ 1 = 0
+   ~~~~
+
+   ~~~~ JS solucion
+   const menosUno = turing`
+     q0 B B R q1
+     q1 1 B R q2
+   `
+   ~~~~
+
+!!!ejercicio:# Par o impar
+   Escribe una máquina de Turing que calcule el resto de dividir $x$ entre $2$.
+
+   ~~~~ JS live ejercicio
+   const resto2 = turing`
+     # tus quíntuplas: estado símbolo escribe movimiento estado
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   resto2(0) === 0
+   resto2(1) === 1
+   resto2(4) === 0
+   resto2(7) === 1
+   ~~~~
+
+   ~~~~ JS solucion
+   const resto2 = turing`
+     q0 B B R q1
+     q1 1 B R q2
+     q2 1 B R q1
+     q2 B 1 R q3
+   `
+   ~~~~
+
+## Máquinas y Programas
+
+Que las máquinas de Turing y los programas GOTO calculan las mismas funciones se demuestra en dos partes: cada programa se puede traducir a una máquina, y cada máquina se puede describir con funciones recursivas.
+
+### De los Programas a las Máquinas
+
+!!!teorema:#teo-goto-turing
+   Toda función GOTO-computable es Turing-computable.
+
+!!!demo
+   Sea $P$ un programa de GOTO, sin macros, y $n\geq 1$; sean $V_1,\dots,V_k$ las variables de $P$, con $V_i=X_i$ para $i\leq n$ y $V_k=Y$. La máquina $M$ que construimos guarda en su cinta el estado del programa: los valores de las variables, en unario, separados por un símbolo nuevo, $\#$:
+   $$\#\ 1^{\sigma(V_1)}\ \#\ 1^{\sigma(V_2)}\ \#\ \cdots\ \#\ 1^{\sigma(V_k)}\ \#$$
+   Llamamos **primera casilla** a la del primer $\#$; a su izquierda, todo es blanco. $M$ tiene tres partes:
+
+   1.  **Preparar la cinta.** La cinta empieza siendo $B\,1^{x_1}\,B\,\cdots\,B\,1^{x_n}$. $M$ cambia el primer $B$ y el que sigue a cada bloque por $\#$, añade $k-n$ separadores más (las demás variables, a $0$) y vuelve a la primera casilla.
+   2.  **Cada instrucción.** Para cada instrucción $I_i$ de $P$, $M$ tiene un grupo de estados que empieza en la primera casilla, avanza hasta el bloque de la variable de $I_i$ contando separadores, hace lo que dice la instrucción y vuelve a la primera casilla, en el primer estado del grupo de la instrucción que sigue:
+       *   $V\leftarrow V$: nada.
+       *   $IF\ V\neq 0\ GOTO\ L$: si la primera casilla del bloque tiene un $1$, sigue con la primera instrucción con la etiqueta $L$ (o con la parte 3, si no hay ninguna); si tiene un $\#$, el bloque está vacío, y sigue con $I_{i+1}$.
+       *   $V\leftarrow V+1$: hay que hacer sitio para un $1$ más. $M$ corre una casilla a la izquierda todo lo que hay entre la primera casilla y el separador que precede al bloque de $V$, llevando cada símbolo en su estado, y escribe un $1$ en el hueco (figura [cinta-goto]).
+       *   $V\leftarrow V-1$: si el bloque está vacío, nada; si no, marca su primer $1$ y corre una casilla a la derecha todo lo que hay a su izquierda, de modo que el $1$ marcado desaparece.
+   3.  **Al acabar** (después de $I_m$, o al saltar a una etiqueta que no está), $M$ borra los unos de todos los bloques salvo el de $Y$, que es el último, y para.
+
+   Por inducción sobre el número de pasos, si $(i,\sigma)$ es la descripción instantánea de $P$ tras $r$ pasos, la máquina llega, en algún momento, a la primera casilla en el primer estado del grupo de $I_i$ con el estado $\sigma$ escrito en la cinta. Así, $M$ para si y solo si $P$ para, y entonces deja en la cinta exactamente $\sigma(Y)$ unos: $\psi_M^{(n)}=\psi_P^{(n)}$.
+
+![Figura [cinta-goto]: La cinta de la máquina que simula un programa, con $X_1=2$, $X_2=1$, $Z=0$ e $Y=3$, y lo que hace con ella la instrucción $X_2\leftarrow X_2+1$: lo que está a la izquierda del bloque de $X_2$ se corre una casilla a la izquierda, y en el sitio del separador queda un $1$ más para $X_2$.](./img/cinta_goto.svg width=75%)
+
+La función `maquinaDe(P)` hace esta traducción con un programa de `Goto.js` (que `Turing.js` carga): primero expande sus macros, y luego construye la máquina parte por parte. Las máquinas que salen son grandes, porque cada instrucción necesita estados para buscar su bloque y para correr la cinta, y lentas, porque cada paso del programa recorre la cinta entera. Con un programa de tres instrucciones, la traza deja ver las tres partes:
+
+~~~~ JS live
+const tres = goto`
+    Y <- Y + 1
+    Y <- Y + 1
+    Y <- Y - 1
+`
+const Mtres = maquinaDe(tres, 1)
+console.log(`${longitud(Mtres)} quíntuplas, ${Mtres.estados.length} estados`)
+traza(Mtres, 2)
+~~~~
+
+Y con un programa de verdad, la suma del capítulo de [Programas y Funciones Computables](../Programas/index.html), con sus macros expandidas:
+
+~~~~ JS live
+const suma = goto`
+    Y <- X1
+    Z <- X2
+[A] IF Z = 0 GOTO E
+    Y <- Y + 1
+    Z <- Z - 1
+    GOTO A
+`
+const Msuma = maquinaDe(suma)
+console.log(`la suma, sin macros: ${longitud(expandir(suma))} instrucciones`)
+console.log(`su máquina: ${longitud(Msuma)} quíntuplas,`,
+            `${Msuma.estados.length} estados`)
+for (const [x, y] of [[3, 4], [10, 7]]) {
+  console.log(`suma(${x}, ${y}) = ${suma(x, y)};  la máquina: ${Msuma(x, y)}` +
+              `, en ${pasos()} pasos`)
+}
+~~~~
+
+### De las Máquinas a las Funciones Recursivas
+
+La otra dirección no necesita escribir ningún programa: basta con ver que un paso de una máquina es una operación aritmética, y usar lo que sabemos de las funciones recursivas.
+
+!!!teorema:#teo-turing-recursiva
+   Toda función Turing-computable es recursiva (y, por tanto, GOTO-computable).
+
+!!!demo
+   Sea $M$ una máquina con símbolos $\Gamma=\{s_0,s_1,\dots,s_{b-1}\}$, con $s_0=B$ y $s_1=1$, y estados $q_0,\dots,q_{h}$. Una configuración $(q_j,c,p)$ se codifica con cuatro números:
+   *   $j$, el número del estado;
+   *   $a=c(p)$, como número: $a=k$ si $c(p)=s_k$;
+   *   $i=\sum_{k\geq 1} c(p-k)\,b^{k-1}$, lo que hay a la izquierda de la cabeza, como un número en base $b$ cuyas cifras se leen de la cabeza hacia fuera;
+   *   $d=\sum_{k\geq 1} c(p+k)\,b^{k-1}$, lo que hay a la derecha, igual.
+
+   Las sumas son finitas, porque casi todas las casillas tienen $B$, que vale $0$; y el número $\langle j,\langle a,\langle i,d\rangle\rangle\rangle$ determina la configuración salvo por la posición de la cabeza, que no influye ni en lo que hace la máquina ni en su resultado. Si $M$ tiene la quíntupla $q_j\ s_a\ s_{a'}\ R\ q_{j'}$, el sucesor es
+   $$(j',\ d\bmod b,\ i\cdot b+a',\ \lfloor d/b\rfloor)$$
+   y con $L$, simétricamente, $(j',\ i\bmod b,\ \lfloor i/b\rfloor,\ d\cdot b+a')$. Como $M$ tiene un número finito de quíntuplas, la función $Suc$ que hace esto con el número de una configuración (y la deja igual si es terminal) es primitiva recursiva: está definida por casos, según los valores de $j$ y $a$, con funciones primitivas recursivas (el producto, el cociente y el resto, y la función par y sus inversas del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html)). Por la misma razón, el predicado $TERM(z)$, «la configuración de número $z$ es terminal», es primitivo recursivo.
+
+   La configuración inicial, con $j=0$, $a=0$, $i=0$ y $d$ el número en base $b$ de la cinta $1^{x_1}\,B\,\cdots\,B\,1^{x_n}$, se calcula con sumas y potencias, así que su número, $INI(\vec x)$, es una función primitiva recursiva de $\vec x$. Por recursión primitiva sobre $t$, también lo es la configuración tras $t$ pasos:
+   $$C(\vec x,0)=INI(\vec x),\qquad C(\vec x,t+1)=Suc(C(\vec x,t))$$
+   Por último, el número de unos de una configuración, $UNOS(z)$, es primitivo recursivo: es $1$ si $a=1$, más el número de cifras iguales a $1$ de $i$ y de $d$ en base $b$, que se cuentan con una suma acotada (hay menos cifras que el propio número). Entonces
+   $$\psi_M^{(n)}(\vec x)\simeq UNOS\big(C(\vec x,\ (\mu t)\,TERM(C(\vec x,t)))\big)$$
+   que es recursiva: la composición de funciones primitivas recursivas con una $\mu$. Por el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html), es GOTO-computable.
+
+Es la misma idea que la de la forma normal de Kleene en el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html): ejecutar $t$ pasos es primitivo recursivo, y la única búsqueda no acotada es la del número de pasos. Este bloque ejecuta `doble` sobre los cuatro números $(j,a,i,d)$, solo con productos, cocientes y restos, y comprueba al final que coincide con la máquina:
+
+~~~~ JS live
+// Los símbolos y los estados de la máquina, numerados (B = 0, 1 = 1, …)
+const base = doble.simbolos.length
+const num = s => doble.simbolos.indexOf(s), est = q => doble.estados.indexOf(q)
+const tabla = {}
+for (const t of doble.quintuplas) tabla[[est(t.q), num(t.s)]] = t
+// Un paso, sobre los cuatro números (j, a, i, d): solo aritmética
+function suc([j, a, i, d]) {
+  const t = tabla[[j, a]]
+  if (!t) return null                                // terminal
+  const j2 = est(t.a), e = num(t.escribe)
+  if (t.mueve === "R") return [j2, d % base, i * base + e, Math.floor(d / base)]
+  return [j2, i % base, Math.floor(i / base), d * base + e]
+}
+// La configuración inicial con x = 3: a la derecha, la cinta 111, en base b
+let z = [0, 0, 0, 1 + base + base * base]
+for (let t = 0; z; t++) {
+  console.log(`C(3, ${String(t).padStart(2)}) = (${z.join(", ")})`)
+  const sig = suc(z)
+  if (!sig) {
+    const cifras = n => n.toString(base).split("").filter(c => c === "1").length
+    console.log(`unos: ${(z[1] === 1 ? 1 : 0) + cifras(z[2]) + cifras(z[3])};` +
+                `  la máquina: ${doble(3)}`)
+  }
+  z = sig
+}
+~~~~
+
+!!!corolario:#cor-turing-goto
+   Una función es Turing-computable si y solo si es GOTO-computable, si y solo si es recursiva.
+
+Con este corolario, una de las líneas discontinuas de la figura de los modelos del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html) pasa a ser continua. Y la **Tesis de Church**, que allí se enunció para las funciones recursivas, se suele llamar **Tesis de Church-Turing**: el análisis de Turing, que parte de lo que puede hacer una persona que calcula siguiendo reglas, es el argumento más directo de que ningún procedimiento mecánico va más allá de lo que hace una máquina de Turing.
+
+## La Máquina Universal
+
+Turing construyó, en el mismo artículo de 1936, una **máquina universal**: una sola máquina que, si en su cinta se escribe la descripción de otra máquina y unos datos, hace lo que haría esa otra máquina con esos datos. Con lo que ya sabemos, su existencia es un corolario. 
+
+La función universal $U$ del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html), que con el número $e$ de un programa y una entrada $x$ calcula $\varphi_e(x)$, es recursiva; por el [[#teo-goto-turing]], la calcula una máquina de Turing $\mathcal U$:
+$$\psi^{(2)}_{\mathcal U}(x,e)\simeq\varphi_e(x)$$
+Y como cada máquina se traduce a un programa, y cada programa tiene número, la máquina $\mathcal U$ hace con la entrada $(x,e)$ lo mismo que la máquina cuyo programa tiene el número $e$: ejecuta cualquier máquina a partir de su descripción. Es la idea del ordenador de programa almacenado, el programa como un dato más, años antes de que se construyera el primero.
+
+Y, como las máquinas y los programas calculan lo mismo, lo que demostremos en el capítulo siguiente sobre los programas vale para las máquinas: en el de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) veremos que no hay ningún programa, y por tanto ninguna máquina, que decida si otro para.
+
+## El Castor Afanoso {avanzado}
+
+En 1962, Tibor Radó propuso una forma muy sencilla de construir una función que no es computable, sin el argumento diagonal [@rado1962]. 
+
+Tomemos las máquinas cuyos únicos símbolos son $B$ y $1$, y que tienen a lo sumo $n$ estados con quíntuplas (los estados a los que van al parar, sin ninguna, no cuentan). Con $n$ fijo, solo hay un número finito de ellas, salvo por los nombres de los estados: cada uno de los $2n$ pares (estado, símbolo) tiene una quíntupla o ninguna, y hay un número finito de quíntuplas posibles.
+
+!!!def:#def-castor Castor afanoso
+   Para $n\geq 1$, $\Sigma(n)$ es el mayor número de unos que deja en la cinta una máquina con símbolos $B$ y $1$ y a lo sumo $n$ estados con quíntuplas que, empezando con la cinta en blanco, para. Una máquina que lo consigue es un **castor afanoso** (en inglés, _busy beaver_). $S(n)$ es el mayor número de pasos que da una de esas máquinas antes de parar.
+
+Como hay un número finito de máquinas así, y alguna para (la que no tiene ninguna quíntupla para el estado inicial con el símbolo $B$), $\Sigma(n)$ y $S(n)$ están bien definidas: son el máximo de un conjunto finito y no vacío de números. El problema es encontrarlo, porque entre esas máquinas hay que descartar las que no paran nunca, y eso no se puede hacer probando. Se conocen solo cinco valores:
+
+| $n$ | $1$ | $2$ | $3$ | $4$ | $5$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $\Sigma(n)$ | $1$ | $4$ | $6$ | $13$ | $4\,098$ |
+| $S(n)$ | $1$ | $6$ | $21$ | $107$ | $47\,176\,870$ |
+
+Los de $n=3$ los obtuvieron Lin y Radó con un ordenador, en 1965 [@lin1965]; los de $n=4$, Brady [@brady1983]; y los de $n=5$, en 2024, una colaboración abierta, por internet, que clasificó una a una más de $180$ millones de máquinas de cinco estados, según paren o no, y comprobó la clasificación con un asistente de demostraciones [@bbchallenge2025]. 
+
+Con la cinta en blanco, una máquina no tiene entradas; en la librería, se llama sin argumentos. Las siguientes son castores afanosos de $2$, $3$, $4$ y $5$ estados (el estado $H$, sin quíntuplas, es el de parar):
+
+~~~~ JS live
+const castores = [
+  turing`A B 1 R B
+         A 1 1 L B
+         B B 1 L A
+         B 1 1 R H`,
+  turing`A B 1 R B
+         A 1 1 R H
+         B B B R C
+         B 1 1 R B
+         C B 1 L C
+         C 1 1 L A`,
+  turing`A B 1 R B
+         A 1 1 L B
+         B B 1 L A
+         B 1 B L C
+         C B 1 R H
+         C 1 1 L D
+         D B 1 R D
+         D 1 B R A`,
+  turing`A B 1 R B
+         A 1 1 L C
+         B B 1 R C
+         B 1 1 R B
+         C B 1 R D
+         C 1 B L E
+         D B 1 L A
+         D 1 1 L D
+         E B 1 R H
+         E 1 B L A`]
+const antes = limiteDePasos(50000000)
+for (const M of castores) {
+  const n = M.estados.length - 1
+  console.log(`${n} estados: ${M()} unos, en ${pasos().toLocaleString("es")} pasos`)
+}
+limiteDePasos(antes)
+~~~~
+
+(El de tres estados deja $\Sigma(3)=6$ unos en $14$ pasos; el que da $S(3)=21$ pasos es otro, que deja menos unos.) Para seis estados no se conocen ni $\Sigma(6)$ ni $S(6)$: hay máquinas de seis estados que paran tras un número de pasos que no se puede escribir con cifras, y otras de las que nadie sabe si paran.
+
+!!!teorema:#teo-rado de Radó
+   La función $\Sigma$ no es computable.
+
+!!!demo
+   Usaremos dos hechos. 
+
+    1. El primero, que $\Sigma$ es creciente: $\Sigma(n+1)\geq\Sigma(n)$, porque una máquina con a lo sumo $n$ estados con quíntuplas también tiene a lo sumo $n+1$. 
+    2. El segundo, que toda función Turing-computable se puede calcular con una máquina cuyos únicos símbolos son $B$ y $1$: cada símbolo de una máquina se escribe como un bloque de casillas de una longitud fija, y la máquina nueva lee y escribe bloques en lugar de casillas (no lo demostraremos aquí).
+
+   Supongamos que $\Sigma$ es computable. Entonces también lo es $g(x)=\Sigma(2x)+1$, y la calcula una máquina $G$ con símbolos $B$ y $1$ y, digamos, $c$ estados. Para cada $n$, sea $W_n$ la máquina de $n$ estados con las quíntuplas
+   $$q_k\ B\ 1\ L\ q_{k+1}\qquad (k=1,\dots,n)$$
+   donde $q_{n+1}$ es el estado inicial de $G$. Empezando con la cinta en blanco, $W_n$ escribe $n$ unos hacia la izquierda y acaba en el $B$ que hay a la izquierda del bloque, en el estado inicial de $G$: es la configuración inicial de $G$ con la entrada $n$. La máquina que junta las quíntuplas de $W_n$ y de $G$ tiene $n+c$ estados, empieza con la cinta en blanco y para con $g(n)$ unos. Por tanto, $\Sigma(n+c)\geq g(n)=\Sigma(2n)+1$. Pero si $n\geq c$, entonces $n+c\leq 2n$ y, como $\Sigma$ es creciente, $\Sigma(n+c)\leq\Sigma(2n)$: una contradicción.
+
+!!!note
+   El mismo argumento demuestra algo más fuerte: $\Sigma$ crece más deprisa que cualquier función computable. Si $f$ es total y computable, se aplica a $g(x)=\max(f(2x),f(2x+1))+1$, y sale que $\Sigma(m) > f(m)$ para todo $m$ suficientemente grande. Es lo que dice la tabla: $\Sigma(5)$ ya es $4\,098$, y $S(5)$, casi cincuenta millones.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="518" height="346" viewBox="0 0 518 346">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <line x1="78" y1="8" x2="78" y2="336" stroke="#1d3a5f" stroke-width="2" marker-end="url(#punta)"/>
+  <text x="60" y="32" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#1d3a5f">1900</text>
+  <circle cx="78" cy="26" r="5.5" fill="white" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="98" y="31" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Hilbert, en París, propone 23 problemas; el décimo pide</text>
+  <text x="98" y="50" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">decidir si una ecuación diofántica tiene solución entera</text>
+  <text x="60" y="88" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#1d3a5f">1908</text>
+  <circle cx="78" cy="82" r="5.5" fill="white" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="98" y="87" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Tietze: saber si dos grupos son isomorfos</text>
+  <text x="98" y="106" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">«no es soluble en general»</text>
+  <text x="60" y="144" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#1d3a5f">1928</text>
+  <circle cx="78" cy="138" r="5.5" fill="white" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="98" y="143" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Hilbert y Ackermann plantean el <tspan font-style="italic">Entscheidungsproblem</tspan>:</text>
+  <text x="98" y="162" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">decidir si una fórmula de la lógica es válida</text>
+  <text x="60" y="200" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#1d3a5f">1931</text>
+  <circle cx="78" cy="194" r="5.5" fill="white" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="98" y="199" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Gödel: los teoremas de incompletitud</text>
+  <text x="60" y="256" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#1d3a5f">1936</text>
+  <circle cx="78" cy="250" r="8" fill="#1d3a5f" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="98" y="255" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Church, Turing y Post: qué es «computable». Church y</text>
+  <text x="98" y="274" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Turing: el <tspan font-style="italic">Entscheidungsproblem</tspan> no tiene solución</text>
+  <text x="60" y="312" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="bold" fill="#1d3a5f">1970</text>
+  <circle cx="78" cy="306" r="5.5" fill="white" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="98" y="311" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">Matiyasevich, tras Davis, Putnam y Robinson:</text>
+  <text x="98" y="330" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">el décimo problema tampoco la tiene</text>
+</svg>

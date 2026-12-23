@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="234" viewBox="0 0 500 234">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <text x="192" y="20" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555">el programa: <tspan font-style="italic">i</tspan> = 4</text>
+  <rect x="58" y="116" width="250" height="28" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.4"/>
+  <polyline points="14,130 52,130" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <text x="14" y="122" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#1d3a5f"><tspan font-style="italic">i</tspan></text>
+  <text x="74" y="46" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">1</text>
+  <text x="92" y="46" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#222">&#160;&#160;&#160;&#160;IF&#160;X&#160;!=&#160;0&#160;GOTO&#160;B</text>
+  <text x="74" y="76" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">2</text>
+  <text x="92" y="76" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#222">&#160;&#160;&#160;&#160;Z&#160;&lt;-&#160;Z&#160;+&#160;1</text>
+  <text x="74" y="106" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">3</text>
+  <text x="92" y="106" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#222">&#160;&#160;&#160;&#160;IF&#160;Z&#160;!=&#160;0&#160;GOTO&#160;E</text>
+  <text x="74" y="136" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">4</text>
+  <text x="92" y="136" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#222">[B]&#160;X&#160;&lt;-&#160;X&#160;-&#160;1</text>
+  <text x="74" y="166" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">5</text>
+  <text x="92" y="166" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#222">&#160;&#160;&#160;&#160;Y&#160;&lt;-&#160;Y&#160;+&#160;1</text>
+  <text x="74" y="196" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">6</text>
+  <text x="92" y="196" text-anchor="start" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="15" fill="#222">&#160;&#160;&#160;&#160;IF&#160;X&#160;!=&#160;0&#160;GOTO&#160;B</text>
+  <text x="430" y="20" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555">el estado: σ</text>
+  <text x="388" y="53" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" fill="#1d3a5f">X</text>
+  <rect x="400" y="24" width="64" height="44" rx="7" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="432" y="53" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#222">2</text>
+  <text x="388" y="111" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" fill="#1d3a5f">Y</text>
+  <rect x="400" y="82" width="64" height="44" rx="7" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="432" y="111" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#222">1</text>
+  <text x="388" y="169" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-style="italic" fill="#1d3a5f">Z</text>
+  <rect x="400" y="140" width="64" height="44" rx="7" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="432" y="169" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#222">0</text>
+</svg>

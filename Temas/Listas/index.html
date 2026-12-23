@@ -1,0 +1,624 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Programas sobre Listas
+
+En los capítulos anteriores, los datos de los programas eran números naturales. Para que un programa pudiera trabajar con otros programas (el programa universal, el teorema de parametrización, el teorema de recursión) hubo que **convertir los programas en números**: es lo que hemos visto como aritmetización en el capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html). Funciona, y es la base de toda la teoría, pero tiene un precio: los números de los programas son descomunales (el de la suma, sin macros, tiene unas $10^{28}$ cifras), y el programa universal existe, pero nadie puede ejecutarlo.
+
+En este capítulo cambiamos los datos. En lugar de números, los programas trabajarán con **listas**, construidas a partir de una lista vacía con una sola operación, la de añadir un elemento delante. Es la estructura de datos con la que McCarthy definió LISP, un lenguaje en el que los programas se escriben con las mismas listas que manejan [@mccarthy1960]; y Jones construye toda la teoría de la computabilidad con un lenguaje sobre árboles binarios de este tipo, porque así los programas son datos sin codificarlos en números [@jones1997]. El lenguaje de este capítulo, GOTO-L, es el GOTO de siempre con listas en lugar de números. Con él:
+
+*   un programa se escribe, sin más, como una lista: no hacen falta números de Gödel;
+*   el programa universal se puede escribir **en el propio lenguaje**, y ejecutar;
+*   la parametrización y el teorema de recursión se convierten en programas que se ejecutan: construiremos un programa que devuelve su propio código.
+
+Lo que se calcula es lo mismo que con GOTO, y la [[#prop-goto-l]] y la [[#prop-l-goto]] lo dicen con precisión, pero el cambio es a un nivel más práctico, de esta forma la teoría está cerca de lo que se puede ejecutar.
+
+Se puede leer como un recorrido en miniatura por lo que llevamos de libro: un lenguaje, su equivalencia con GOTO, los programas como datos, el programa universal, la parada, la parametrización, la recursión y Rice. Se puede leer como un repaso, en el que los conceptos principales ya se han adquirido en los capítulos anteriores, pero que aporta una ventaja: todo lo que se construye se puede ejecutar, no hay que imaginarlo en el plano teórico y añadir un "si disponemos de una computación casi ilimitada" para prever qué pasará.
+
+## Listas
+
+!!!def:# Listas
+   El conjunto $\mathbb{D}$ de las **listas** es el menor conjunto que cumple:
+   *   $nil\in\mathbb{D}$ (la lista vacía);
+   *   si $a,b\in\mathbb{D}$, entonces $cons(a,b)\in\mathbb{D}$ (la lista que tiene $a$ como **cabeza** y $b$ como **cola**).
+
+Una lista es, por tanto, un árbol binario finito: $nil$ es la hoja, y $cons(a,b)$ el nodo con $a$ a la izquierda y $b$ a la derecha. No hay más datos que estos: los números, los programas y las listas de listas se escriben con $nil$ y $cons$.
+
+!!!def:#
+   Las funciones $hd,tl:\mathbb{D}\to\mathbb{D}$ (del inglés _head_ y _tail_, cabeza y cola) son:
+   $$hd(cons(a,b))=a,\quad tl(cons(a,b))=b,\quad hd(nil)=tl(nil)=nil$$
+
+Las dos son totales: la cabeza y la cola de la lista vacía son la lista vacía, como en GOTO el decremento de $0$ es $0$.
+
+!!!def:#def-numerales Notación de listas y numerales
+   *   $[a_1,\dots,a_k]$ es la lista $cons(a_1,cons(a_2,\dots cons(a_k,nil)\dots))$, y $[\ ]=nil$.
+   *   La **longitud** de $d\in\mathbb{D}$, $|d|$, es el número de veces que hay que tomar la cola de $d$ para llegar a $nil$: $|[a_1,\dots,a_k]|=k$.
+   *   El **numeral** de $n\in\mathbb{N}$ es la lista de $n$ elementos iguales a $nil$: $\overline{n}=[nil,\dots,nil]$, con $\overline{0}=nil$ y $|\overline{n}|=n$.
+
+Como la única hoja es $nil$, tomando colas se llega siempre a $nil$: **toda** lista es de la forma $[a_1,\dots,a_k]$, de una única manera. Los numerales hacen el papel de los números: $\overline{n+1}=cons(nil,\overline{n})$ y $\overline{n-1}=tl(\overline{n})$.
+
+![Figura [arbol-lista]: La lista $[\overline2,nil,\overline1]$ como árbol. Cada nodo es un $cons$, con su cabeza ($hd$) a la izquierda y su cola ($tl$) a la derecha; cada hoja, $nil$. La rama de las colas, en trazo grueso, es el esqueleto de la lista, y lo que cuelga de ella, sus elementos.](./img/arbol_lista.svg width=65%)
+
+Leer una lista es recorrer su esqueleto, la rama de las colas, hasta la última hoja; sus elementos son lo que cuelga a la izquierda, y cada uno es, a su vez, una lista (figura [arbol-lista]). Un numeral es una lista cuyos elementos son todos hojas: solo tiene esqueleto.
+
+La librería `Listas.js` trabaja con estas listas. Para escribirlas abrevia los numerales: escribe $nil$ como `nil` y cada numeral $\overline{n}$, con $n\geq 1$, con su número. Así, `2` es la lista `[nil, nil]`, y `[1, nil, [2, 3]]` es $[\overline 1,nil,[\overline 2,\overline 3]]$. En la otra dirección, `lista(…)` (o los programas, al recibir sus entradas) convierte los números de JavaScript en numerales y los _arrays_ en listas. Una lista se ve con `mostrar(v)` o, dentro de un texto, con `${v}`:
+
+~~~~ JS live
+cargar("Listas.js")
+const a = lista(1, nil, [2, 3])
+console.log(`a = ${a},  hd(a) = ${hd(a)},  tl(a) = ${tl(a)},  |a| = ${aNumero(a)}`)
+mostrar(cons(nil, cons(nil, cons(nil, nil))))      // el numeral 3
+mostrar(hd(nil))
+console.log("¿[nil, nil] es el numeral 2?", mismoValor(lista(nil, nil), 2))
+~~~~
+
+## El Lenguaje GOTO-L
+
+GOTO-L tiene las mismas variables y etiquetas que GOTO; cambian los valores que guardan las variables (listas, inicialmente $nil$) y las instrucciones.
+
+!!!def:#def-goto-l El lenguaje GOTO-L
+   *   **Variables**: $Y$; $X_1,X_2,\dots$; $Z_1,Z_2,\dots$ (con $X\equiv X_1$ y $Z\equiv Z_1$), como en GOTO.
+   *   **Etiquetas**: $A_1,B_1,C_1,D_1,E_1,A_2,\dots$ (con $A\equiv A_1$, …), como en GOTO.
+   *   **Instrucciones**: para cada terna de variables $V,U,W$ (no necesariamente distintas) y cada etiqueta $L$:
+       *   $V\leftarrow cons(U,W)$
+       *   $V\leftarrow hd(U)$
+       *   $V\leftarrow tl(U)$
+       *   $IF\ V\neq nil\ GOTO\ L$
+
+   *   Si $K$ es una etiqueta e $I$ una de estas instrucciones, $[K]\ I$ es una instrucción.
+   *   Un **programa** de GOTO-L es una sucesión finita de instrucciones, $P=I_1,\dots,I_n$, y $n$ es su longitud.
+
+Un **estado** de $P$ es una función $\sigma$ que da a cada variable de $P$ un valor en $\mathbb{D}$, y una **descripción instantánea** es un par $(i,\sigma)$ con $1\leq i\leq n+1$, terminal si $i=n+1$. Es decir, todo como en GOTO, pero con listas en lugar de números. Escribimos $\sigma[V\mapsto d]$ para el estado que da a $V$ el valor $d$ y a las demás variables el mismo que $\sigma$.
+
+!!!def:#def-sucesor-l
+   Sea $P=I_1,\dots,I_n$ un programa de GOTO-L y $s=(i,\sigma)$ una descripción instantánea no terminal. El **sucesor** de $s$ es la descripción instantánea $(j,\tau)$ dada por:
+   *   Caso 1: si $I_i$ es $V\leftarrow cons(U,W)$, entonces $j=i+1$ y $\tau=\sigma[V\mapsto cons(\sigma(U),\sigma(W))]$.
+   *   Caso 2: si $I_i$ es $V\leftarrow hd(U)$, entonces $j=i+1$ y $\tau=\sigma[V\mapsto hd(\sigma(U))]$.
+   *   Caso 3: si $I_i$ es $V\leftarrow tl(U)$, entonces $j=i+1$ y $\tau=\sigma[V\mapsto tl(\sigma(U))]$.
+   *   Caso 4: si $I_i$ es $IF\ V\neq nil\ GOTO\ L$, entonces $\tau=\sigma$ y:
+       *   si $\sigma(V)=nil$, $j=i+1$;
+       *   si $\sigma(V)\neq nil$ y alguna instrucción de $P$ tiene la etiqueta $L$, $j=\min\{l:\ I_l\text{ tiene la etiqueta }L\}$;
+       *   en otro caso, $j=n+1$.
+
+   Para las instrucciones con etiqueta, la definición es la misma.
+
+Las **computaciones** de $P$ se definen como en GOTO, y también la función que calcula: dadas $d_1,\dots,d_k\in\mathbb{D}$, se empieza en $(1,\sigma)$, con $\sigma(X_i)=d_i$ y las demás variables a $nil$; si se llega a una descripción instantánea terminal $s_r$, $\psi_P^{(k)}(d_1,\dots,d_k)=s_r(Y)$, y si no, $\psi_P^{(k)}(d_1,\dots,d_k)\uparrow$. Así, $\psi_P^{(k)}:\mathbb{D}^k\dashrightarrow\mathbb{D}$, y diremos que una función $g:\mathbb{D}^k\dashrightarrow\mathbb{D}$ es **GOTO-L-computable** si $g=\psi_P^{(k)}$ para algún programa $P$.
+
+!!!ejemplo:#ej-rev Dar la vuelta a una lista
+   El programa
+   ```none
+       IF X != nil GOTO A
+       Z <- cons(X, X)
+       IF Z != nil GOTO E
+   [A] Z <- hd(X)
+       Y <- cons(Z, Y)
+       X <- tl(X)
+       IF X != nil GOTO A
+   ```
+   calcula $rev([a_1,\dots,a_k])=[a_k,\dots,a_1]$: mientras $X$ no es vacía, pasa su cabeza a $Y$. Las tres primeras instrucciones hacen lo mismo que en el programa identidad del capítulo de [Programas y Funciones Computables](../Programas/index.html): si $X=nil$, saltan a $E$ (que no existe) con una variable que no es $nil$, porque $cons(X,X)$ nunca lo es.
+
+Con la librería, un programa de GOTO-L se escribe entre comillas invertidas tras `gotoL`, como los de GOTO tras `goto`, y es también la función que calcula. La función `traza` escribe su computación:
+
+~~~~ JS live
+const rev = gotoL`
+    IF X != nil GOTO A
+    Z <- cons(X, X)
+    IF Z != nil GOTO E
+[A] Z <- hd(X)
+    Y <- cons(Z, Y)
+    X <- tl(X)
+    IF X != nil GOTO A
+`
+console.log(`rev([1, 2, 3]) = ${rev([1, 2, 3])}`)
+traza(rev, [1, 2])
+~~~~
+
+En la traza, $X=[\overline1,\overline2]=[[nil],[nil,nil]]$, y por eso $Z=hd(X)$ se escribe `1`.
+
+### Macros
+
+Como en GOTO, escribiremos los programas con **macros**, abreviaturas de trozos de programa que se expanden antes de ejecutarlos, con variables $Z_m$ y etiquetas $A_m$ nuevas (que no aparecen en el resto del programa):
+
+| Macro | Su expansión |
+|:---|:---|
+| $GOTO\ L$ | $Z_m\leftarrow cons(Y,Y)$; $IF\ Z_m\neq nil\ GOTO\ L$ |
+| $V\leftarrow nil$ | $V\leftarrow tl(Z_m)$ (con $Z_m$ sin asignar en el programa: vale siempre $nil$) |
+| $V\leftarrow W$ | $V\leftarrow cons(W,W)$; $V\leftarrow hd(V)$ |
+| $IF\ V=nil\ GOTO\ L$ | $IF\ V\neq nil\ GOTO\ A_m$; $GOTO\ L$; $[A_m]$ (la instrucción siguiente) |
+| $V\leftarrow e$ | $e$, una expresión con $nil$, numerales, listas $[\dots]$, $cons$, $hd$, $tl$ y programas: se calcula por partes, en variables $Z_m$ nuevas |
+| $W\leftarrow f(V_1,\dots,V_n)$ | el programa de $f$, con sus variables y etiquetas renombradas: la macro $Q_m$ del capítulo de [Programas y Funciones Computables](../Programas/index.html) |
+| $IF\ p(V_1,\dots,V_n)\ GOTO\ L$ | $Z_m\leftarrow p(V_1,\dots,V_n)$; $IF\ Z_m\neq nil\ GOTO\ L$ |
+
+En la última, $p$ es un **predicado**: un programa cuya salida se lee como «falso» si es $nil$ y como «verdadero» si no lo es. El intérprete de la librería solo ejecuta las cuatro instrucciones de la [[#def-goto-l]]: las macros se expanden antes, una a una, y las funciones `expandirUna` y `expandir` enseñan cómo. El mismo $rev$, con macros, y su expansión:
+
+~~~~ JS live
+const rev2 = gotoL`
+    Z <- X
+[A] IF Z = nil GOTO E
+    Y <- cons(hd(Z), Y)
+    Z <- tl(Z)
+    GOTO A
+`
+mostrar(expandir(rev2))
+console.log(`rev2([1, 2, 3]) = ${rev2([1, 2, 3])}`)
+~~~~
+
+Un programa de GOTO-L sirve como macro en otro con su nombre: en la librería hay unos cuantos (`invertir`, que es $rev$; `concatenar`; `iguales`, el predicado de la igualdad de dos listas, que compara los dos árboles enteros).
+
+~~~~ JS live
+const ejemplo = gotoL`
+    Z <- concatenar(X1, invertir(X2))
+    IF iguales(Z, X3) GOTO A
+    Y <- Z
+    GOTO E
+[A] Y <- [Z, 1]
+`
+console.log(`${ejemplo([1, 2], [3, 4], 5)}`)
+console.log(`${ejemplo([1, 2], [3, 4], [1, 2, 4, 3])}`)
+~~~~
+
+!!!ejercicio:# La longitud de una lista
+   Escribe un programa de GOTO-L que calcule el numeral de la longitud de una lista: $largo(d)=\overline{|d|}$. Puedes usar las macros.
+
+   ~~~~ JS live ejercicio
+   const largo = gotoL`
+       # tu programa: al acabar, Y es el numeral de la longitud de X
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   mismoValor(largo([5, [1], nil]), 3)
+   mismoValor(largo(nil), 0)                 // la lista vacía
+   mismoValor(largo([[1, 2, 3]]), 1)         // un solo elemento, aunque sea una lista
+   mismoValor(largo(7), 7)                   // la longitud de un numeral es su número
+   ~~~~
+
+   ~~~~ JS solucion
+   const largo = gotoL`
+       Z <- X
+   [A] IF Z = nil GOTO E
+       Y <- cons(nil, Y)
+       Z <- tl(Z)
+       GOTO A
+   `
+   ~~~~
+
+## GOTO y GOTO-L Calculan lo Mismo
+
+Los numerales permiten pasar de GOTO a GOTO-L instrucción a instrucción.
+
+!!!proposicion:#prop-goto-l
+   Si $f:\mathbb{N}^k\dashrightarrow\mathbb{N}$ es GOTO-computable, existe un programa de GOTO-L que, para cualesquiera $n_1,\dots,n_k\in\mathbb{N}$, calcula
+   $$\psi_P^{(k)}(\overline{n_1},\dots,\overline{n_k})\simeq\overline{f(n_1,\dots,n_k)}$$
+
+!!!demo
+   Sea $P$ un programa de GOTO que calcula $f$, y sea $Z$ una variable que no aparece en $P$ (así, vale siempre $nil$). Cambiamos cada instrucción de $P$ por una de GOTO-L, con la misma etiqueta:
+   $$\begin{array}{lcl}
+   V\leftarrow V+1 & \Longrightarrow & V\leftarrow cons(Z,V)\\
+   V\leftarrow V-1 & \Longrightarrow & V\leftarrow tl(V)\\
+   V\leftarrow V & \Longrightarrow & Z\leftarrow tl(Z)\\
+   IF\ V\neq 0\ GOTO\ L & \Longrightarrow & IF\ V\neq nil\ GOTO\ L
+   \end{array}$$
+   Como $cons(nil,\overline n)=\overline{n+1}$, $tl(\overline n)=\overline{n-1}$ (con $tl(\overline 0)=\overline 0$) y $\overline n\neq nil\Leftrightarrow n\neq 0$, por inducción sobre el número de pasos, si $(i,\sigma)$ es la descripción instantánea de $P$ tras $r$ pasos, la del programa nuevo tras $r$ pasos es $(i,\overline\sigma)$, con $\overline\sigma(V)=\overline{\sigma(V)}$. Así, uno para si y solo si para el otro, y con $Y$ igual a $\overline{f(n_1,\dots,n_k)}$.
+
+La función `deGoto` hace esta traducción con un programa de GOTO de la librería `Goto.js` (que `Listas.js` carga): primero expande sus macros, y luego cambia cada instrucción.
+
+~~~~ JS live
+const suma = goto`
+    Y <- X1
+    Z <- X2
+[A] IF Z = 0 GOTO E
+    Y <- Y + 1
+    Z <- Z - 1
+    GOTO A
+`
+mostrar(deGoto(goto`
+[A] X <- X - 1
+    Y <- Y + 1
+    IF X != 0 GOTO A
+`))
+console.log(`suma(3, 4) = ${suma(3, 4)} (un número)`)
+console.log(`deGoto(suma)(3, 4) = ${deGoto(suma)(3, 4)} (un numeral)`)
+~~~~
+
+Para el camino de vuelta hay que representar cada lista con un número. Como la función par, $\langle x,y\rangle=2^x(2y+1)-1$, es una biyección de $\mathbb{N}^2$ en $\mathbb{N}$, la función $N:\mathbb{D}\to\mathbb{N}$ dada por
+$$N(nil)=0,\qquad N(cons(a,b))=\langle N(a),N(b)\rangle+1=2^{N(a)}\,(2N(b)+1)$$
+es una biyección (por inducción sobre el tamaño de las listas). Con ella, las operaciones de las listas son funciones primitivas recursivas: $N(cons(a,b))=\langle N(a),N(b)\rangle+1$, $N(hd(d))=l(N(d)∸1)$ y $N(tl(d))=r(N(d)∸1)$ (las dos valen $0$ para $d=nil$, porque $l(0)=r(0)=0$).
+
+!!!proposicion:#prop-l-goto
+   Si $g:\mathbb{D}^k\dashrightarrow\mathbb{D}$ es GOTO-L-computable, la función $g_N:\mathbb{N}^k\dashrightarrow\mathbb{N}$ dada por $g_N(N(d_1),\dots,N(d_k))\simeq N(g(d_1,\dots,d_k))$ es GOTO-computable.
+
+!!!demo
+   Sea $P$ un programa de GOTO-L que calcula $g$. Cambiamos cada instrucción por una macro de GOTO (las funciones primitivas recursivas son GOTO-computables, así que valen como macros), con la misma etiqueta:
+   $$\begin{array}{lcl}
+   V\leftarrow cons(U,W) & \Longrightarrow & V\leftarrow \langle U,W\rangle+1\\
+   V\leftarrow hd(U) & \Longrightarrow & V\leftarrow l(U∸1)\\
+   V\leftarrow tl(U) & \Longrightarrow & V\leftarrow r(U∸1)\\
+   IF\ V\neq nil\ GOTO\ L & \Longrightarrow & IF\ V\neq 0\ GOTO\ L
+   \end{array}$$
+   Como $N(d)=0\Leftrightarrow d=nil$, por inducción sobre el número de pasos, el programa nuevo recorre las mismas instrucciones que $P$, con $N(\sigma(V))$ en cada variable $V$ en lugar de $\sigma(V)$.
+
+!!!corolario:#
+   Una función $f:\mathbb{N}^k\dashrightarrow\mathbb{N}$ es GOTO-computable si y solo si existe un programa $P$ de GOTO-L tal que $\psi_P^{(k)}(\overline{n_1},\dots,\overline{n_k})\simeq\overline{f(n_1,\dots,n_k)}$ para cualesquiera $n_1,\dots,n_k$.
+
+!!!demo
+   Una implicación es la [[#prop-goto-l]]. Para la otra, sea $g=\psi_P^{(k)}$. Como $N(\overline n)=2^n-1$, y la longitud de la lista de número $m$, $\lambda(m)$, es el número de veces que hay que aplicar $m\mapsto r(m∸1)$ para llegar a $0$, que es primitiva recursiva (es una minimización acotada por $m$, porque $r(m∸1) < m$ para $m > 0$), por la [[#prop-l-goto]]:
+   $$f(n_1,\dots,n_k)\simeq\lambda\left(g_N(2^{n_1}-1,\dots,2^{n_k}-1)\right)$$
+   es GOTO-computable.
+
+Lo que no se parece es el tamaño de los datos. El número de una lista crece de forma doblemente exponencial con su profundidad, y por eso, en GOTO, los datos que son programas resultan descomunales:
+
+~~~~ JS live
+for (const d of [nil, 1, 2, 3, [1], [[1]], [[[1]]], [[[[1]]]]]) {
+    console.log(`N(${valor(d)}) = ${numeroDeLista(d)}`)
+}
+console.log(`la lista de número 100 es ${listaDeNumero(100)}`)
+const cifras = String(numeroDeLista([[[[[1]]]]])).length
+console.log(`N([[[[[1]]]]]) tiene ${cifras} cifras`)
+~~~~
+
+## Los Programas son Datos
+
+Un programa de GOTO-L se escribe con listas sin pasar por los números: cada instrucción es una lista de numerales, y el programa, la lista de sus instrucciones. Para las variables y las etiquetas usamos los números del capítulo de [Funciones Recursivas](../Funciones_Recursivas/index.html): $\#(Y)=1$, $\#(X_i)=2i$, $\#(Z_i)=2i+1$, y $\#(A_i)=5(i-1)+1$, $\#(B_i)=5(i-1)+2$, …, $\#(E_i)=5i$.
+
+!!!def:#def-codigo-l El código de un programa
+   El **código** de una instrucción $I$ es la lista $\ulcorner I\urcorner=[\overline a,\overline b,\overline v,\overline u,\overline w]$, donde:
+   *   $a=\#(K)$ si $I$ tiene la etiqueta $K$, y $a=0$ si no tiene etiqueta;
+   *   $b$ es el tipo de la instrucción: $0$ para $V\leftarrow cons(U,W)$, $1$ para $V\leftarrow hd(U)$, $2$ para $V\leftarrow tl(U)$ y $3$ para $IF\ V\neq nil\ GOTO\ L$;
+   *   $v=\#(V)$, la variable que cambia (o, en $IF$, la que se pregunta);
+   *   $u=\#(U)$ y $w=\#(W)$ para $cons$; solo $u=\#(U)$ para $hd$ y $tl$; y $u=\#(L)$ para $IF$.
+
+   El código de un programa $P=I_1,\dots,I_n$ es $\ulcorner P\urcorner=[\ulcorner I_1\urcorner,\dots,\ulcorner I_n\urcorner]$.
+
+!!!ejemplo:#
+   Para el programa $rev$ del [[#ej-rev]], la primera instrucción, $IF\ X\neq nil\ GOTO\ A$, tiene el código $[nil,\overline3,\overline2,\overline1]$ (sin etiqueta, tipo $3$, la variable $X_1$ y la etiqueta $A_1$); y la cuarta, $[A]\ Z\leftarrow hd(X)$, el código $[\overline1,\overline1,\overline3,\overline2]$. La función `codigoDe` da el código de un programa (sin macros: si las tiene, las expande antes), y `programaDe` el programa de un código:
+
+   ~~~~ JS live
+   const c = codigoDe(rev)
+   mostrar(c)
+   mostrar(programaDe(c))
+   ~~~~
+
+A diferencia de los números de la aritmetización, aquí no necesitamos que la codificación sea una biyección: basta con que **toda lista se pueda leer como un programa**. Para leer una lista $d=[e_1,\dots,e_n]$ como programa, cada $e_i$ es una instrucción, y de $e_i=[a,b,v,u,w,\dots]$ solo cuentan las **longitudes** de sus cinco primeros elementos (los que faltan valen $nil$, de longitud $0$): $b\geq 3$ se lee como $IF$, la variable de número $0$ como $Y$, y un salto a la etiqueta de número $0$, que ninguna instrucción lleva, como un salto que para el programa.
+
+!!!def:#
+   Para cada $c\in\mathbb{D}$ y $n\geq 1$, $\varphi_c^{(n)}:\mathbb{D}^n\dashrightarrow\mathbb{D}$ es la función que calcula el programa que se lee en $c$; y $\varphi_c=\varphi_c^{(1)}$.
+
+~~~~ JS live
+mostrar(programaDe(lista([2, 0, 3, 1, 1], nil, [[1], 3, 2, 7], [7, 7, 7, 7, 7, 7])))
+~~~~
+
+El código de un programa tiene un tamaño razonable, del orden de su número de instrucciones: el de $rev$ es una lista de $7$ elementos. Y como los códigos son listas, un programa puede analizar otro con las mismas instrucciones con las que trabaja con cualquier otro dato.
+
+!!!ejercicio:# Contar los saltos
+   Escribe un programa de GOTO-L que, dada una lista $c$, calcule el numeral del número de instrucciones $IF$ del programa que se lee en $c$ (las de tipo $b\geq 3$).
+
+   ~~~~ JS live ejercicio
+   const saltos = gotoL`
+       # tu programa: al acabar, Y es el numeral de las instrucciones IF del código X
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   mismoValor(saltos(codigoDe(gotoL`Y <- cons(X, X)`)), 0)
+   mismoValor(saltos(codigoDe(gotoL`[A] IF X != nil GOTO A`)), 1)
+   mismoValor(saltos(codigoDe(invertir)), 3)
+   mismoValor(saltos(lista([0, 7], [0, 2], [0, 3])), 2)     // toda lista es un programa
+   mismoValor(saltos(nil), 0)                               // el programa vacío
+   ~~~~
+
+   ~~~~ JS solucion
+   const saltos = gotoL`
+       Z1 <- X
+   [A] IF Z1 = nil GOTO E
+       Z2 <- tl(tl(hd(tl(hd(Z1)))))      # si el tipo b tiene al menos 3 elementos, no es nil
+       Z1 <- tl(Z1)
+       IF Z2 = nil GOTO A
+       Y <- cons(nil, Y)
+       GOTO A
+   `
+   ~~~~
+
+### El Programa Universal
+
+!!!teorema:#teo-universal-l del Programa Universal
+   Existe un programa $\mathcal U$ de GOTO-L tal que, para todo $c\in\mathbb{D}$, todo $n\geq 1$ y todas $x_1,\dots,x_n\in\mathbb{D}$:
+   $$\psi_{\mathcal U}^{(2)}(c,[x_1,\dots,x_n])\simeq\varphi_c^{(n)}(x_1,\dots,x_n)$$
+
+Un solo programa sirve para todas las aridades, porque las entradas van juntas en una lista. La demostración es el propio programa, escrito en GOTO-L con macros^[McCarthy hizo lo mismo con LISP: escribió en el propio LISP una función universal, *apply*, que calcula el valor de cualquier expresión de LISP [@mccarthy1960]. A un intérprete escrito en el mismo lenguaje que interpreta se le llama *metacircular*.]. El estado del programa que se ejecuta se guarda en una lista,
+$$[Y,X_1,Z_1,X_2,Z_2,\dots]$$
+con la variable $V$ en la posición $\#(V)-1$ (desde $0$), así que el numeral de una variable de una instrucción, sin su primer elemento, dice dónde está su valor. Cada vuelta del bucle `[C]` toma la instrucción que toca, mira su tipo y cambia el estado (o salta). Usa tres programas auxiliares, también de la librería:
+
+```none
+# nesimo(L, K): el elemento de L en la posición |K| (desde 0)
+     Z1 <- X1
+     Z2 <- X2
+[A]  IF Z2 = nil GOTO B
+     Z1 <- tl(Z1)
+     Z2 <- tl(Z2)
+     GOTO A
+[B]  Y <- hd(Z1)
+
+# actualizar(L, K, V): L con el elemento de la posición |K| cambiado por V
+     Z1 <- X1                     # lo que queda por recorrer
+     Z2 <- X2                     # los pasos que faltan
+[A]  IF Z2 = nil GOTO B
+     Z3 <- cons(hd(Z1), Z3)       # lo recorrido, al revés
+     Z1 <- tl(Z1)
+     Z2 <- tl(Z2)
+     GOTO A
+[B]  Y <- cons(X3, tl(Z1))
+[C]  IF Z3 = nil GOTO E
+     Y <- cons(hd(Z3), Y)
+     Z3 <- tl(Z3)
+     GOTO C
+
+# buscar(P, L): el resto de P desde la primera instrucción con la etiqueta |L|
+     Y <- X1
+[A]  IF Y = nil GOTO E
+     Z1 <- hd(hd(Y))              # la etiqueta de la instrucción
+     IF Z1 = nil GOTO B           # sin etiqueta
+     IF mismaLongitud(Z1, X2) GOTO E
+[B]  Y <- tl(Y)
+     GOTO A
+
+# universal(c, [x1, …, xn])
+     Z1 <- X2                     # el estado inicial:
+[A]  IF Z1 = nil GOTO B           #   [nil, x1, nil, x2, …, nil, xn]
+     Z2 <- cons(hd(Z1), cons(nil, Z2))
+     Z1 <- tl(Z1)
+     GOTO A
+[B]  Z3 <- invertir(Z2)           # Z3: el estado
+     Z4 <- X1                     # Z4: el programa que queda
+[C]  IF Z4 = nil GOTO D           # no quedan instrucciones: para
+     Z5 <- hd(Z4)                 # la instrucción [a, b, v, u, w]
+     Z6 <- hd(tl(Z5))             # b, su tipo
+     Z7 <- tl(hd(tl(tl(Z5))))     # la posición de V (#V − 1)
+     Z8 <- hd(tl(tl(tl(Z5))))     # u
+     Z4 <- tl(Z4)                 # en principio, la siguiente
+     IF Z6 = nil GOTO A2          # 0: V <- cons(U, W)
+     Z6 <- tl(Z6)
+     IF Z6 = nil GOTO B2          # 1: V <- hd(U)
+     Z6 <- tl(Z6)
+     IF Z6 = nil GOTO C2          # 2: V <- tl(U)
+     Z9 <- nesimo(Z3, Z7)         # 3: IF V != nil GOTO L
+     IF Z9 = nil GOTO C
+     Z4 <- buscar(X1, Z8)         # el programa desde L (o nil)
+     GOTO C
+[A2] Z9 <- cons(nesimo(Z3, tl(Z8)), nesimo(Z3, tl(hd(tl(tl(tl(tl(Z5))))))))
+     GOTO D2
+[B2] Z9 <- hd(nesimo(Z3, tl(Z8)))
+     GOTO D2
+[C2] Z9 <- tl(nesimo(Z3, tl(Z8)))
+[D2] Z3 <- actualizar(Z3, Z7, Z9)
+     GOTO C
+[D]  Y <- hd(Z3)
+```
+
+(`mismaLongitud(K, L)` es el predicado $|K|=|L|$.) 
+
+Por inducción sobre el número de pasos, tras cada vuelta del bucle `[C]`, $Z_3$ es el estado del programa de código $c$ y $Z_4$ el resto del programa desde la instrucción que toca; y el bucle termina si y solo si el programa de código $c$ para.
+
+Este programa es la función `universal` en la librería. Ejecuta, por ejemplo, el código de $rev$ y el de la suma traducida de GOTO:
+
+~~~~ JS live
+const r1 = universal(codigoDe(rev), lista([1, 2, 3]))
+console.log(`U(⌜rev⌝, [[1, 2, 3]]) = ${r1}   (${pasos()} pasos)`)
+const r2 = universal(codigoDe(deGoto(suma)), lista(3, 4))
+console.log(`U(⌜suma⌝, [3, 4]) = ${r2}   (${pasos()} pasos)`)
+~~~~
+
+Y como $\mathcal U$ es un programa de GOTO-L, tiene código, y **puede ejecutarse a sí mismo**: $\mathcal U$ ejecuta el código de $\mathcal U$, que ejecuta el de $rev$. Su código sin macros tiene unas $270$ instrucciones; antes de codificarlo, `compactar` le da a cada variable $Z$ el número más pequeño posible (dos variables que nunca guardan a la vez un valor que se vaya a usar pueden ser la misma, como hace un compilador al repartir los registros), y así su código es mucho más corto, y más rápido de recorrer:
+
+~~~~ JS live
+const zs = Q => variables(Q).filter(v => v[0] === 'Z').length
+console.log(`variables Z de universal sin macros: ${zs(expandir(universal))}`)
+console.log(`y compactado: ${zs(compactar(universal))}`)
+const cU = codigoDe(compactar(universal))
+const r3 = universal(cU, lista(codigoDe(rev), lista([1, 2])))
+console.log(`U(⌜U⌝, [⌜rev⌝, [[1, 2]]]) = ${r3}   (${pasos()} pasos)`)
+~~~~
+
+![Figura [torre]: El último bloque, por dentro: tres programas, cada uno simulado por el de fuera. Cada paso de un programa cuesta muchos pasos al que lo simula, y por eso los pasos se multiplican de un nivel al siguiente.](./img/torre.svg width=80%)
+
+Con números, en GOTO, esto era impensable: el programa universal existía, pero su número no se podía ni escribir.
+
+### El Problema de la Parada
+
+La demostración de que el problema de la parada no es decidible se escribe igual con listas, y se ve mejor: el programa diagonal es literalmente un programa que recibe un programa.
+
+!!!proposicion:#prop-parada-l
+   No existe un programa $H$ de GOTO-L tal que, para todo $c\in\mathbb{D}$, $\psi_H(c)\downarrow$ y $\psi_H(c)\neq nil\Leftrightarrow\varphi_c(c)\downarrow$.
+
+!!!demo
+   Si existiera, sea $D$ el programa $[A]\ IF\ H(X)\ GOTO\ A$ (con $H$ como macro), y $d=\ulcorner D\urcorner$. $D$ para con la entrada $c$ si y solo si $\psi_H(c)=nil$, es decir, si y solo si $\varphi_c(c)\uparrow$. Con $c=d$: $\varphi_d(d)\downarrow\Leftrightarrow\varphi_d(d)\uparrow$, una contradicción.
+
+Es el argumento de la [tabla de la parada](../Conjuntos_RE/index.html#el_problema_de_la_parada) de conjuntos r.e., con códigos en lugar de índices. Y, como allí, el programa universal da la otra mitad: los $c$ con $\varphi_c(c)\downarrow$ se pueden **reconocer**, ejecutando $\mathcal U$ con $c$ y $[c]$ y esperando a que pare, aunque no decidir.
+
+## Parametrización y Recursión
+
+### El Teorema de Parametrización
+
+El [teorema de parametrización](../Conjuntos_RE/index.html) dice que, dado un programa y unos valores para sus últimas entradas, se puede calcular el programa que tiene esos valores fijos. Con listas, ese cálculo es un programa sencillo: el programa nuevo empieza con unas instrucciones que **construyen** el valor $u$ en $X_{m+1}$, y sigue con el programa dado.
+
+Para construir $u$, recorremos su árbol y usamos $Y$ como pila (vacía al empezar):
+*   una hoja, $nil$, se mete en la pila con $Y\leftarrow cons(Z_2,Y)$ ($Z_2$ no se asigna nunca: vale $nil$);
+*   un nodo, $cons(a,b)$: se construye $a$, luego $b$, y se juntan las dos cimas de la pila con
+    $$X_{m+1}\leftarrow hd(Y);\ Y\leftarrow tl(Y);\ Z_1\leftarrow hd(Y);\ Y\leftarrow tl(Y);\ X_{m+1}\leftarrow cons(Z_1,X_{m+1});\ Y\leftarrow cons(X_{m+1},Y)$$
+
+Al final, la pila tiene solo $u$, y $X_{m+1}\leftarrow hd(Y);\ Y\leftarrow tl(Y);\ Z_1\leftarrow tl(Z_2)$ lo deja en $X_{m+1}$, y $Y$ y $Z_1$ otra vez a $nil$. Son $6$ instrucciones por nodo, $1$ por hoja y $3$ al final, y ninguna tiene etiqueta, así que los saltos del programa que sigue no cambian.
+
+!!!teorema:#teo-smn-l de Parametrización, con listas
+   Existe un programa $S$ de GOTO-L tal que, para todos $c,u\in\mathbb{D}$, $m\in\mathbb{N}$ y $x_1,\dots,x_m\in\mathbb{D}$:
+   $$\varphi^{(m)}_{\psi_S(c,u,\overline m)}(x_1,\dots,x_m)\simeq\varphi_c^{(m+1)}(x_1,\dots,x_m,u)$$
+
+!!!demo
+   $\psi_S(c,u,\overline m)$ es la lista de los códigos de las instrucciones que construyen $u$ en $X_{m+1}$, seguida de los elementos de $c$. Calcularla es un recorrido del árbol $u$ como el que acabamos de describir, que deja los códigos en una lista; los de las instrucciones dependen solo de $\#(X_{m+1})=2m+2$. Como esas instrucciones solo cambian $Y$, $Z_1$ y $X_{m+1}$, y dejan $Y$ y $Z_1$ a $nil$ ($Z_2$ no se cambia), el programa de código $c$ empieza después con $x_1,\dots,x_m$ en sus entradas, $u$ en $X_{m+1}$ y todo lo demás a $nil$.
+
+El programa $S$ es `fijar` en la librería (escrito en GOTO-L), y `parametrizar(m, u1, …, un, P)` aplica el teorema $n$ veces, fijando primero la última entrada. Con $P$ el programa que calcula $[X_1,X_2]$ y $u=\overline 2$:
+
+~~~~ JS live
+const P = gotoL`Y <- [X1, X2]`
+const Q = programaDe(fijar(codigoDe(P), 2, 1))
+mostrar(Q)
+console.log(`Q(5) = ${Q(5)},  P(5, 2) = ${P(5, 2)}`)
+~~~~
+
+### El Teorema de Recursión
+
+En el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) vimos el Teorema de Recursión para los índices de GOTO:
+
+[[> Conjuntos_RE#teo-recursion]]
+
+Con listas, el teorema es el mismo, con una diferencia: los programas que da se pueden construir y ejecutar. Esta vez empezamos por la forma que permite a un programa usar su propio código, porque su demostración es la más directa.
+
+!!!teorema:#teo-recursion-l de Recursión, con listas
+   Para todo programa $f$ de GOTO-L con dos entradas existe $e\in\mathbb{D}$ tal que, para todo $x\in\mathbb{D}$:
+   $$\varphi_e(x)\simeq\psi_f^{(2)}(x,e)$$
+
+!!!demo
+   Sea $A$ el programa $Y\leftarrow f(X_1,S(X_2,X_2,\overline1))$ (con $f$ y el programa $S$ del [[#teo-smn-l]] como macros), es decir,
+   $$\psi_A^{(2)}(x,w)\simeq\psi_f^{(2)}(x,\psi_S(w,w,\overline 1))$$
+   Sea $a=\ulcorner A\urcorner$, y tomemos $e=\psi_S(a,a,\overline1)$. Por el [[#teo-smn-l]], para todo $x$:
+   $$\varphi_e(x)=\varphi_{\psi_S(a,a,\overline1)}(x)\simeq\varphi_a^{(2)}(x,a)=\psi_A^{(2)}(x,a)\simeq\psi_f^{(2)}(x,\psi_S(a,a,\overline1))=\psi_f^{(2)}(x,e)$$
+
+!!!corolario:#cor-recursion-l
+   Para todo programa $t$ de GOTO-L con una entrada que para con todas, existe $e\in\mathbb{D}$ tal que $\varphi_e=\varphi_{\psi_t(e)}$.
+
+!!!demo
+   Basta aplicar el [[#teo-recursion-l]] al programa $f$ dado por $\psi_f^{(2)}(x,y)\simeq\psi_{\mathcal U}^{(2)}(\psi_t(y),[x])\simeq\varphi_{\psi_t(y)}(x)$, con $\mathcal U$ el programa universal: $\varphi_e(x)\simeq\psi_f^{(2)}(x,e)\simeq\varphi_{\psi_t(e)}(x)$.
+
+Lo que hace el programa $e$ de la demostración, paso a paso, es esto: con $x$ en $X_1$, empieza construyendo $a=\ulcorner A\urcorner$ en $X_2$ (son las instrucciones que puso $S$), y sigue con $A$, que calcula $\psi_S(a,a,\overline 1)$, es decir, **reconstruye su propio código** $e$, y llama a $f$ con $x$ y $e$. El programa no se contiene a sí mismo (sería imposible: sería más largo que él mismo), sino que contiene una descripción, $a$, y el modo de usarla dos veces: como programa y como dato.
+
+En la librería, la función `autorreferente(f)` construye ese $e$ (como programa), y la función `puntoFijo(t)` el del [[#cor-recursion-l]]. Con $f(x,y)=y$, se obtiene un programa que, con cualquier entrada, **devuelve su propio código**:
+
+~~~~ JS live
+const e = autorreferente(gotoL`Y <- X2`)
+console.log(`e tiene ${longitud(e)} instrucciones`)
+const r = e(0)
+console.log(`¿e(0) es el código de e? ${mismoValor(r, codigoDe(e))}`)
+console.log(`(en ${pasos()} pasos)`)
+console.log(`¿Y e([1, 2, 3])? ${mismoValor(e([1, 2, 3]), codigoDe(e))}`)
+~~~~
+
+Es el primer ejemplo del capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html), «un programa que devuelve su propio índice», hecho de verdad. El segundo, un programa que solo para con su propio código, compara la entrada con su código entero (con `iguales`), y necesita más pasos que el límite de siempre:
+
+~~~~ JS live
+const soloYo = autorreferente(gotoL`
+    IF iguales(X1, X2) GOTO E
+[A] GOTO A
+`)
+limiteDePasos(30000000)
+const r4 = soloYo(codigoDe(soloYo))
+console.log(`soloYo(⌜soloYo⌝) = ${r4}   (${pasos()} pasos)`)
+limiteDePasos(1000000)          // con otra entrada no para: que lo diga pronto
+let aviso = "ha parado"
+try { soloYo([1, 2]) } catch (err) { aviso = err.message }
+limiteDePasos(10000000)         // el límite de siempre
+console.log(aviso)
+~~~~
+
+!!!ejercicio:# Un programa que cuenta sus instrucciones
+   Con `autorreferente`, construye un programa que, con cualquier entrada, devuelva el numeral del número de instrucciones de su propio código. El programa que le pases a `autorreferente` recibe la entrada en $X_1$ y su propio código en $X_2$ (como `Y <- X2` en el bloque de antes). Te servirá el primer ejercicio del capítulo.
+
+   ~~~~ JS live ejercicio
+   const cuenta = autorreferente(gotoL`
+       # al acabar, Y es el numeral de la longitud de X2, el código del programa
+   `)
+   ~~~~
+
+   ~~~~ JS pruebas
+   mismoValor(cuenta(nil), longitud(cuenta))       // con la entrada nil
+   mismoValor(cuenta([1, 2]), longitud(cuenta))    // con cualquier otra
+   ~~~~
+
+   ~~~~ JS solucion
+   const cuenta = autorreferente(gotoL`
+       Z <- X2
+   [A] IF Z = nil GOTO E
+       Y <- cons(nil, Y)
+       Z <- tl(Z)
+       GOTO A
+   `)
+   ~~~~
+
+## Rice, Otra Vez
+
+La [segunda demostración del Teorema de Rice](../Conjuntos_RE/index.html) usaba el Teorema de Recursión. Con listas se escribe igual:
+
+!!!teorema:#teo-rice-l de Rice, con listas
+   Sea $\Gamma$ un conjunto de funciones parciales de $\mathbb{D}$ en $\mathbb{D}$ tal que hay un $a\in\mathbb{D}$ con $\varphi_a\in\Gamma$ y un $b\in\mathbb{D}$ con $\varphi_b\notin\Gamma$. Entonces no existe un programa $D$ de GOTO-L que pare con todas las entradas y tal que $\psi_D(c)\neq nil\Leftrightarrow\varphi_c\in\Gamma$.
+
+!!!demo
+   Si existiera, sea $t$ el programa
+   ```none
+       IF D(X) GOTO A
+       Y <- a
+       GOTO E
+   [A] Y <- b
+   ```
+   ($a$ y $b$ son listas fijas, escritas en el programa), que para con todas las entradas. Por el [[#cor-recursion-l]], existe $e$ con $\varphi_e=\varphi_{\psi_t(e)}$. Si $\varphi_e\in\Gamma$, entonces $\psi_D(e)\neq nil$, $\psi_t(e)=b$ y $\varphi_e=\varphi_b\notin\Gamma$; y si $\varphi_e\notin\Gamma$, entonces $\psi_t(e)=a$ y $\varphi_e=\varphi_a\in\Gamma$. En los dos casos, una contradicción.
+
+La demostración construye un programa $e$ que se examina a sí mismo y hace lo contrario de lo que $D$ predice de él. Con una propiedad que de verdad se puede decidir se puede **ejecutar** esa construcción, y ver por qué no contradice nada. Tomemos una propiedad del texto del programa, y no de su función: «su código tiene un número par de instrucciones», que decide este programa:
+
+~~~~ JS live
+const longitudPar = gotoL`
+    Z <- X
+    Y <- 1
+[A] IF Z = nil GOTO E
+    Z <- tl(Z)
+    IF Y = nil GOTO B
+    Y <- nil
+    GOTO A
+[B] Y <- 1
+    GOTO A
+`
+console.log(`longitudPar([5, 5, 5, 5]) = ${longitudPar([5, 5, 5, 5])}`)
+console.log(`longitudPar([5, 5, 5]) = ${longitudPar([5, 5, 5])}`)
+~~~~
+
+En el siguiente código hacen el papel de $a$ y $b$ un programa con la propiedad, $P_{\text{sí}}$ (`Y <- X`, que sin macros tiene dos instrucciones), y otro sin ella, $P_{no}$ (`Y <- cons(X, X)`, que tiene una); y `puntoFijo` construye el programa $e$ de la demostración:
+
+~~~~ JS live
+const Psi = gotoL`Y <- X`, Pno = gotoL`Y <- cons(X, X)`
+console.log(`¿⌜Psi⌝ tiene longitud par? ${longitudPar(codigoDe(Psi))}`)
+console.log(`¿⌜Pno⌝ tiene longitud par? ${longitudPar(codigoDe(Pno))}`)
+const tR = gotoL`
+    IF longitudPar(X) GOTO A
+    Y <- ${codigoDe(Psi)}
+    GOTO E
+[A] Y <- ${codigoDe(Pno)}
+`
+const eR = puntoFijo(tR)
+const cR = codigoDe(eR)
+console.log(`⌜e⌝ tiene ${aNumero(cR)} instrucciones`)
+console.log(`¿⌜e⌝ tiene longitud par? ${longitudPar(cR)}`)
+console.log(`e([1, 2]) = ${eR([1, 2])}`)
+console.log(`Psi([1, 2]) = ${Psi([1, 2])},  Pno([1, 2]) = ${Pno([1, 2])}`)
+~~~~
+
+El programa $e$ hace lo mismo que $P_{no}$ si su código tiene longitud par, y lo mismo que $P_{\text{sí}}$ si no. En los dos casos, $e$ y el programa al que imita calculan la misma función, y uno tiene la propiedad y el otro no. No hay contradicción, porque la propiedad no es de la función: dos programas que calculan lo mismo pueden tenerla o no. Si lo fuera, $e$ tendría que tenerla y no tenerla a la vez: por eso, según el Teorema de Rice, ninguna propiedad no trivial de la función se puede decidir.
+
+!!!note:#
+    Aquí termina el recorrido por los programas como datos. La pregunta de la [Introducción](../Introduccion/index.html), si hay un programa que decida si otro acaba, tiene respuesta, y es que no, sea cual sea el lenguaje: GOTO con números o GOTO-L con listas (y, si se acepta la Tesis de Church, cualquier otro). Lo que hemos ganado con las listas es poder *ver* los objetos de la teoría: el intérprete universal, los programas que construyen otros programas y los que conocen su propio código. 
+    
+    Quedan dos preguntas, que ocupan el último capítulo, [Reducciones y Problemas Indecidibles](../Reducciones/index.html): si unos problemas imposibles son «más imposibles» que otros, como $TOT$ frente a $K$, y si la indecidibilidad aparece también fuera de la informática.
+
+## La Autorreferencia {avanzado}
+
+El truco de la demostración del [[#teo-recursion-l]], una descripción $w$ que se aplica a sí misma, $S(w,w,\overline1)$, no es exclusivo de los programas en estos lenguajes:
+
+*   En el **cálculo lambda**, el combinador $\mathbf{Y}=\lambda f.(\lambda x.f(x\,x))(\lambda x.f(x\,x))$ hace lo mismo: aplicado a $f$, se reduce en dos pasos a $f((\lambda x.f(x\,x))(\lambda x.f(x\,x)))$, de modo que $\mathbf{Y}f=_\beta f(\mathbf{Y}f)$. Ahí, $x\,x$ es la autoaplicación que aquí hace $S(w,w,\overline1)$.
+*   En la **lógica**, el lema diagonal construye, para cada propiedad expresable de las fórmulas, una fórmula que dice de sí misma que tiene esa propiedad. Con él demostró Gödel su primer teorema de incompletitud (una fórmula que dice de sí misma que no es demostrable) y Tarski que la verdad de la aritmética no se puede definir en la propia aritmética.
+*   En **programación**, un programa que escribe su propio texto (en inglés, _quine_) se construye igual: un texto que es a la vez la descripción del programa y el dato que este escribe dos veces.
+
+Este bloque es uno, en JavaScript. La cadena `q` es la descripción, con un hueco, `%s`; el programa la escribe con el hueco relleno por la propia `q` entre comillas (`JSON.stringify`). Lo que escribe es, letra a letra, el texto del bloque:
+
+~~~~ JS live
+const q = "const q = %s\nconsole.log(q.replace('%s', JSON.stringify(q)))"
+console.log(q.replace('%s', JSON.stringify(q)))
+~~~~
+
+Lo que distingue a GOTO-L de GOTO es que aquí el truco se ve: el código es un dato con el tamaño de un programa, y no un número de miles de millones de cifras.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

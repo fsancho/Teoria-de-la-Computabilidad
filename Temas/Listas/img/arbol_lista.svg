@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="472" height="400" viewBox="0 0 472 400">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <line x1="143.0" y1="198" x2="112" y2="268" stroke="#555" stroke-width="1.3"/>
+  <line x1="143.0" y1="198" x2="174" y2="268" stroke="#555" stroke-width="1.3"/>
+  <line x1="96.5" y1="128" x2="50" y2="198" stroke="#555" stroke-width="1.3"/>
+  <line x1="96.5" y1="128" x2="143.0" y2="198" stroke="#555" stroke-width="1.3"/>
+  <line x1="329.0" y1="268" x2="298" y2="338" stroke="#555" stroke-width="1.3"/>
+  <line x1="329.0" y1="268" x2="360" y2="338" stroke="#555" stroke-width="1.3"/>
+  <line x1="375.5" y1="198" x2="329.0" y2="268" stroke="#555" stroke-width="1.3"/>
+  <line x1="375.5" y1="198" x2="422" y2="268" stroke="#1d3a5f" stroke-width="3.2"/>
+  <line x1="305.75" y1="128" x2="236" y2="198" stroke="#555" stroke-width="1.3"/>
+  <line x1="305.75" y1="128" x2="375.5" y2="198" stroke="#1d3a5f" stroke-width="3.2"/>
+  <line x1="201.125" y1="58" x2="96.5" y2="128" stroke="#555" stroke-width="1.3"/>
+  <line x1="201.125" y1="58" x2="305.75" y2="128" stroke="#1d3a5f" stroke-width="3.2"/>
+  <text x="132.8125" y="91.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#555">hd</text>
+  <text x="269.4375" y="91.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" font-style="italic" fill="#555">tl</text>
+  <rect x="33" y="187" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="50" y="203" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <rect x="95" y="257" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="112" y="273" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <rect x="157" y="257" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="174" y="273" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <circle cx="143.0" cy="198" r="7" fill="#1d3a5f"/>
+  <circle cx="96.5" cy="128" r="7" fill="#1d3a5f"/>
+  <rect x="219" y="187" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="236" y="203" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <rect x="281" y="327" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="298" y="343" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <rect x="343" y="327" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="360" y="343" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <circle cx="329.0" cy="268" r="7" fill="#1d3a5f"/>
+  <rect x="405" y="257" width="34" height="22" rx="5" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1"/>
+  <text x="422" y="273" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#1d3a5f">nil</text>
+  <circle cx="375.5" cy="198" r="9" fill="#1d3a5f"/>
+  <circle cx="305.75" cy="128" r="9" fill="#1d3a5f"/>
+  <circle cx="201.125" cy="58" r="9" fill="#1d3a5f"/>
+  <text x="201.125" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f">[<tspan text-decoration="overline">2</tspan>, nil, <tspan text-decoration="overline">1</tspan>]</text>
+  <path d="M32.0,364 L32.0,370 L192.0,370 L192.0,364" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="112.0" y="388" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222"><tspan text-decoration="overline">2</tspan> = [nil, nil]</text>
+  <path d="M218.0,364 L218.0,370 L254.0,370 L254.0,364" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="236.0" y="388" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">nil</text>
+  <path d="M280.0,364 L280.0,370 L378.0,370 L378.0,364" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="329.0" y="388" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222"><tspan text-decoration="overline">1</tspan> = [nil]</text>
+</svg>

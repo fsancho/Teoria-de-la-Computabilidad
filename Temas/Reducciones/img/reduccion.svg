@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="254" viewBox="0 0 640 254">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <rect x="30" y="40" width="240" height="200" rx="14" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="44" y="62" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f">ℕ</text>
+  <rect x="60" y="70" width="180" height="96" rx="30" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="150" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">A</tspan></text>
+  <rect x="370" y="40" width="240" height="200" rx="14" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="384" y="62" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f">ℕ</text>
+  <rect x="400" y="70" width="180" height="96" rx="30" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="490" y="92" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">B</tspan></text>
+  <path d="M115,122 Q299.0,97.5 483,125" fill="none" stroke="#1d3a5f" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M185,145 Q334.0,109.0 483,125" fill="none" stroke="#1d3a5f" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M195,198 Q314.0,184.0 433,198" fill="none" stroke="#1d3a5f" stroke-width="1.4" marker-end="url(#punta)"/>
+  <path d="M120,222 Q329.0,208.0 538,222" fill="none" stroke="#1d3a5f" stroke-width="1.4" marker-end="url(#punta)"/>
+  <circle cx="110" cy="122" r="4" fill="#1d3a5f"/>
+  <text x="102" y="127" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">x</tspan></text>
+  <circle cx="180" cy="145" r="4" fill="#1d3a5f"/>
+  <text x="172" y="150" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">x′</tspan></text>
+  <circle cx="190" cy="198" r="4" fill="#1d3a5f"/>
+  <text x="182" y="203" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">z</tspan></text>
+  <circle cx="115" cy="222" r="4" fill="#1d3a5f"/>
+  <text x="107" y="227" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">z′</tspan></text>
+  <circle cx="490" cy="125" r="4" fill="#1d3a5f"/>
+  <text x="490" y="147" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222"><tspan font-style="italic">f(x) = f(x′)</tspan></text>
+  <circle cx="490" cy="125" r="4" fill="#1d3a5f"/>
+  <circle cx="440" cy="198" r="4" fill="#1d3a5f"/>
+  <text x="449" y="203" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222"><tspan font-style="italic">f(z)</tspan></text>
+  <circle cx="545" cy="222" r="4" fill="#1d3a5f"/>
+  <text x="554" y="227" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222"><tspan font-style="italic">f(z′)</tspan></text>
+  <text x="320" y="28" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">f</tspan></text>
+</svg>

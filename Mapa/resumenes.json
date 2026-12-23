@@ -1,218 +1,337 @@
 {
  "conjuntos_re.conjunto_re": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "5cfc8dd089d9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "7ee6478a6399",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$A\\subseteq \\mathbb{N}^n$ es recursivamente enumerable (r.e.) si existe $f\\in \\mathcal{P}$ tal que $A=dom(f)$. Equivale a que su función característica parcial $\\chi_A^*$, que vale $1$ en $A$ y no está definida fuera, sea recursiva. Si $A$ es recursivo, hay un procedimiento de decisión para $\\vec{x}\\in A$; si es r.e., uno de semidecisión. Todo conjunto recursivo es r.e.; los r.e. son cerrados bajo unión e intersección; y $A$ es recursivo si y solo si $A$ y $\\mathbb{N}^n-A$ son r.e. El conjunto $K=\\{n:\\ \\varphi_n(n)\\downarrow\\}$ es r.e. pero no recursivo, y $TOT=\\{x:\\ \\varphi_x\\text{ es total}\\}$ no es r.e."
  },
+ "conjuntos_re.k_re_no_recursivo": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "7ee6478a6399",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "$K=\\{n:\\ \\varphi_n(n)\\downarrow\\}$, el conjunto de la parada, es r.e. pero no es recursivo. No es recursivo porque $HALT$ no es computable, y es r.e. porque $K=dom(f)$ con $f(x)=\\varphi_x(x)=U_1(x,x)$. En consecuencia, $\\mathbb{N}-K$ no es r.e.: si lo fuera, $K$ y su complementario serían r.e., y por el teorema del complemento $K$ sería recursivo. Ni siquiera se pueden reconocer, entonces, los programas que no paran con su propio índice."
+ },
  "conjuntos_re.problema_parada": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "f2cde4a6cf0d",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "f9caee77b896",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$HALT(x,y)$, que vale $1$ si $\\varphi_y(x)\\downarrow$ y $0$ en caso contrario, no es computable. Si lo fuera, el programa $[A]\\ IF\\ HALT(x,x)\\ GOTO\\ A$ calcularía una $f$ que no está definida en $x$ si $HALT(x,x)=1$ y vale $0$ si $HALT(x,x)=0$; con $e$ tal que $\\varphi_e=f$, se tendría $\\varphi_e(e)=0 \\Leftrightarrow HALT(e,e)=0 \\Leftrightarrow \\varphi_e(e) \\uparrow$, un absurdo. Por tanto, el conjunto de la parada $K=\\{n:\\ \\varphi_n(n)\\downarrow\\}$ no es recursivo."
  },
  "conjuntos_re.teorema_rango": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "5cfc8dd089d9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "7ee6478a6399",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Para un conjunto $A\\neq \\emptyset$ son equivalentes: que $A$ sea r.e.; que $A=rang(f)$ para alguna $f \\in \\mathcal{PR}$; que $A=rang(g)$ para alguna $g \\in \\mathcal{R}$; y que $A=rang(h)$ para alguna $h \\in \\mathcal{P}$. Si $A=dom(\\varphi_e)$ y $x_0\\in A$, la $f$ primitiva recursiva es $f(n)=l(n)$ si $STP(l(n),e,r(n))$, y $x_0$ en otro caso. Recíprocamente, si $A=rang(h)$, un programa que recorre los pares de argumentos y pasos con $STP$ hasta encontrar $h(z)=x$ tiene a $A$ por dominio."
  },
+ "conjuntos_re.teorema_recursion": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "e2658aafe70a",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Para toda función recursiva total $g:\\mathbb{N}\\to\\mathbb{N}$ existe $e\\in\\mathbb{N}$ tal que $\\varphi_e=\\varphi_{g(e)}$: vista $g$ como una transformación de programas, alguno queda igual, no como texto, sino en lo que calcula (no se afirma que $e=g(e)$). La demostración toma $h(x,u)\\simeq U_1(x,g(S^1_1(u,u)))$, un índice $d$ de $h$ y $e=S^1_1(d,d)$. La forma más útil es su corolario: para toda función recursiva $f:\\mathbb{N}^2\\dashrightarrow\\mathbb{N}$ existe $e$ tal que $\\varphi_e(x)\\simeq f(x,e)$ para todo $x$, de modo que un programa puede usar su propio índice como un dato más. Con $f(x,y)=y$, por ejemplo, se obtiene un programa que, con cualquier entrada, devuelve su propio índice."
+ },
  "conjuntos_re.teorema_smn": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "5f3ea67f0cd8",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "188b4a37a308",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Para cada $m,n\\geq 1$ existe una función primitiva recursiva $S^m_n:\\mathbb{N}^{n+1}\\to\\mathbb{N}$ tal que $\\varphi_e^{(m+n)}(x_1,\\dots,x_m,u_1,\\dots,u_n)\\simeq\\varphi^{(m)}_{S^m_n(u_1,\\dots,u_n,e)}(x_1,\\dots,x_m)$. Fijar unas entradas de un programa es, así, una transformación efectiva de los índices, sin ejecutar nada. Para $n=1$, $S^m_1(u,e)$ es el número del programa $Q_u$ que repite $u$ veces $X_{m+1}\\leftarrow X_{m+1}+1$, de número $16m+10$, y sigue con el programa de número $e$; para $n > 1$, se aplica por inducción. Por ejemplo, permite calcular con una $c\\in\\mathcal{PR}$ el índice de una composición: $\\varphi_{c(a,b)}=\\varphi_a\\circ\\varphi_b$."
  },
+ "conjuntos_re.tot": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "7ee6478a6399",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "$TOT=\\{x:\\ \\varphi_x\\text{ es total}\\}=\\{x:\\ dom(\\varphi_x)=\\mathbb{N}\\}$ no es r.e. Si lo fuera, sería el rango de una $f\\in\\mathcal{R}$, y $g(x)=\\varphi_{f(x)}(x)+1$ sería recursiva, así que $g=\\varphi_{f(n)}$ para algún $n$; pero entonces $g(n)=\\varphi_{f(n)}(n)+1=g(n)+1$, una contradicción. Tampoco es r.e. su complementario, de modo que $TOT$ queda fuera de las dos clases: no se puede reconocer ni refutar. Saber si un programa para con *una* entrada es difícil; saber si para con todas lo es más."
+ },
  "funciones_recursivas.aritmetizacion": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "dbc46b1f9fde",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "eade66a67fd5",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "La aritmetización asigna un número a cada programa de GOTO, de forma que se obtiene una biyección entre los programas y $\\mathbb{N}$. Las variables, en el orden $Y,X_1,Z_1,X_2,\\dots$, tienen $\\#(Y)=1$, $\\#(X_i)=2i$ y $\\#(Z_i)=2i+1$, y las etiquetas, $\\#(A_i)=5(i-1)+1$ hasta $\\#(E_i)=5i$. Una instrucción $I$ tiene $\\#(I)=\\langle a, \\langle b,c \\rangle \\rangle$, donde $a$ es el número de su etiqueta ($0$ si no tiene), $c=\\#(var(I))-1$ y $b$ el tipo: $0$ para $V\\leftarrow V$, $1$ para el incremento, $2$ para el decremento y $\\#(L)+2$ para $IF\\ V\\neq 0\\ GOTO\\ L$. Un programa $I_1,\\dots,I_n$ tiene $\\#(P)=[\\#(I_1),\\dots,\\#(I_n)]-1$; por ejemplo, $\\#(X\\leftarrow X + 1)=10$."
  },
  "funciones_recursivas.composicion": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "c6267db68e80",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "9f9e6c8bd113",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Dadas $f:\\mathbb{N}^k \\dashrightarrow \\mathbb{N}$ y $g_1,\\dots,g_k:\\mathbb{N}^n \\dashrightarrow \\mathbb{N}$, la función $h:\\mathbb{N}^n \\dashrightarrow \\mathbb{N}$ se obtiene por composición a partir de ellas, y se escribe $h={\\bf C}(f;g_1,\\dots,g_k)$, si para todo $\\vec{x}\\in \\mathbb{N}^n$ se cumple $h(\\vec{x})\\simeq f(g_1(\\vec{x}),\\dots,g_k(\\vec{x}))$. Es uno de los tres procedimientos con los que se definen las funciones recursivas, y si las funciones de partida son totales, la composición también lo es."
  },
  "funciones_recursivas.conjunto_recursivo": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "e898e48ac6588d662bca0910",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "d08cd829d8af14e53fbbe74e",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$A\\subseteq \\mathbb{N}^n$ es un conjunto recursivo si su función característica es recursiva, $\\chi_A \\in \\mathcal{R}$, y primitivo recursivo si $\\chi_A \\in \\mathcal{PR}$; las clases correspondientes se notan $\\mathcal{R}_*$ y $\\mathcal{PR}_*$, y como los predicados se identifican con conjuntos, valen también para predicados. $A\\in \\mathcal{R}_*$ equivale a que exista $f \\in \\mathcal{R}$ con $f(\\vec{x})=0 \\Leftrightarrow \\vec{x} \\in A$, y a que existan $h\\in \\mathcal{R}$ y $k$ con $\\vec{x}\\in A \\Leftrightarrow h(\\vec{x})=k$. $\\mathcal{R}_*$ es cerrada bajo $\\lor$, $\\land$ y $\\lnot$, y una función total $f$ es recursiva si y solo si su grafo $G(f)$ es recursivo."
  },
  "funciones_recursivas.cuantificacion_acotada_recursiva": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8d662bca0910",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "14e53fbbe74e",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\mathcal{R}_*$ es cerrada bajo cuantificación acotada: si $P$ es un predicado recursivo sobre $\\mathbb{N}^{n+1}$, también lo son $(\\exists y)_{\\leq z} P$ y $(\\forall y)_{\\leq z} P$, y lo mismo ocurre en $\\mathcal{PR}_*$. La razón es que se escriben con la suma y el producto acotados: $(\\exists y)_{\\leq z} P(\\vec{x},y)=sg((\\sum P)(\\vec{x},z))$ y $(\\forall y)_{\\leq z} P(\\vec{x},y)=(\\prod P)(\\vec{x},z)$."
  },
  "funciones_recursivas.definicion_por_casos": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "e898e48ac6588d662bca0910",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "d08cd829d8af14e53fbbe74e",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Si $f_1,\\dots,f_k \\in \\mathcal{R}$ son funciones de $\\mathbb{N}^n$ en $\\mathbb{N}$ y $A_1,\\dots,A_k$ es una partición de $\\mathbb{N}^n$ por conjuntos recursivos, la función $g$ que vale $f_i(\\vec{x})$ cuando $\\vec{x} \\in A_i$ es recursiva, porque $g(\\vec{x})=f_1(\\vec{x}) \\cdot \\chi_{A_1}(\\vec{x})+\\cdots+ f_k(\\vec{x}) \\cdot \\chi_{A_k}(\\vec{x})$. Si las funciones y los conjuntos son primitivos recursivos, $g$ también lo es."
  },
  "funciones_recursivas.forma_normal_kleene": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "cfbf201c6084",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "4b4cb00fa3c3",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Existen $G \\in \\mathcal{PR}$ y, para cada $n\\geq 1$, un predicado primitivo recursivo $T_n\\subseteq \\mathbb{N}^{n+2}$ tales que, para cada $f:\\mathbb{N}^n \\dashrightarrow \\mathbb{N}$ GOTO-computable, hay un $e$ con $f(\\vec{x})\\downarrow\\ \\Leftrightarrow\\ (\\exists z)(T_n(\\vec{x},e,z))$ y $f(\\vec{x})\\simeq G((\\mu z) T_n(\\vec{x},e,z))$. Basta tomar $e=\\#(P)$, $G=l$ y, como $T_n(\\vec{x},e,z)$, que $z=\\langle m,t\\rangle$ codifique una computación terminada en $t$ pasos con salida $m$, usando $STP$ y $DESCINST$. En consecuencia, una función es GOTO-computable si y solo si es recursiva, y $\\mathcal{R}$ es la menor clase con las funciones básicas, cerrada bajo composición, recursión primitiva y la $\\mu$ aplicada a funciones $g$ con $\\forall \\vec{x}\\ \\exists y\\ (g(\\vec{x},y)=0)$."
  },
  "funciones_recursivas.funcion_par": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8a32ae68a7e6",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "d852706fb448",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\langle x,y \\rangle=2^x\\cdot (2y+1) - 1$, la función par, es una biyección primitiva recursiva de $\\mathbb{N}^2$ en $\\mathbb{N}$. Sus inversas son $l$ y $r$, definidas con minimización acotada: $l(z)$ es el menor $x\\leq z$ y $r(z)$ el menor $y\\leq z$ tales que $z=\\langle x,y \\rangle$ para algún valor del otro. Ambas son primitivas recursivas y cumplen $\\langle l(z),r(z) \\rangle=z$, $l(\\langle x,y \\rangle)=x$, $r(\\langle x,y \\rangle)=y$ y $l(z),r(z)\\leq z$. Por ejemplo, $231=\\langle 3,14\\rangle$."
  },
  "funciones_recursivas.funcion_primitiva_recursiva": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8876c751076b",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "af8301dfd3c8",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\mathcal{PR}$, la clase de las funciones primitivas recursivas, es la menor clase que contiene a las funciones básicas y es cerrada bajo composición y recursión primitiva, sin $\\mu$-recursión. Sus propiedades se prueban por inducción sobre funciones primitivas recursivas, y así se ve que todas son totales. Lo son las constantes $C_a^n$, el predecesor $pr={\\bf R}(0,\\Pi_1^2)$, la diferencia aritmética $x∸y$ (que vale $0$ si $x\\leq y$), el signo $sg$, el signo inverso $\\overline{sg}$, la suma $sum={\\bf R}(\\Pi_1^1,{\\bf C}(S;\\Pi_3^3))$ y el producto."
  },
  "funciones_recursivas.funcion_recursiva": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "c6267db68e80",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "9f9e6c8bd113",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\mathcal{P}$, la clase de las funciones recursivas, es la menor clase de funciones que contiene a las funciones básicas y es cerrada bajo composición, recursión primitiva y $\\mu$-recursión. Por ser la menor, una propiedad $\\Psi$ se prueba para todas las funciones recursivas por *inducción sobre funciones recursivas*: basta probarla para las básicas y ver que se conserva al aplicar ${\\bf C}$, ${\\bf R}$ y $\\mu$. Y $f \\in \\mathcal{P}$ si y solo si hay una sucesión $f_1,\\dots,f_n=f$ en la que cada $f_i$ es básica o se obtiene de las anteriores por composición, recursión primitiva o $\\mu$-recursión."
  },
  "funciones_recursivas.funcion_recursiva_total": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8876c751076b",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "af8301dfd3c8",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\mathcal{R}$, la clase de las funciones recursivas totales, reúne las funciones recursivas que están definidas en todo su dominio. Como toda función primitiva recursiva es total, $\\mathcal{PR} \\subseteq \\mathcal{R} \\subseteq \\mathcal{P}$, y de hecho las inclusiones son estrictas. Hay funciones recursivas que no son totales: con $f(x,y)=x+y$, $g(x)=(\\mu y)(f(x,y)=0)$ vale $0$ si $x=0$ y no está definida si $x\\neq 0$. Por ejemplo, la distancia $|x-y|=(x ∸ y)+(y ∸ x)$ está en $\\mathcal{R}$."
  },
  "funciones_recursivas.funciones_basicas": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "c6267db68e80",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "9f9e6c8bd113",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Las funciones básicas son la función sucesor, $S:\\mathbb{N} \\to \\mathbb{N}$ con $S(x)=x+1$; la función idénticamente nula, $\\mathcal{O}:\\mathbb{N} \\to \\mathbb{N}$ con $\\mathcal{O}(x)=0$; y las proyecciones, $\\Pi_i^n:\\mathbb{N}^n\\to \\mathbb{N}$ con $\\Pi_i^n(x_1,\\dots,x_n)=x_i$, para cada $n\\geq 1$ y $1\\leq i \\leq n$. Son las funciones de partida a las que se aplican la composición, la recursión primitiva y la $\\mu$-recursión."
  },
  "funciones_recursivas.indice": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "cfbf201c6084",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "4b4cb00fa3c3",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\varphi_e^{(n)}(\\vec{x})=U_n(\\vec{x},e)=G((\\mu z) T_n(\\vec{x},e,z))$ es la función recursiva de índice $e$ en $n$ variables. Con $\\mathcal{P}^{(n)}$, las funciones recursivas $n$-arias, la sucesión $\\langle \\varphi_e^n:\\ e\\in \\mathbb{N}\\rangle$ es una enumeración efectiva de $\\mathcal{P}^{(n)}$: cada $\\varphi_e^n$ está en $\\mathcal{P}^{(n)}$, toda $f\\in \\mathcal{P}^{(n)}$ es $\\varphi_e^n$ para algún $e$, y existe $U_n\\in \\mathcal{P}^{(n+1)}$ con $U_n(\\vec{x},e)\\simeq \\varphi_e^n(\\vec{x})$, la función universal."
  },
  "funciones_recursivas.minimizacion_acotada": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8d662bca0910",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "14e53fbbe74e",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$g(\\vec{x},z)=(\\mu y)_{\\leq z} P(\\vec{x},y)$, o $\\min_{y\\leq z}P(\\vec{x},y)$, es el menor $y\\leq z$ tal que $P(\\vec{x},y)$, si existe, y $0$ en otro caso: una búsqueda que nunca pasa de $z$. Si $P$ es recursivo, $g\\in \\mathcal{R}$; y si $P$ y $h$ son (primitivos) recursivos, también lo es $f(\\vec{x})=(\\mu y)_{\\leq h(\\vec{x})} P(\\vec{x},y)$. Con ella son primitivas recursivas el cociente $\\lfloor \\frac{x}{y}\\rfloor$, el resto $rm(x,y)$, el predicado $Primo(y)$, el menor primo mayor que $x$ (acotado por $x!+1$) y el $n$-ésimo primo $p_n$."
  },
  "funciones_recursivas.mu_recursion": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "c6267db68e80",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "9f9e6c8bd113",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$f_\\mu(\\vec{x})=(\\mu y)(f(\\vec{x},y)=0)$, para $f:\\mathbb{N}^{n+1} \\dashrightarrow \\mathbb{N}$, es el menor $y$ tal que $f(\\vec{x},y)=0$ y $f(\\vec{x},z)\\downarrow$ para todo $z < y$, si existe; si no, $f_\\mu(\\vec{x})\\uparrow$. La $\\mu$ es una búsqueda, $y=0,1,2,\\dots$: la condición sobre los $z < y$ hace que $f_\\mu$ se pueda calcular de manera efectiva, porque si algún $f(\\vec{x},z)$ no estuviera definido, la búsqueda no terminaría. Puede dar funciones no totales: con $f(x,y)=x+y$, $(\\mu y)(f(x,y)=0)$ vale $0$ en $x=0$ y no está definida en otro caso."
  },
  "funciones_recursivas.numero_godel": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8a32ae68a7e6",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "d852706fb448",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$[k_1,\\dots,k_n]=\\prod_{i=1}^n p_i^{k_i}$, el número de Gödel de $(k_1,\\dots,k_n)$, codifica una sucesión finita en un número usando los primos $p_i$; por ejemplo, $[3,1,2,0,1]=2^3\\cdot 3\\cdot 5^2\\cdot 7^0\\cdot 11=6600$, y $20=2^2\\cdot 5=[2,0,1]$. Dos sucesiones de la misma longitud tienen el mismo número si y solo si son iguales. La componente $(x)_i$ es el exponente de $p_i$ en $x$, y $Lt(x)$ es la longitud, la posición de la última componente no nula; ambas son primitivas recursivas, $([a_1,\\dots,a_n])_i=a_i$ para $1\\leq i\\leq n$, y si $n\\geq Lt(x)$, $[(x)_1,\\dots,(x)_n]=x$."
  },
  "funciones_recursivas.predicado_stp": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "cfbf201c6084",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "4b4cb00fa3c3",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$STP^{(n)}(x_1,\\dots,x_n,y,t)$ es el predicado que dice si existe una computación del programa de número $y$, con entrada $x_1,\\dots,x_n$, de longitud $\\leq t+1$; es primitivo recursivo. Cada descripción instantánea se codifica como $\\langle i,z\\rangle$, con $z$ el estado; $Suc(x,y)$, definida por casos, da el código de la sucesora; $DESCINST^{(n)}$, por recursión primitiva desde $INIT^{(n)}(\\vec{x})=\\langle 1,\\prod_{i=1}^n (p_{2i})^{x_i}\\rangle$, da la descripción tras $t$ pasos; y $TERM(x,y)\\equiv (l(x) > Lt(y+1))$ dice si es terminal, de modo que $STP^{(n)}(\\vec{x},y,t) \\Leftrightarrow TERM(DESCINST(\\vec{x},y,t),y)$. Siempre responde, aunque el programa no pare."
  },
  "funciones_recursivas.programa_universal": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "cfbf201c6084",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "4b4cb00fa3c3",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Para cada $n > 0$ existe una función GOTO-computable $U_n:\\mathbb{N}^{n+1} \\dashrightarrow \\mathbb{N}$ tal que, si $\\#(P)=m$, $U_n(\\vec{x},m)\\simeq \\psi_P^{(n)}(\\vec{x})$ para todo $\\vec{x}$. El programa $U_n$ simula $P$: guarda en $K$ el número de la siguiente instrucción y en $S$ el estado como número de Gödel, $[\\sigma(Y),\\sigma(X_1),\\sigma(Z_1),\\dots]$, de modo que sumar o restar $1$ a una variable es multiplicar o dividir $S$ por su primo. Lee cada instrucción en $Z=X_{n+1}+1$ y repite hasta una descripción terminal; entonces $Y\\leftarrow (S)_1$. Cambiando sus dos primeras líneas se obtiene una sola $U:\\mathbb{N}^2 \\dashrightarrow \\mathbb{N}$ recursiva con $f(\\vec{x})\\simeq U([\\vec{x}],e)$ para cada $f$ recursiva y algún $e$."
  },
  "funciones_recursivas.recursion_primitiva": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "c6267db68e80",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "9f9e6c8bd113",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Si $g:\\mathbb{N}^n \\dashrightarrow \\mathbb{N}$ y $h:\\mathbb{N}^{n+2} \\dashrightarrow \\mathbb{N}$, $f={\\bf R}(g,h)$ es la función definida por recursión primitiva a partir de ellas: $f(\\vec{x},0) \\simeq g(\\vec{x})$ y $f(\\vec{x},y+1) \\simeq h(\\vec{x},y,f(\\vec{x},y))$ para todo $y$. Existe una única función así, como se prueba por inducción en $y$, y es total si $g$ y $h$ lo son. En el caso $n=0$, $g$ es una constante $a$ y se escribe $f={\\bf R}(a,h)$: $f(0)=a$ y $f(x+1)=h(x,f(x))$."
  },
  "funciones_recursivas.recursivas_goto_computables": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8876c751076b",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "af8301dfd3c8",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Toda función recursiva es GOTO-computable. Las funciones básicas lo son ($Y \\leftarrow 0$, $Y \\leftarrow X_i$, y $Y \\leftarrow X$ seguida de $Y \\leftarrow Y+1$), y las GOTO-computables son cerradas bajo composición, recursión primitiva y $\\mu$-recursión: hay programas que las calculan usando las funciones de partida como macros (para ${\\bf R}(g,h)$, un bucle que aplica $h$ tantas veces como indica $X_{n+1}$; para $f_\\mu$, uno que prueba $Y=0,1,2,\\dots$ hasta que $f$ vale $0$). Por inducción sobre funciones recursivas, $\\mathcal{P}$ está contenida en las GOTO-computables. La prueba es constructiva: da un programa para cada función recursiva."
  },
  "funciones_recursivas.suma_producto_acotados": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8d662bca0910",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "14e53fbbe74e",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Dada $f:\\mathbb{N}^{n+1}\\to \\mathbb{N}$, la suma acotada es $(\\sum f)(\\vec{x},y)=\\sum_{k\\leq y}f(\\vec{x},k)$ y el producto acotado, $(\\prod f)(\\vec{x},y)=\\prod_{k\\leq y}f(\\vec{x},k)$. Si $f$ es (primitiva) recursiva, también lo son $\\sum f$ y $\\prod f$, porque se definen por recursión primitiva: $(\\sum f)(\\vec{x},0)=f(\\vec{x},0)$ y $(\\sum f)(\\vec{x},y+1)=(\\sum f)(\\vec{x},y)+f(\\vec{x},y+1)$, y lo mismo con el producto."
  },
  "introduccion.entscheidungsproblem": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "0b073c043340",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "134a7a1aad9c",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Con su programa para fundamentar las matemáticas, Hilbert pretendía un sistema formal completo y consistente, y en su centro estaba encontrar un algoritmo que determinara la verdad o falsedad de cualquier proposición del sistema formal de las matemáticas: el *Entscheidungsproblem*, o problema de la decisión. Si se hubiera cumplido, cualquier problema bien definido se resolvería ejecutando ese algoritmo. En la forma en que lo plantearon Hilbert y Ackermann en 1928, la decidibilidad de la lógica de predicados, este problema llevó a proponer diversas formalizaciones del concepto informal de función mecánicamente computable, que se demostraron equivalentes."
  },
+ "listas.codigo_programa_l": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "95db8d5e77d4bb79fa9516871f039e982b9b",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Un programa de GOTO-L se escribe como una lista, sin pasar por los números. Con los números de variables y etiquetas de la aritmetización ($\\#(Y)=1$, $\\#(X_i)=2i$, $\\#(Z_i)=2i+1$, $\\#(A_i)=5(i-1)+1$…), el código de una instrucción es $\\ulcorner I\\urcorner=[\\overline a,\\overline b,\\overline v,\\overline u,\\overline w]$: $a$ es el número de su etiqueta ($0$ si no tiene), $b$ su tipo ($0$ para $cons$, $1$ para $hd$, $2$ para $tl$ y $3$ para $IF$), $v$ el de la variable que cambia o se pregunta, y $u$, $w$ los de sus argumentos (en $IF$, $u$ es la etiqueta del salto). El de un programa es $\\ulcorner P\\urcorner=[\\ulcorner I_1\\urcorner,\\dots,\\ulcorner I_n\\urcorner]$. Toda lista se lee como un programa, por las longitudes de sus elementos, y $\\varphi_c^{(n)}$ es la función que calcula el programa que se lee en $c$."
+ },
+ "listas.lenguaje_goto_l": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "2626300970f32b37892ae72e",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Con las mismas variables que GOTO ($Y$, $X_i$, $Z_i$) y las mismas etiquetas, GOTO-L guarda listas en sus variables (inicialmente $nil$) y tiene cuatro instrucciones, con o sin etiqueta: $V\\leftarrow cons(U,W)$, $V\\leftarrow hd(U)$, $V\\leftarrow tl(U)$ e $IF\\ V\\neq nil\\ GOTO\\ L$. Estados, descripciones instantáneas, sucesor y computaciones se definen como en GOTO, con el salto cuando $\\sigma(V)\\neq nil$. Un programa $P$ calcula así una función parcial $\\psi_P^{(k)}:\\mathbb{D}^k\\dashrightarrow\\mathbb{D}$, y una función es GOTO-L-computable si la calcula algún programa. Como en GOTO, se escriben macros ($GOTO\\ L$, $V\\leftarrow nil$, $V\\leftarrow W$, $IF\\ V=nil\\ GOTO\\ L$, expresiones y llamadas a otros programas) que se expanden en esas cuatro instrucciones."
+ },
+ "listas.lista": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "7720a23c8015",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "El conjunto $\\mathbb{D}$ de las listas es el menor que contiene la lista vacía $nil$ y, para $a,b\\in\\mathbb{D}$, la lista $cons(a,b)$, de cabeza $a$ y cola $b$: los árboles binarios finitos cuya única hoja es $nil$. Las funciones totales $hd$ y $tl$ dan la cabeza y la cola, con $hd(cons(a,b))=a$, $tl(cons(a,b))=b$ y $hd(nil)=tl(nil)=nil$. La lista $[a_1,\\dots,a_k]$ es $cons(a_1,cons(a_2,\\dots cons(a_k,nil)\\dots))$, y $[\\ ]=nil$; como tomando colas se llega siempre a $nil$, toda lista es de esa forma de una única manera. Su longitud, $|d|$, es el número de veces que hay que tomar la cola de $d$ para llegar a $nil$."
+ },
+ "listas.numeral": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "7720a23c8015",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "El número $n\\in\\mathbb{N}$ se representa con su numeral, $\\overline{n}=[nil,\\dots,nil]$, la lista de $n$ elementos iguales a $nil$, con $\\overline{0}=nil$ y $|\\overline{n}|=n$. Los numerales hacen el papel de los números en los programas sobre listas: añadir $nil$ delante es sumar uno, $\\overline{n+1}=cons(nil,\\overline{n})$, y tomar la cola es restar uno, $\\overline{n-1}=tl(\\overline{n})$. Así, $\\overline 2$ es la lista $[nil,nil]$ y $\\overline 3=cons(nil,cons(nil,cons(nil,nil)))$."
+ },
+ "listas.numero_de_lista": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "381867e75eea",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Cada lista se representa con un número mediante $N:\\mathbb{D}\\to\\mathbb{N}$, dada por $N(nil)=0$ y $N(cons(a,b))=\\langle N(a),N(b)\\rangle+1=2^{N(a)}(2N(b)+1)$, que es una biyección porque la función par lo es. Con ella, las operaciones de las listas son primitivas recursivas: $N(cons(a,b))=\\langle N(a),N(b)\\rangle+1$, $N(hd(d))=l(N(d)∸1)$ y $N(tl(d))=r(N(d)∸1)$. Por ejemplo, $N(\\overline n)=2^n-1$. El número de una lista crece de forma doblemente exponencial con su profundidad."
+ },
+ "listas.programa_universal_l": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "bb79fa951687",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Hay un programa $\\mathcal U$ de GOTO-L, escrito en el propio GOTO-L, tal que $\\psi_{\\mathcal U}^{(2)}(c,[x_1,\\dots,x_n])\\simeq\\varphi_c^{(n)}(x_1,\\dots,x_n)$ para todo $c\\in\\mathbb{D}$: un solo programa sirve para todas las aridades, porque las entradas van juntas en una lista. Guarda el estado del programa que ejecuta en una lista $[Y,X_1,Z_1,X_2,Z_2,\\dots]$, con cada variable $V$ en la posición $\\#(V)-1$, y en cada vuelta de su bucle toma la instrucción que toca, mira su tipo y cambia el estado o salta; el bucle termina si y solo si el programa de código $c$ para. Como $\\mathcal U$ tiene código, puede ejecutarse a sí mismo."
+ },
+ "listas.teorema_smn_l": {
+  "fecha": "2026-12-21 22:24",
+  "huella": "a506437a5347",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Fijar el valor de la última entrada de un programa es calcular otro programa: existe un programa $S$ de GOTO-L tal que, para todos $c,u\\in\\mathbb{D}$, $m\\in\\mathbb{N}$ y $x_1,\\dots,x_m$, $\\varphi^{(m)}_{\\psi_S(c,u,\\overline m)}(x_1,\\dots,x_m)\\simeq\\varphi_c^{(m+1)}(x_1,\\dots,x_m,u)$. El código $\\psi_S(c,u,\\overline m)$ es el de unas instrucciones que construyen $u$ en $X_{m+1}$, seguido de los elementos de $c$. Esas instrucciones recorren el árbol $u$ con $Y$ como pila: cada hoja se mete con $Y\\leftarrow cons(Z_2,Y)$ ($Z_2$ vale siempre $nil$) y cada nodo junta las dos cimas de la pila; al final dejan $u$ en $X_{m+1}$, e $Y$ y $Z_1$ otra vez a $nil$. Son $6$ instrucciones por nodo, $1$ por hoja y $3$ al final, sin etiquetas, así que los saltos de $c$ no cambian."
+ },
+ "maquinas_de_turing.castor_afanoso": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "c66f0d10a7dd",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Para $n\\geq 1$, $\\Sigma(n)$ es el mayor número de unos que deja en la cinta una máquina de Turing con símbolos $B$ y $1$ y a lo sumo $n$ estados con quíntuplas que, empezando con la cinta en blanco, para; una máquina que lo consigue es un castor afanoso (*busy beaver*), y $S(n)$ es el mayor número de pasos que da una de esas máquinas antes de parar. Con $n$ fijo hay un número finito de máquinas así, y alguna para, de modo que $\\Sigma(n)$ y $S(n)$ están bien definidas; la dificultad está en descartar las que no paran nunca. Solo se conocen cinco valores: $\\Sigma(n)=1,4,6,13,4\\,098$ y $S(n)=1,6,21,107,47\\,176\\,870$ para $n=1,\\dots,5$."
+ },
+ "maquinas_de_turing.configuracion_turing": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "56118f6af68d",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "$(q,c,p)$, con $q$ un estado, $c:\\mathbb{Z}\\to\\Gamma$ una cinta que tiene $B$ salvo en un número finito de casillas y $p\\in\\mathbb{Z}$ la posición de la cabeza, es una configuración de una máquina de Turing $M$. Si $M$ tiene una quíntupla $q\\ c(p)\\ s'\\ M'\\ q'$, el sucesor de $(q,c,p)$ es $(q',\\ c[p\\mapsto s'],\\ p\\pm 1)$, con $+1$ si $M'=R$ y $-1$ si $M'=L$, donde $c[p\\mapsto s']$ es la cinta $c$ con $s'$ en la casilla $p$; si no tiene ninguna, la configuración es terminal. Una computación de $M$ es una sucesión de configuraciones en la que cada una es el sucesor de la anterior, y es finita si acaba en una configuración terminal."
+ },
+ "maquinas_de_turing.equivalencia_turing_goto": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "3e10c02979db",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Una función es Turing-computable si y solo si es GOTO-computable, si y solo si es recursiva. La equivalencia junta dos construcciones: una máquina de Turing que simula cualquier programa de GOTO guardando en su cinta los valores de las variables en unario, y la codificación de las configuraciones de una máquina con números, que hace primitivo recursivo cada paso y deja como única búsqueda no acotada la del número de pasos. Por ella, la Tesis de Church se suele llamar Tesis de Church-Turing: el análisis de Turing, que parte de lo que puede hacer una persona que calcula siguiendo reglas, es el argumento más directo de que ningún procedimiento mecánico va más allá de lo que hace una máquina de Turing."
+ },
+ "maquinas_de_turing.goto_turing": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "4ecbe2d87663",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Toda función GOTO-computable es Turing-computable. Para un programa $P$ sin macros, con variables $V_1,\\dots,V_k$ ($V_i=X_i$ si $i\\leq n$, y $V_k=Y$), la máquina que lo simula guarda en la cinta el estado del programa, con los valores en unario separados por un símbolo nuevo: $\\#\\,1^{\\sigma(V_1)}\\,\\#\\cdots\\#\\,1^{\\sigma(V_k)}\\,\\#$. Primero prepara la cinta a partir de la entrada; después, para cada instrucción, un grupo de estados busca el bloque de su variable, lo cambia (corriendo parte de la cinta una casilla para añadir o quitar un $1$) o mira si está vacío para saltar, y vuelve a la primera casilla; al acabar, borra todos los bloques salvo el de $Y$. Por inducción sobre los pasos, la máquina para si y solo si $P$ para, y deja $\\sigma(Y)$ unos."
+ },
+ "maquinas_de_turing.maquina_turing": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "56118f6af68d",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Una máquina de Turing trabaja sobre una cinta de casillas, infinita en las dos direcciones, con símbolos de un alfabeto finito $\\Gamma$ que contiene el blanco $B$ y el $1$; una cabeza lee una casilla, y la máquina está en uno de un número finito de estados de $Q$, con un estado inicial $q_0$. Formalmente es un conjunto finito de quíntuplas $q\\ s\\ s'\\ M\\ q'$, que se leen «en el estado $q$, si se lee $s$, escribir $s'$, moverse a la izquierda ($L$) o a la derecha ($R$) y pasar al estado $q'$», sin dos con el mismo estado y el mismo símbolo leído: la máquina es *determinista*. Si no hay ninguna quíntupla para el estado y el símbolo que lee, para, igual que un programa de GOTO cuando no le quedan instrucciones."
+ },
+ "maquinas_de_turing.turing_computable": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "56118f6af68d",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Los números se escriben en unario: $n$ es una fila de $n$ unos. Con entrada $x_1,\\dots,x_n$, la configuración inicial de una máquina $M$ es $(q_0,c,0)$, con la cinta $B\\,1^{x_1}\\,B\\,1^{x_2}\\,B\\cdots B\\,1^{x_n}$ escrita desde la casilla $0$ y blancos en las demás. Si la computación que empieza ahí es finita, $\\psi_M^{(n)}(x_1,\\dots,x_n)$ es el número de unos de la cinta en su configuración terminal; si no, $\\psi_M^{(n)}(x_1,\\dots,x_n)\\uparrow$. Una función $f:\\mathbb{N}^n\\dashrightarrow\\mathbb{N}$ es Turing-computable si $f=\\psi_M^{(n)}$ para alguna máquina $M$. Así, la máquina vacía, sin quíntuplas, calcula $x_1+\\dots+x_n$, y la que solo tiene la quíntupla $q_0\\ B\\ 1\\ L\\ q_1$ calcula $x+1$."
+ },
+ "maquinas_de_turing.turing_recursiva": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "3e10c02979db",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Toda función Turing-computable es recursiva y, por tanto, GOTO-computable. Con los símbolos numerados, $s_0=B$, $s_1=1,\\dots,s_{b-1}$, una configuración se codifica con cuatro números: el estado $j$, el símbolo leído $a$, y lo que hay a la izquierda y a la derecha de la cabeza, $i$ y $d$, como números en base $b$ leídos de la cabeza hacia fuera. Un paso es aritmética: con la quíntupla $q_j\\ s_a\\ s_{a'}\\ R\\ q_{j'}$, el sucesor es $(j',\\ d\\bmod b,\\ i\\cdot b+a',\\ \\lfloor d/b\\rfloor)$. Así, $Suc$, $TERM$, la configuración inicial y la configuración tras $t$ pasos, $C(\\vec x,t)$, son primitivas recursivas, y $\\psi_M^{(n)}(\\vec x)\\simeq UNOS\\big(C(\\vec x,(\\mu t)\\,TERM(C(\\vec x,t)))\\big)$: la única búsqueda no acotada es la del número de pasos."
+ },
  "preliminares.alfabeto": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8b6e7a637b04",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "b2131126069b",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Un alfabeto es un conjunto no vacío $\\Sigma$, cuyos elementos se llaman símbolos. A partir de él se forman las cadenas o palabras de $\\Sigma$, tuplas de sus símbolos, y el conjunto $\\Sigma^*$ de todas ellas."
  },
  "preliminares.algoritmo": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "228d046c4b13",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "61288464d9a9",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "En una primera aproximación, un algoritmo $A$ es una sucesión finita de instrucciones $I_1,\\dots,I_n$ que, para cada dato de entrada $x$, proporciona al cabo de un número finito de pasos un resultado, $A(x)$. Debe dar ese resultado mediante un procedimiento totalmente mecánico, que pueda llevar a cabo un ordenador; debe poder representarse como una cadena finita de caracteres en un alfabeto finito; y cada instrucción debe especificar con precisión una operación efectiva, realizable en tiempo y con recursos finitos. Ejemplos son la división euclídea, comprobar si un número es primo o el orden alfabético de dos palabras."
  },
  "preliminares.argumento_diagonal": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "228d046c4b13",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "61288464d9a9",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Como los algoritmos se escriben como cadenas de un alfabeto finito, pueden numerarse de forma efectiva, $A_0,A_1,\\dots,A_n,\\dots$. Con esa numeración se define el algoritmo $D$ que, con entrada $n$, halla $A_n$, calcula $A_n(n)$ y devuelve $A_n(n)+1$. Si $D$ fuera $A_e$, se tendría $D(e)=A_e(e)$ y también $D(e)=A_e(e)+1$: una contradicción. La conclusión es que no se puede exigir a la vez que un algoritmo pare siempre sobre cualquier entrada y que los algoritmos se describan como cadenas de un alfabeto finito, así que hay que admitir algoritmos que no dan resultado para ciertas entradas."
  },
  "preliminares.cadena": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8b6e7a637b04",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "b2131126069b",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Una cadena o palabra de un alfabeto $\\Sigma$ es una tupla de sus elementos, escrita sin paréntesis ni comas: $a_1\\dots a_n$. Su longitud es $|u|=n$, y la palabra vacía, de longitud $0$, se nota $\\lambda$. El conjunto de todas las palabras es $\\Sigma^*=\\cup_{n\\geq 0}\\Sigma^n$. La concatenación $u\\cdot v$ (o $uv$) escribe $v$ a continuación de $u$; cumple $\\lambda u=u\\lambda =u$, $(uv)w=u(vw)$ y $uv=uw\\rightarrow v=w$, y $u^n$ es $u$ concatenada $n$ veces, con $u^0=\\lambda$. $u$ es subcadena de $v$ si $xuy=v$ para ciertas palabras $x,y$; si $v=xy$, $x$ es prefijo e $y$ sufijo de $v$."
  },
  "preliminares.cardinal": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "dad2f70190c9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "f1bf0c87450f",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Dos conjuntos $A$ y $B$ tienen el mismo cardinal si existe una aplicación biyectiva entre ellos. $A$ es finito si tiene el mismo cardinal que $\\{1,2,\\dots,n\\}$ para algún $n\\in \\mathbb{N}$, y entonces su cardinal es $n$; es infinito si no es finito. Un conjunto infinito puede tener el mismo cardinal que un subconjunto propio suyo, como $\\mathbb{N}$ y el conjunto de los pares, cosa que no ocurre con los finitos."
  },
  "preliminares.composicion_funciones": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "190749e9ef3a",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "007267f137cc",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Dadas dos aplicaciones $f:A\\to B$ y $g:B\\to C$, su composición $g\\circ f: A\\to C$ aplica primero $f$ y luego $g$: $(g\\circ f)(x)=g(f(x))$. Solo tiene sentido cuando el conjunto de llegada de $f$ es el de partida de $g$."
  },
@@ -224,9 +343,9 @@
   "texto": "Los conjuntos se notan con mayúsculas ($A, B, \\dots$) y sus elementos con minúsculas; $x\\in A$ indica que $x$ pertenece a $A$, y $x\\notin A$ que no. Dos conjuntos son iguales, $A=B$, si tienen los mismos elementos, y $A$ es subconjunto de $B$, $A\\subseteq B$, si todo elemento de $A$ lo es de $B$; es subconjunto propio, $A\\subset B$, si además $A\\neq B$. De ahí las pruebas por doble inclusión: $A=B\\Leftrightarrow (A\\subseteq B\\wedge B\\subseteq A)$. Son especiales $\\mathbb{N}=\\{0,1,2,3,\\dots\\}$, el conjunto de los números naturales, y el conjunto vacío $\\emptyset$, sin elementos."
  },
  "preliminares.conjunto_numerable": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "dad2f70190c9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "f1bf0c87450f",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Tener el mismo cardinal que $\\mathbb{N}$, es decir, que exista una biyección $f:\\mathbb{N}\\to A$, es lo que hace numerable a un conjunto $A$, que en particular es infinito. Son numerables $\\mathbb{N}$, $\\mathbb{Z}$, $\\mathbb{N}^2$ y $\\mathbb{Q}$. En cambio, $\\mathcal{P}(\\mathbb{N})$ no es numerable y, en consecuencia, tampoco $\\mathbb{R}$: no hay ninguna biyección entre los números naturales y los reales."
  },
@@ -238,58 +357,58 @@
   "texto": "$\\mathcal{P}(A)=\\{B : B\\subseteq A\\}$ reúne todos los subconjuntos de un conjunto $A$, incluidos el vacío y el propio $A$. Por ejemplo, si $A=\\{1,2,3\\}$, entonces $\\mathcal{P}(A)=\\{\\emptyset,\\{1\\},\\{2\\},\\{3\\},\\{1,2\\},\\{1,3\\},\\{2,3\\},\\{1,2,3\\}\\}$."
  },
  "preliminares.cuantificacion_acotada": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "90a5fe27eba6",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "a034d4ce333b",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Dado un predicado $P$ sobre $\\mathbb{N}^{k+1}$, la cuantificación existencial acotada da el predicado $(\\exists t)_{\\leq y}\\ P(t,x_1,\\dots,x_k)$, que vale $1$ si existe $t\\leq y$ con $P(t,x_1,\\dots,x_k)$ y $0$ en caso contrario; la cuantificación universal acotada, $(\\forall t)_{\\leq y}\\ P(t,x_1,\\dots,x_k)$, vale $1$ si $P(t,x_1,\\dots,x_k)$ se cumple para todo $t\\leq y$. Ambos son predicados sobre $\\mathbb{N}^{k+1}$: la cota $y$ pasa a ser un argumento más. Sin cota, $(\\exists t)\\ P$ y $(\\forall t)\\ P$ son las cuantificaciones existencial y universal, predicados sobre $\\mathbb{N}^k$."
  },
  "preliminares.funcion": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "190749e9ef3a",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "007267f137cc",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Una función o aplicación $f$ entre $A$ y $B$ es un subconjunto de $A\\times B$ en el que $(a,b_1),(a,b_2)\\in f$ implica $b_1=b_2$; se escribe $f(a)=b$ cuando $(a,b)\\in f$. Su dominio es $dom(f)=\\{a:\\exists b\\ (f(a)=b)\\}$ y su rango, $rang(f)=\\{b:\\exists a\\ (f(a)=b)\\}$. Para $C\\subseteq A$ y $D\\subseteq B$ se notan $f(C)=\\{f(x): x\\in C\\}$ y $f^{-1}(D)=\\{x\\in A: f(x)\\in D\\}$. Una función es $n$-aria si su conjunto de partida es un producto cartesiano de $n$ conjuntos, $f: A_1\\times \\dots\\times A_n\\to B$, y se escribe $f(a_1,\\dots,a_n)$."
  },
  "preliminares.funcion_biyectiva": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "190749e9ef3a",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "007267f137cc",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Una función es inyectiva si $f(x_1)=f(x_2)\\Rightarrow x_1=x_2$, es decir, si elementos distintos tienen imágenes distintas; sobreyectiva, si $rang(f)=B$, es decir, si todo $y\\in B$ es imagen de algún $x$; y biyectiva, si es a la vez inyectiva y sobreyectiva. Por ejemplo, $f(n)=n^2$, de $\\mathbb{N}$ en $\\mathbb{N}$, es inyectiva pero no sobreyectiva."
  },
  "preliminares.funcion_caracteristica": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "5d1ced06dae9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "68dd819526dc",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\chi_A$, la función característica de un conjunto $A$, es el predicado que vale $1$ si $x\\in A$ y $0$ si $x\\notin A$. Recíprocamente, cada predicado $P$ define el conjunto $A_P=\\{x: P(x)=1\\}$, y se cumple $A_{\\chi_A}=A$ y $\\chi_{A_P}=P$, así que predicados y conjuntos se identifican. Con esta identificación, las conectivas corresponden a las operaciones de conjuntos: $A_{P\\wedge Q}=A_P\\cap A_Q$, $A_{P\\vee Q}=A_P\\cup A_Q$ y $A_{\\neg P}=\\overline{A_P}$."
  },
  "preliminares.funcion_j_cantor": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "dad2f70190c9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "f1bf0c87450f",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$J(x,y)=\\frac{(x+y)(x+y+1)}{2}+x$ es una función biyectiva entre $\\mathbb{N}^2$ y $\\mathbb{N}$ que *numera* los pares de naturales, y prueba así que $\\mathbb{N}^2$ es numerable. Se llama función $J$ de Cantor."
  },
  "preliminares.funcion_parcial": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "190749e9ef3a",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "007267f137cc",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "En general, una función $f$ entre $A$ y $B$ solo cumple $dom(f)\\subseteq A$, y se nota $f:A \\dashrightarrow B$; cuando $dom(f)=A$ es total y se escribe $f:A\\to B$. Si $a\\in dom(f)$ se escribe $f(a)\\downarrow$, y si $a\\in A-dom(f)$, $f(a)\\uparrow$. Para comparar funciones parciales, $f(x)\\simeq g(x)$ significa que ambas están indefinidas en $x$, o que ambas están definidas y valen lo mismo. Por ejemplo, $f(n,m)=m-n$ (para $m\\geq n$) es una función parcial de $\\mathbb{N}\\times\\mathbb{N}$ en $\\mathbb{N}$."
  },
  "preliminares.induccion_debil": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "0ee470494619",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "2ae50c82b9a0",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Si un predicado $P$ sobre los números naturales cumple $P(0)$ y, para cada $n\\in \\mathbb{N}$, de $P(n)$ se sigue $P(n+1)$, entonces $P(n)$ se cumple para todo $n\\in \\mathbb{N}$. Si en lugar de $P(0)$ se tiene $P(a)$ para cierto $a\\in \\mathbb{N}$, se obtiene $\\forall n\\geq a\\ P(n)$. Por ejemplo, $1+\\dots+n=\\frac{n(n+1)}{2}$ se prueba así: el caso $n=0$ es inmediato, y sumando $n+1$ a los dos lados de la hipótesis de inducción se obtiene $\\frac{(n+1)(n+2)}{2}$."
  },
  "preliminares.induccion_fuerte": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "ed35e13ca02a",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "2327eaeeeb4e",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Si un predicado $P$ sobre los números naturales cumple $P(0)$ y, para cada $n\\in \\mathbb{N}$, de que se verifique $P(m)$ para todo $m < n$ se sigue $P(n)$, entonces $P(n)$ se cumple para todo $n$. A diferencia de la inducción débil, la hipótesis de inducción vale para todos los números anteriores, no solo para el inmediato. Como en ella, si se parte de $P(a)$ se obtiene $\\forall n\\geq a\\ P(n)$. Por ejemplo, todo $n\\geq 2$ se descompone en producto de primos: si $n$ no es primo, $n=m_1 m_2$ con $1 < m_1,m_2 < n$, y basta aplicar la hipótesis a $m_1$ y $m_2$."
  },
@@ -301,23 +420,23 @@
   "texto": "A partir de dos conjuntos se forman la unión $A\\cup B=\\{x: x\\in A\\text{ ó } x\\in B\\}$, la intersección $A\\cap B=\\{x: x\\in A\\text{ y } x\\in B\\}$ y la diferencia $A-B=\\{x: x\\in A\\text{ y } x\\notin B\\}$. Si $A\\subseteq C$, $C-A$ es el complementario de $A$ en $C$, que se abrevia $\\overline{A}$ cuando está claro el conjunto $C$. Para $A,B\\subseteq C$ valen las leyes de De Morgan: $\\overline{A\\cup B}=\\overline{A}\\cap\\overline{B}$ y $\\overline{A\\cap B}=\\overline{A}\\cup\\overline{B}$. Por ejemplo, con $A=\\{1,2,3\\}$ y $B=\\{0,1,4\\}$, $A\\cup B=\\{0,1,2,3,4\\}$, $A\\cap B=\\{1\\}$ y $A-B=\\{2,3\\}$."
  },
  "preliminares.parada_algoritmo": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "a9ca040074de",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "479353b09420",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "En la definición corregida, un algoritmo $A$ es una sucesión finita de instrucciones $I_1,\\dots,I_n$ que, al recibir un dato de entrada $x$, especifican qué operación efectiva hay que realizar y cuál es la siguiente instrucción. Si no existe siguiente instrucción, el algoritmo para y proporciona un resultado, $A(x)$. Pero puede no llegar a parar nunca: $A(x)\\downarrow$ indica que el algoritmo $A$ para sobre la entrada $x$, y $A(x)\\uparrow$, que no para."
  },
  "preliminares.predicado": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "5d1ced06dae9",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "68dd819526dc",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Un predicado sobre un conjunto $A$ es una función total $P:A\\to\\{0,1\\}$, en la que $1$ se lee como *verdadero* y $0$ como falso: $P(x)$ es verdad si $P(x)=1$. Suelen escribirse como propiedades; por ejemplo, $(x < 5)$ vale $1$ si $x < 5$ y $0$ en otro caso. Se combinan con la negación $\\neg P$, la conjunción $P\\wedge Q$ y la disyunción $P\\vee Q$, según sus tablas de verdad, que cumplen $P\\wedge Q\\Leftrightarrow\\neg(\\neg P\\vee\\neg Q)$ y $P\\vee Q\\Leftrightarrow\\neg(\\neg P\\wedge\\neg Q)$; estas operaciones pueden expresarse también como composiciones de funciones adecuadas."
  },
  "preliminares.principio_menor_elemento": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "0b3471842b8d",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "b0b043378c45",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Todo subconjunto no vacío $A\\subseteq \\mathbb{N}$ tiene un mínimo: existe $m=\\min(A)$, es decir, un $m\\in A$ con $m\\leq x$ para todo $x\\in A$. Este principio y los de inducción débil y fuerte son equivalentes: cualquiera de ellos permite probar los otros dos. Por ejemplo, todo $n\\geq 2$ es primo o tiene un divisor primo, porque el menor elemento de $A_n=\\{m:\\ 1 < m\\leq n\\wedge m\\text{ divide a } n\\}$, que no es vacío porque contiene a $n$, es primo."
  },
@@ -329,9 +448,9 @@
   "texto": "Dados los conjuntos $A_1,\\dots,A_n$, su producto cartesiano es el conjunto de $n$-tuplas $A_1\\times \\dots\\times A_n=\\{(a_1,\\dots,a_n): a_i\\in A_i\\ (1\\leq i\\leq n)\\}$, y $A^n$ denota el producto de $A$ por sí mismo $n$ veces. Por ejemplo, con $A=\\{1,2\\}$, $A^3$ tiene ocho elementos, de $(1,1,1)$ a $(2,2,2)$; y $\\{1,2\\}\\times\\{3,4\\}\\times\\{5,6\\}$ contiene, entre otras, las tuplas $(1,3,5)$ y $(2,4,6)$."
  },
  "preliminares.reduccion_absurdo": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "4cc1a33159a6",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "1d424af5d7c0",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Para probar una proposición por reducción al absurdo, suponemos que es falsa y, partiendo de su negación, llegamos a una contradicción; en consecuencia, la proposición es cierta. Un ejemplo es la prueba de que $\\sqrt{2}$ es irracional: si fuera $\\sqrt{2}=\\frac{m}{n}$ con la fracción irreducible, de $m^2=2n^2$ se sigue que $m$ es par, luego también $n$, lo que contradice la irreducibilidad de $\\frac{m}{n}$."
  },
@@ -343,73 +462,87 @@
   "texto": "Una $n$-tupla $(a_1,\\dots,a_n)$ es una sucesión de $n$ elementos. A diferencia de un conjunto finito, en ella importa el orden: $(a_1,\\dots,a_n)=(b_1,\\dots,b_m)$ si y solo si $m=n$ y $a_1=b_1,\\dots,a_n=b_n$. Además, mientras que un objeto es distinto del conjunto unitario que lo contiene ($a\\neq\\{a\\}$), en las tuplas se identifica cada objeto con su $1$-tupla: $a=(a)$."
  },
  "programas.computacion": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "7a0e59417f70",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "693cb7f654f6",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Una computación de un programa $P$ es una sucesión finita $s_1,\\dots,s_k$ de descripciones instantáneas en la que $s_1=(1,\\sigma)$ para un estado $\\sigma$ de $P$, cada $s_{i+1}$ es el sucesor de $s_i$ y $s_k$ es terminal. Así, la computación recoge la ejecución completa del programa, paso a paso, desde la primera instrucción hasta que para; si el programa no para, no hay computación. Por ejemplo, el programa de la función identidad, con $X=3$, da una computación de once descripciones, la última $(7,\\{X=0,\\ Y=3,\\ Z=0\\})$."
  },
  "programas.descripcion_instantanea": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "7a0e59417f70",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "693cb7f654f6",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Un par $(i,\\sigma)$, donde $\\sigma$ es un estado de un programa $P$ de longitud $n$ y $1\\leq i \\leq n+1$, es una descripción instantánea de $P$: indica la instrucción que toca ejecutar y los valores de las variables. Es terminal si $i=n+1$, es decir, si no queda instrucción por ejecutar. El valor de una variable $V$ en $s=(i,\\sigma)$ es $\\sigma(V)$, y se denota $s(V)$."
  },
  "programas.estado": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "7a0e59417f70",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "693cb7f654f6",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Un estado de un programa $P$ de GOTO es un conjunto finito $\\sigma\\subseteq Var\\times \\mathbb{N}$ de pares ordenados con un único par $(V,m)$ para cada variable $V\\in var(P)$. Se ve como una función $\\sigma:Var \\dashrightarrow \\mathbb{N}$ con $var(P)\\subseteq dom(\\sigma)$, y $\\sigma(V)$ es el valor de $V$ en $\\sigma$. Se escribe como un conjunto de ecuaciones $V=m$: para un programa con las variables $X$, $Y$ y $Z$, $\\{X=5,\\ Y=7,\\ Z=3\\}$ es un estado (aunque no se alcance nunca), y no lo son $\\{X=5,\\ Z=3\\}$, al que le falta $Y$, ni uno que dé dos valores a $X$."
  },
  "programas.expansion_macros": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "8697318c136d",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "dd5c60300bd1",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Si $P=P(Y;X_1,\\dots,X_n,Z_1,\\dots,Z_k;E,A_1,\\dots,A_r)$ calcula $f:\\mathbb{N}^n \\dashrightarrow \\mathbb{N}$, $Q_m$ es el mismo programa con las variables y etiquetas renombradas: $Z_m$ por $Y$, $Z_{m+1},\\dots,Z_{m+n}$ por las entradas, $Z_{m+n+1},\\dots$ por las de trabajo, y $E_m,A_{m+1},\\dots,A_{m+r}$ por las etiquetas. La macro $W \\leftarrow f(V_1,\\dots,V_n)$, con variables distintas, se expande poniendo $Z_m$ a $0$, copiando $V_1,\\dots,V_n$ en $Z_{m+1},\\dots,Z_{m+n}$, anulando las de trabajo, ejecutando $Q_m$ y, tras la etiqueta $E_m$, asignando $W\\leftarrow Z_m$; $m$ ha de ser mayor que los índices que usa el programa. Las macros se expanden de una en una. Con un predicado GOTO-computable $p$, $IF\\ p(V_1,\\dots,V_n)\\ GOTO\\ L$ se expande en $W \\leftarrow p(V_1,\\dots,V_n)$ e $IF\\ W \\neq 0\\ GOTO\\ L$."
  },
  "programas.funcion_calculada": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "7a0e59417f70",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "693cb7f654f6",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$\\psi_P^{(k)}: \\mathbb{N}^k \\dashrightarrow \\mathbb{N}$, la función $k$-aria calculada por un programa $P$ (con $k\\geq 1$), se obtiene así: dado $(n_1,\\dots,n_k)$, se toma el estado $\\sigma$ con $\\sigma(X_i)=n_i$ y las demás variables de $P$, $Y$ incluida, a $0$, y $s_1=(1,\\sigma)$. Si existe una computación $s_1,\\dots,s_r$ de $P$, entonces $\\psi_P^{(k)}(n_1,\\dots,n_k) \\downarrow$ y vale $s_r(Y)$, el valor de la variable de salida al terminar; si no existe, $\\psi_P^{(k)}(n_1,\\dots,n_k) \\uparrow$."
  },
  "programas.goto_computable": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "7a0e59417f70",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "693cb7f654f6",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "$f:\\mathbb{N}^k \\dashrightarrow \\mathbb{N}$ es GOTO-computable si existe un programa $P$ de GOTO que la calcula, $\\psi_P^{(k)}=f$; es decir, si para todo $\\vec{x} \\in \\mathbb{N}^k$ se cumple $f(\\vec{x})\\simeq \\psi_P^{(k)}(\\vec{x})$: el programa para exactamente donde $f$ está definida, y entonces da su valor. Por ejemplo, la suma y el producto son GOTO-computables."
  },
  "programas.lenguaje_goto": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "e0d06d0eaa46a34a37b2a410",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "51c5486756107e6c580a2727",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "GOTO, el modelo de computación con el que se trabaja, maneja números naturales. Tiene variables de entrada $X_1,X_2,\\dots$ (o $X$), locales $Z_1,Z_2,\\dots$ (o $Z$) y una de salida, $Y$; etiquetas $A_1,B_1,C_1,D_1,E_1,A_2,\\dots$; y cuatro instrucciones, con o sin etiqueta: $V \\leftarrow V + 1$ suma $1$ a $V$; $V \\leftarrow V - 1$ le resta $1$ si no es $0$; $V\\leftarrow V$ no hace nada; e $IF\\ V \\neq 0\\ GOTO\\ L$ salta a la primera instrucción con etiqueta $L$ si $V \\neq 0$ y, si no, sigue con la siguiente. Un programa es una sucesión finita de instrucciones que se ejecutan en orden; las variables empiezan a $0$, salvo las de entrada, y si el programa para, el valor de la función es el de $Y$."
  },
  "programas.macro": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "a34a37b2a410",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "7e6c580a2727",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Una macro es una abreviatura de un bloque de instrucciones de GOTO, que no añade ninguna instrucción nueva al lenguaje. Así, $GOTO\\ L$ abrevia $Z \\leftarrow Z + 1$ seguida de $IF\\ Z \\neq 0\\ GOTO\\ L$, un salto incondicional; $V\\leftarrow 0$, el bucle que resta $1$ a $V$ hasta anularla; $V \\leftarrow V'$, la asignación, que copia el valor de $V'$ sin destruirlo; y $V\\leftarrow V_1+V_2$ y $V\\leftarrow V_1 \\cdot V_2$, los programas de la suma y del producto. Para sustituir una macro por su bloque, sus variables de trabajo y sus etiquetas tienen que ser nuevas, sin aparecer en el resto del programa."
  },
  "programas.modelo_computacion": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "5f97ae5049fde0d06d0eaa46a34a37b2a4107a0e59417f708697318c136d",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "262a67fd49ff51c5486756107e6c580a2727693cb7f654f6dd5c60300bd1",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Para abordar cuestiones de computabilidad hay que elegir un modelo de computación, que precise lo que se entiende por *procedimiento efectivo* o algoritmo; así los algoritmos quedan bien definidos y pueden estudiarse en Matemáticas como cualquier otra teoría. La expresión formal de un algoritmo en un modelo concreto se llama programa, si el modelo está basado en un lenguaje de programación, o máquina, si es una representación formal de un tipo especial de procedimiento mecánico que hace referencia explícita a la gestión de la memoria de trabajo donde se almacenan los datos."
  },
  "programas.sucesor": {
-  "fecha": "2026-12-21 20:19",
-  "huella": "7a0e59417f70",
-  "modelo": "Claude Opus 5.5 (en la sesión)",
+  "fecha": "2026-12-23 01:28",
+  "huella": "693cb7f654f6",
+  "modelo": "claude-opus-5-5",
   "revisado": true,
   "texto": "Para un programa $P=I_1,\\dots,I_n$ y una descripción instantánea no terminal $s=(i,\\sigma)$, el sucesor de $s$ es la descripción $(j,\\tau)$ que resulta de ejecutar $I_i$. Si $I_i$ es $V\\leftarrow V$, $j=i+1$ y $\\tau=\\sigma$. Si es $V\\leftarrow V + 1$, $j=i+1$ y $\\tau$ suma $1$ a $V$. Si es $V\\leftarrow V - 1$, $j=i+1$ y $\\tau$ resta $1$ a $V$ si $\\sigma(V)\\neq 0$, y la deja en $0$ si no. Si es $IF\\ V\\neq 0\\ GOTO\\ L$, $\\tau=\\sigma$, y $j=i+1$ si $\\sigma(V)=0$; si no, $j$ es la primera instrucción con etiqueta $L$, o $n+1$ si no la hay. Las instrucciones etiquetadas se tratan igual."
+ },
+ "reducciones.conjunto_completo": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "83ea8961cd1f",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "Un conjunto $A\\subseteq\\mathbb{N}$ es r.e. completo si es r.e. y $B\\leq A$ para todo conjunto r.e. $B\\subseteq\\mathbb{N}$. $K$ lo es: si $B=dom(\\varphi_e)$, la función $h(y,x)\\simeq\\varphi_e(x)$ tiene un índice $d$, y $f(x)=S^1_1(x,d)$ cumple $f(x)\\in K\\Leftrightarrow\\varphi_e(x)\\downarrow\\Leftrightarrow x\\in B$. Por la transitividad de $\\leq$, un conjunto r.e. $A$ es completo si y solo si $K\\leq A$; así lo son $H$ y $\\{e:\\ dom(\\varphi_e)\\neq\\emptyset\\}$. Que un problema sea r.e. completo dice que, salvo una traducción computable, es el problema de la parada."
+ },
+ "reducciones.reduccion": {
+  "fecha": "2026-12-23 01:28",
+  "huella": "587476a3ebb8",
+  "modelo": "claude-opus-5-5",
+  "revisado": true,
+  "texto": "$A\\leq B$, para $A,B\\subseteq\\mathbb{N}$, significa que existe una función recursiva total $f:\\mathbb{N}\\to\\mathbb{N}$ con $x\\in A\\Leftrightarrow f(x)\\in B$ para todo $x$: $f$ traduce cada pregunta sobre $A$ en una sobre $B$ con la misma respuesta, y $A\\leq B$ se lee «$A$ no es más difícil que $B$». La relación es reflexiva y transitiva, $A\\leq B$ implica $\\mathbb{N}-A\\leq\\mathbb{N}-B$, y si $A\\leq B$ y $B$ es recursivo (o r.e.), también lo es $A$. Leído al revés, para ver que $B$ no es recursivo basta probar $K\\leq B$, y para ver que no es r.e., $\\mathbb{N}-K\\leq B$. Por ejemplo, $f(x)=\\langle x,x\\rangle$ reduce $K$ a $H=\\{\\langle x,e\\rangle:\\ \\varphi_e(x)\\downarrow\\}$."
  }
 }

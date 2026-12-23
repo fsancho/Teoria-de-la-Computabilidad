@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="282" viewBox="0 0 720 282">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <polyline points="189.0,66 271.0,66" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-start="url(#punta)" marker-end="url(#punta)"/>
+  <text x="230" y="22" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">Programas sobre Listas</text>
+  <polyline points="230,28 230,62" fill="none" stroke="#1d3a5f" stroke-width="0.8"/>
+  <polyline points="449.0,66 531.0,66" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-start="url(#punta)" marker-end="url(#punta)"/>
+  <text x="490" y="22" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">este capítulo</text>
+  <polyline points="490,28 490,62" fill="none" stroke="#1d3a5f" stroke-width="0.8"/>
+  <polyline points="330,95.0 260,177.0" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-start="url(#punta)" marker-end="url(#punta)"/>
+  <text x="268" y="140" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">el capítulo siguiente</text>
+  <polyline points="590,95.0 520,177.0" fill="none" stroke="#1d3a5f" stroke-width="1.6" stroke-dasharray="6,5" marker-start="url(#punta)" marker-end="url(#punta)"/>
+  <polyline points="319.0,206 401.0,206" fill="none" stroke="#1d3a5f" stroke-width="1.6" stroke-dasharray="6,5" marker-start="url(#punta)" marker-end="url(#punta)"/>
+  <rect x="15.0" y="41.0" width="170" height="50" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="100" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">GOTO-L</text>
+  <rect x="275.0" y="41.0" width="170" height="50" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="360" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">GOTO</text>
+  <rect x="535.0" y="41.0" width="170" height="50" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="620" y="72" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">Funciones recursivas</text>
+  <rect x="145.0" y="181.0" width="170" height="50" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="230" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">Máquinas de Turing</text>
+  <rect x="405.0" y="181.0" width="170" height="50" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="490" y="212" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">λ-cálculo</text>
+  <text x="360" y="266" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">(y muchos más: todos calculan exactamente las mismas funciones)</text>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="556" height="222" viewBox="0 0 556 222">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <path d="M167,50 L167,44 L225,44 L225,50" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="196.0" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">X₁ = 2</text>
+  <path d="M263,50 L263,44 L289,44 L289,50" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="276.0" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">X₂ = 1</text>
+  <path d="M320,50 L320,44 L328,44 L328,50" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="324.0" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">Z = 0</text>
+  <path d="M359,50 L359,44 L449,44 L449,50" fill="none" stroke="#555" stroke-width="1"/>
+  <text x="404.0" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">Y = 3</text>
+  <rect x="132" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="148.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="164" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="180.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="196" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="212.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="228" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="244.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="260" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="276.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="292" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="308.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="324" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="340.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="356" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="372.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="388" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="404.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="420" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="436.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="452" y="58" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="468.0" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <text x="94" y="80.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#999">B</text>
+  <text x="492" y="80.0" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#999">B …</text>
+  <text x="18" y="80.0" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">antes</text>
+  <rect x="100" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="116.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="132" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="148.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="164" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="180.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="196" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="212.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="228" y="178" width="32" height="32" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="244.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="260" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="276.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="292" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="308.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="324" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="340.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <rect x="356" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="372.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="388" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="404.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="420" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="436.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">1</text>
+  <rect x="452" y="178" width="32" height="32" fill="white" stroke="#1d3a5f" stroke-width="1.2"/>
+  <text x="468.0" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#222">#</text>
+  <text x="82" y="200.0" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#999">B</text>
+  <text x="18" y="200.0" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">después</text>
+  <text x="492" y="200.0" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#999">B …</text>
+  <line x1="148.0" y1="96" x2="118.0" y2="170" stroke="#1d3a5f" stroke-width="1.2" marker-end="url(#punta)"/>
+  <line x1="180.0" y1="96" x2="150.0" y2="170" stroke="#1d3a5f" stroke-width="1.2" marker-end="url(#punta)"/>
+  <line x1="212.0" y1="96" x2="182.0" y2="170" stroke="#1d3a5f" stroke-width="1.2" marker-end="url(#punta)"/>
+  <line x1="244.0" y1="96" x2="214.0" y2="170" stroke="#1d3a5f" stroke-width="1.2" marker-end="url(#punta)"/>
+  <text x="244.0" y="136" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#1d3a5f">X₂ ← X₂ + 1</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="318" viewBox="0 0 486 318">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <text x="20" y="22" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">las fichas</text>
+  <rect x="20" y="34" width="112" height="58" rx="6" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.4"/>
+  <line x1="20" y1="63" x2="132" y2="63" stroke="#1d3a5f" stroke-width="0.8"/>
+  <text x="76.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">#</text>
+  <text x="36.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">#</text>
+  <text x="52.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">p</tspan></text>
+  <text x="68.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">B</text>
+  <text x="84.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">1</text>
+  <text x="100.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">1</text>
+  <text x="116.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">#</text>
+  <text x="76.0" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">1</text>
+  <text x="76.0" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#555">inicio</text>
+  <rect x="148" y="34" width="48" height="58" rx="6" fill="#f6dfb4" stroke="#1d3a5f" stroke-width="1.4"/>
+  <line x1="148" y1="63" x2="196" y2="63" stroke="#1d3a5f" stroke-width="0.8"/>
+  <text x="164.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">p</tspan></text>
+  <text x="180.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">B</text>
+  <text x="164.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">B</text>
+  <text x="180.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">q</tspan></text>
+  <text x="172.0" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">2</text>
+  <text x="172.0" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#555">quíntupla</text>
+  <rect x="212" y="34" width="48" height="58" rx="6" fill="#f6dfb4" stroke="#1d3a5f" stroke-width="1.4"/>
+  <line x1="212" y1="63" x2="260" y2="63" stroke="#1d3a5f" stroke-width="0.8"/>
+  <text x="228.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">q</tspan></text>
+  <text x="244.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">1</text>
+  <text x="228.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">1</text>
+  <text x="244.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">q</tspan></text>
+  <text x="236.0" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">3</text>
+  <text x="236.0" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#555">quíntupla</text>
+  <rect x="276" y="34" width="32" height="58" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1.4"/>
+  <line x1="276" y1="63" x2="308" y2="63" stroke="#1d3a5f" stroke-width="0.8"/>
+  <text x="292.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">B</text>
+  <text x="292.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">B</text>
+  <text x="292.0" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">4</text>
+  <text x="292.0" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#555">copia</text>
+  <rect x="324" y="34" width="32" height="58" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1.4"/>
+  <line x1="324" y1="63" x2="356" y2="63" stroke="#1d3a5f" stroke-width="0.8"/>
+  <text x="340.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">1</text>
+  <text x="340.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">1</text>
+  <text x="340.0" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">5</text>
+  <text x="340.0" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#555">copia</text>
+  <rect x="372" y="34" width="32" height="58" rx="6" fill="white" stroke="#1d3a5f" stroke-width="1.4"/>
+  <line x1="372" y1="63" x2="404" y2="63" stroke="#1d3a5f" stroke-width="0.8"/>
+  <text x="388.0" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">#</text>
+  <text x="388.0" y="84" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#222">#</text>
+  <text x="388.0" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#1d3a5f">6</text>
+  <text x="388.0" y="125" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" fill="#555">copia</text>
+  <text x="20" y="166" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">las fichas 1, 2, 5, 5, 6, 4, 3, 5, 6</text>
+  <text x="68" y="223" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">arriba</text>
+  <text x="68" y="267" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">abajo</text>
+  <rect x="78" y="200" width="24" height="34" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="90.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <rect x="102" y="200" width="48" height="34" fill="#f6dfb4" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="114.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">p</tspan></text>
+  <text x="138.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">B</text>
+  <rect x="150" y="200" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="162.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="174" y="200" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="186.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="198" y="200" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="210.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <rect x="222" y="200" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="234.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">B</text>
+  <rect x="246" y="200" width="48" height="34" fill="#f6dfb4" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="258.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">q</tspan></text>
+  <text x="282.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="294" y="200" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="306.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="318" y="200" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="330.0" y="223" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <rect x="78" y="244" width="144" height="34" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="90.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <text x="114.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">p</tspan></text>
+  <text x="138.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">B</text>
+  <text x="162.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <text x="186.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <text x="210.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <rect x="222" y="244" width="48" height="34" fill="#f6dfb4" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="234.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">B</text>
+  <text x="258.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">q</tspan></text>
+  <rect x="270" y="244" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="282.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="294" y="244" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="306.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="318" y="244" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="330.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <rect x="342" y="244" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="354.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">B</text>
+  <rect x="366" y="244" width="48" height="34" fill="#f6dfb4" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="378.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <text x="402.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#1d3a5f"><tspan font-style="italic">q</tspan></text>
+  <rect x="414" y="244" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="426.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">1</text>
+  <rect x="438" y="244" width="24" height="34" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="450.0" y="267" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="18" fill="#222">#</text>
+  <path d="M105,196 L105,190 L195,190 L195,196" fill="none" stroke="#555" stroke-width="1.1"/>
+  <text x="150.0" y="184" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">c</tspan><tspan font-size="10" dy="3">0</tspan></text>
+  <path d="M225,196 L225,190 L315,190 L315,196" fill="none" stroke="#555" stroke-width="1.1"/>
+  <text x="270.0" y="184" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">c</tspan><tspan font-size="10" dy="3">1</tspan></text>
+  <path d="M105,282 L105,288 L195,288 L195,282" fill="none" stroke="#555" stroke-width="1.1"/>
+  <text x="150.0" y="306" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">c</tspan><tspan font-size="10" dy="3">0</tspan></text>
+  <path d="M225,282 L225,288 L315,288 L315,282" fill="none" stroke="#555" stroke-width="1.1"/>
+  <text x="270.0" y="306" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">c</tspan><tspan font-size="10" dy="3">1</tspan></text>
+  <path d="M345,282 L345,288 L435,288 L435,282" fill="none" stroke="#555" stroke-width="1.1"/>
+  <text x="390.0" y="306" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#555"><tspan font-style="italic">c</tspan><tspan font-size="10" dy="3">2</tspan></text>
+</svg>

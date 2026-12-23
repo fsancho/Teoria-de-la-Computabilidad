@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="298" viewBox="0 0 600 298">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <text x="300" y="26" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#1d3a5f">[<tspan font-style="italic">B</tspan>] <tspan font-style="italic">X</tspan> ← <tspan font-style="italic">X</tspan> − 1</text>
+  <polyline points="300,36 120,74" fill="none" stroke="#1d3a5f" stroke-width="1" marker-end="url(#punta)"/>
+  <rect x="40.0" y="76.0" width="160" height="40" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="120" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">a</tspan> = #(<tspan font-style="italic">B</tspan>) = 2</text>
+  <text x="120" y="136" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">la etiqueta</text>
+  <polyline points="300,36 300,74" fill="none" stroke="#1d3a5f" stroke-width="1" marker-end="url(#punta)"/>
+  <rect x="220.0" y="76.0" width="160" height="40" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="300" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">b</tspan> = 2</text>
+  <text x="300" y="136" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">el tipo: restar 1</text>
+  <polyline points="300,36 480,74" fill="none" stroke="#1d3a5f" stroke-width="1" marker-end="url(#punta)"/>
+  <rect x="400.0" y="76.0" width="160" height="40" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="480" y="102" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222"><tspan font-style="italic">c</tspan> = #(<tspan font-style="italic">X</tspan>) − 1 = 1</text>
+  <text x="480" y="136" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">la variable</text>
+  <polyline points="300,142 390,166" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <polyline points="480,142 400,166" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <rect x="310.0" y="166.0" width="170" height="40" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="395" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="#222">⟨<tspan font-style="italic">b</tspan>, <tspan font-style="italic">c</tspan>⟩ = ⟨2, 1⟩ = 11</text>
+  <polyline points="120,142 120,266 210,266" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <polyline points="395,206 395,246" fill="none" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <rect x="190.0" y="246.0" width="220" height="40" rx="8" fill="#1d3a5f" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="300" y="272" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="15" fill="white">⟨<tspan font-style="italic">a</tspan>, 11⟩ = ⟨2, 11⟩ = 91</text>
+</svg>

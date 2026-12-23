@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <rect x="10" y="10" width="620" height="260" rx="10" fill="white" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="24" y="34" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">el intérprete de la librería, en JavaScript, ejecuta</text>
+  <rect x="36" y="52" width="568" height="204" rx="10" fill="#f2f5f9" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="50" y="76" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222"><tspan font-style="italic">U</tspan> con las entradas ⌜<tspan font-style="italic">U</tspan>⌝ y [⌜rev⌝, [[1, 2]]], que simula</text>
+  <rect x="62" y="94" width="516" height="148" rx="10" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.3"/>
+  <text x="76" y="118" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#222">el programa de código ⌜<tspan font-style="italic">U</tspan>⌝ con las entradas ⌜rev⌝ y [[1, 2]], que simula</text>
+  <rect x="88" y="136" width="464" height="92" rx="10" fill="#d5e0ec" stroke="#1d3a5f" stroke-width="2"/>
+  <text x="102" y="160" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" font-size="14" fill="#1d3a5f">el programa de código ⌜rev⌝ con la entrada [1, 2]</text>
+  <text x="320.0" y="200" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" fill="#1d3a5f">rev([1, 2]) = [2, 1]</text>
+</svg>

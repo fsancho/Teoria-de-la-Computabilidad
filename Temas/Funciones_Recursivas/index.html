@@ -2,6 +2,10 @@
 
 # Funciones Recursivas
 
+En el capítulo de [Programas y Funciones Computables](../Programas/index.html) dijimos qué funciones se pueden calcular: las que calcula algún programa. Este capítulo llega a ellas por un camino completamente distinto, sin máquinas ni programas. Partimos de unas pocas funciones que nadie dudaría en llamar computables (sumar uno, la constante cero, quedarse con uno de los argumentos) y de tres formas de combinar funciones, y nos quedamos con todo lo que se obtiene así. Es la forma habitual de definir funciones en matemáticas, con ecuaciones, y de una de esas formas de combinar, la recursión, toma su nombre la teoría ^[Por eso la Teoría de la Computabilidad se llama también Teoría de la Recursión, como se indicaba en la [Introducción](../Introduccion/index.html).].
+
+El resultado central del capítulo es que los dos caminos llegan al mismo sitio: una función es $\mathtt{GOTO}$-computable si y solo si es recursiva. Para demostrar la mitad difícil habrá que hacer algo que tendrá consecuencias enormes: convertir cada programa en un número, de modo que los programas puedan ser datos de otros programas. Con eso construiremos un programa universal, capaz de simular a cualquier otro, que será la pieza clave del capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html).
+
 ## La clase de las Funciones Recursivas
 
 Comenzaremos presentando tres procedimientos de definición de funciones. Intuitivamente, resultará evidente que si las funciones que se toman de partida para cada procedimiento son computables entonces también lo es la nueva función obtenida (más adelante daremos una prueba de ello).
@@ -27,7 +31,7 @@ Comenzaremos presentando tres procedimientos de definición de funciones. Intuit
      \end{cases}$$ Entonces, $\forall y \in \mathbb{N}\ \forall \vec{x} \in \mathbb{N}^n\ (f_1(\vec{x},y)\simeq f_2(\vec{x},y))$ (por inducción en $y$).
    * La nota anterior nos permite introducir la notación $f={\bf R}(g,h)$, que leemos como **$f$ es la función definida por recursión primitiva a partir de $g$ y $h$**.
    * Si las funciones auxiliares usadas en la composición y recursión primitiva son totales, las obtenidas también lo son.
-   * Como caso especial en la definición por recursión primitiva admitimos que $n=0$. En dicho caso las ecuaciones que definen la función $f:\mathbb{N} \dashrightarrow \mathbb{N}$ pasan a ser: $$\begin{cases}
+   * Como caso especial en la definición por recursión primitiva admitimos que $n=0$ (sería como no usar parámetros). En dicho caso las ecuaciones que definen la función $f:\mathbb{N} \dashrightarrow \mathbb{N}$ pasan a ser (usamos la variable $x$ en vez de la $y$): $$\begin{cases}
    f(0) & = & a \\
    f(x+1) & = & h(x,f(x))
    \end{cases}$$ Es decir, en vez de la función $g$ tenemos una constante $a\in \mathbb{N}$ y la función $h$ es de aridad 2. Por abuso de notación, diremos que $f$ ha sido definida por recursión primitiva a partir de $a$ y $h$, escribiendo $f={\bf R}(a,h)$.
@@ -40,14 +44,43 @@ Comenzaremos presentando tres procedimientos de definición de funciones. Intuit
    \end{cases}$$  
    Escribiremos $f_\mu(\vec{x})=(\mu y)(f(\vec{x},y)=0)$.
 
-La condición $\forall\ z < y\ (f(\vec{x},z)\downarrow)$ es importante para poder calcular $f_\mu$ de manera efectiva. Recordemos que $\mu$ puede verse como una búsqueda, ya que buscamos un valor de $y$ tal que $f(\vec{x},y)=0$, y si existe $z < y$ tal que $f(\vec{x},z)\uparrow$, entonces la búsqueda no terminaría.
+La condición $\forall\ z < y\ (f(\vec{x},z)\downarrow)$ es importante para poder calcular $f_\mu$ de manera efectiva. Observa que $\mu$ puede verse como una búsqueda, ya que buscamos el primer valor de $y$ tal que $f(\vec{x},y)=0$, y si en esa búsqueda existe $z < y$ tal que $f(\vec{x},z)\uparrow$, entonces la búsqueda no terminaría porque esa comprobación no pararía.
+
+!!!note: Recursión primitiva y $\mu$, como bucles
+   Para quien programa, la diferencia entre la recursión primitiva y la $\mu$-recursión es la que hay entre un bucle `for` y un bucle `while`:
+    1. Para calcular $f(\vec{x},y)$, con $f={\bf R}(g,h)$, se parte de $g(\vec{x})$ y se aplica $h$ exactamente $y$ veces: el número de vueltas se sabe antes de empezar. 
+    2. Para calcular $f_\mu(\vec{x})$ se prueba con $y=0,1,2,\dots$ hasta que $f(\vec{x},y)=0$, sin saber cuántas vueltas harán falta, ni si el bucle acabará. 
+    Es la misma diferencia que había, en [Preliminares](../Preliminares/index.html), entre los cuantificadores acotados y los que no lo están.
+
+~~~~ JS live
+// R(g, h) y μ, escritos como bucles de JavaScript
+const Rbucle = (g, h) => (...args) => {
+    const y = args.pop(), x = args;
+    let valor = g(...x);                  // f(x, 0) = g(x)
+    for (let t = 0; t < y; t++)           // y vueltas, ni una más
+        valor = h(...x, t, valor);        // f(x, t+1) = h(x, t, f(x, t))
+    return valor;
+};
+const muBucle = f => (...x) => {
+    let y = 0;
+    while (f(...x, y) !== 0) y++;         // ¿cuántas vueltas? no se sabe
+    return y;
+};
+const sumaFor = Rbucle(x => x, (x, t, v) => v + 1);
+const raizMu = muBucle((x, y) => (y + 1) * (y + 1) > x ? 0 : 1);
+console.log("sumaFor(3, 4) =", sumaFor(3, 4), "  raizMu(17) =", raizMu(17));
+~~~~
+
+Nuestro siguiente paso es definir las funciones básicas que usaremos como ladrillos minimales de construcción de funciones:
 
 !!!def:# Funciones Básicas
    Llamaremos **funciones básicas** a las siguientes:
    
-   *   **La función sucesor**: $$S:\mathbb{N} \to \mathbb{N},\ S(x)=x+1$$
-   *   **La función idénticamente nula (o cero)**: $$\mathcal{O}:\mathbb{N} \to \mathbb{N},\ \mathcal{O}(x)=0$$
-   *   **Las proyecciones**: Para cada $n\geq 1$, y cada $i\ (1\leq i \leq n)$, definimos $\Pi_i^n:\mathbb{N}^n\to \mathbb{N}$, como $$\Pi_i^n(x_1,...,x_n)=x_i$$
+   *   **La función sucesor**: $$S:\mathbb{N} \to \mathbb{N}$$ $$S(x)=x+1$$
+   *   **La función idénticamente nula (o cero)**: $$\mathcal{O}:\mathbb{N} \to \mathbb{N}$$ $$\mathcal{O}(x)=0$$
+   *   **Las proyecciones**: Para cada $n\geq 1$, y cada $i\ (1\leq i \leq n)$, definimos $$\Pi_i^n:\mathbb{N}^n\to \mathbb{N}$$ $$\Pi_i^n(x_1,...,x_n)=x_i$$
+
+Ya solo nos queda construir estructuras más complejas por medio de las funciones básicas y los procedimientos de construcción vistos más arriba:
 
 !!!def:# Funciones Recursivas
    La clase de las **Funciones Recursivas**, $\mathcal{P}$, es la menor clase de funciones tal que:
@@ -72,7 +105,7 @@ La condición $\forall\ z < y\ (f(\vec{x},z)\downarrow)$ es importante para pode
            *   Existen $j_1,\dots,j_r, k < i$ tales que $f_i={\bf C}(f_k;f_{j_1},...,f_{j_r})$, o bien,
            *   Existe $k < i$ tal que $f_i=(f_k)_\mu$.
 
-En esta página se pueden construir funciones recursivas y calcular con ellas. Con la librería `Recursivas.js`, las funciones básicas son `S`, `O` y `Π(i, n)`, y los operadores, `C(f, g1, …, gk)`, `R(g, h)` y `μ(f)`; una función se construye como en la caracterización anterior, paso a paso (y `termino(f)` la escribe como en el texto):
+En el libro proporcionamos mecanismos efectivos para construir funciones recursivas y calcular con ellas. En la librería `Recursivas.js`, las funciones básicas se escriben `S`, `O` y `Π(i, n)`, y los operadores, `C(f, g1, …, gk)`, `R(g, h)` y `μ(f)`; una función se construye como en la caracterización anterior, paso a paso (y `termino(f)` la escribe como en el texto):
 
 ~~~~ JS live
 cargar("Recursivas.js")
@@ -99,7 +132,7 @@ f4(3, 4)
 !!!note
    Notemos que:
    *   Puesto que $\mathcal{PR}$ es la menor clase de funciones que verifica (1) y (2), si deseamos probar una propiedad para todas las funciones primitivas recursivas podemos hacerlo por _inducción sobre funciones primitivas recursivas_.
-   *   Si $f\in \mathcal{PR}$, entonces $f$ es total (se prueba por inducción sobre funciones primitivas recursivas). Es decir: $\mathcal{PR} \subseteq \mathcal{R} \subseteq \mathcal{P}$. De hecho, veremos más adelante que $\mathcal{PR} \subset \mathcal{R} \subset \mathcal{P}$.
+   *   Si $f\in \mathcal{PR}$, entonces $f$ es total (se prueba por inducción sobre funciones primitivas recursivas). Es decir: $\mathcal{PR} \subseteq \mathcal{R} \subseteq \mathcal{P}$. De hecho, veremos más adelante que $\mathcal{PR} \subset \mathcal{R} \subset \mathcal{P}$ (es decir, veremos que hay funciones totales que no son primitivas recursivas, y hay funciones recursivas que no son totales).
 
 Veamos a modo de ejemplos (pequeños lemas) algunas funciones primitivas recursivas que serán de utilidad más adelante.
 
@@ -145,6 +178,10 @@ Veamos a modo de ejemplos (pequeños lemas) algunas funciones primitivas recursi
    $$\begin{cases} sum(x,0) & = & x\\ sum(x,y+1) & = & sum(x,y)+1=S(sum(x,y)) \end{cases}$$
    Es decir, $sum={\bf R}(\Pi_1^1,{\bf C}(S;\Pi_3^3))\in \mathcal{PR}$.
 
+Era la función `f4` que vimos anteriormente. Una expresión como ${\bf R}(\Pi_1^1,{\bf C}(S;\Pi_3^3))$ es un árbol, cuyas hojas son funciones básicas y cuyos nodos son operadores; leído de abajo arriba, es la construcción paso a paso de la caracterización de la sección anterior:
+
+![Figura [arbol-suma]: La suma, ${\bf R}(\Pi_1^1,{\bf C}(S;\Pi_3^3))$, como árbol. ${\bf R}$ toma dos funciones: la del caso $y=0$ y la del paso de $y$ a $y+1$, que recibe $(x, y, sum(x,y))$ y se queda con el tercero, más uno.](./img/arbol_suma.svg width=75%)
+
 !!!lema:# Función Producto
    La función producto, dada por $$\begin{cases} x\cdot 0 & = & 0\\ x\cdot (y+1) & = & (x\cdot y)+x,\end{cases}$$ es primitiva recursiva.
 
@@ -153,7 +190,7 @@ Veamos a modo de ejemplos (pequeños lemas) algunas funciones primitivas recursi
    $$\begin{cases} f(x,0) & =& 0\\ f(x,y+1)& = & f(x,y)+x = sum(f(x,y),x) \end{cases}$$ 
    Es decir, $f={\bf R}(\mathcal{O},{\bf C}(sum;\Pi_3^3,\Pi_1^3))\in \mathcal{PR}$.
 
-Como en estas demostraciones, una función también se puede definir con sus ECUACIONES: `recursiva` las traduce a ${\bf C}$, ${\bf R}$ y $\mu$, con las proyecciones y las constantes. Solo acepta las que encajan en un esquema: una ecuación, $f(\vec{x})=\dots$, es una composición (o una $\mu$-recursión, si es $\mu y[\dots=0]$); dos, $f(\vec{x},0)=\dots$ y $f(\vec{x},y+1)=\dots$, una recursión primitiva sobre el último argumento, en la que $f$ solo puede aparecer a la derecha como $f(\vec{x},y)$. Y de cada función sabe decir si es primitiva recursiva: lo es si se ha construido sin $\mu$.
+La librería también permite definir funciones por medio de sus ecuaciones: `recursiva` las traduce a ${\bf C}$, ${\bf R}$ y $\mu$, con las proyecciones y las constantes. Solo acepta las que encajan en un esquema: si usas una ecuación, $f(\vec{x})=\dots$, es una composición (o una $\mu$-recursión, si es $\mu y[\dots=0]$); si usas dos ecuaciones, $f(\vec{x},0)=\dots$ y $f(\vec{x},y+1)=\dots$, es una recursión primitiva sobre el último argumento, en la que $f$ solo puede aparecer a la derecha como $f(\vec{x},y)$. Y además es fácil decir si es primitiva recursiva a partir de esta construcción: lo es si se ha construido sin $\mu$ (ni ella, ni ninguna que use).
 
 ~~~~ JS live
 const sum = recursiva`
@@ -223,17 +260,43 @@ dist(3, 8)
    Existen funciones recursivas que no son totales. Por ejemplo, si $f(x,y)=x+y$, entonces 
    $$g(x)=(\mu y)(f(x,y)=0)=\begin{cases} 0 & \text{si } x=0\\ \uparrow & \text{si } x\neq 0 \end{cases}$$
 
-Para calcular $g(x)$ hay que buscar, $y=0,1,2,\dots$, y si $x\neq 0$ la búsqueda no acaba. La librería la corta tras un número de pasos (`limiteDePasos`), y lo dice; pero no puede saber si la función no está definida o si necesitaba más pasos: de una función construida con $\mu$ solo dice que es recursiva.
+    Para calcular $g(x)$ hay que buscar, $y=0,1,2,\dots$, y si $x\neq 0$ la búsqueda no acaba. La librería la corta tras un número de pasos (`limiteDePasos`), y lo dice; pero no puede saber si la función no está definida o si necesitaba más pasos: de una función construida con $\mu$ solo dice que es recursiva.
 
-~~~~ JS live
-const g = recursiva`g(x) = μy[sum(x, y) = 0]`
-mostrar(g)
-console.log("g(0) =", g(0))
-const antes = limiteDePasos(100000)
-try { g(3) } catch (e) { console.log(e.message) } finally { limiteDePasos(antes) }
-~~~~
+    ~~~~ JS live
+    const g = recursiva`g(x) = μy[sum(x, y) = 0]`
+    mostrar(g)
+    console.log("g(0) =", g(0))
+    const antes = limiteDePasos(100000)
+    try { g(3) } catch (e) { console.log(e.message) } finally { limiteDePasos(antes) }
+    ~~~~
 
-A continuación probaremos que toda función recursiva es $\mathtt{GOTO}$-computable.
+!!!ejercicio:# La raíz cuadrada entera, con $\mu$
+   Define con $\mu$ la raíz cuadrada entera, $\lfloor\sqrt{x}\rfloor$: el menor $y$ tal que $(y+1)^2 > x$. La condición de dentro de la $\mu$ tiene que ser de la forma $\dots=0$; con la resta acotada, $(y+1)^2 > x$ equivale a $(x+1)∸(y+1)^2=0$. Puedes usar `resta`, `prod` y las demás funciones de los bloques anteriores.
+
+   La librería dirá de `raiz` que es recursiva, y no que sea primitiva recursiva, porque usa $\mu$. Más adelante, con la minimización acotada, veremos que sí lo es: la búsqueda nunca pasa de $y=x$.
+
+   ~~~~ JS live ejercicio
+   const raiz = recursiva`
+     raiz(x) = μy[y = 0]          # cambia la condición
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   raiz(0) === 0
+   raiz(15) === 3
+   raiz(16) === 4                     // un cuadrado
+   raiz(17) === 4
+   raiz(99) === 9
+   !esPrimitivaRecursiva(raiz)        // con μ: solo «recursiva»
+   ~~~~
+
+   ~~~~ JS solucion
+   const raiz = recursiva`
+     raiz(x) = μy[resta(x + 1, prod(y + 1, y + 1)) = 0]
+   `
+   ~~~~
+
+A continuación probaremos que toda función recursiva es $\mathtt{GOTO}$-computable. Es nuestro primer paso para ver la relación entre los dos sistemas de creación de funciones que hemos dado:
 
 !!!proposicion:#
    Las funciones básicas son $\mathtt{GOTO}$-computables.
@@ -306,7 +369,7 @@ A continuación probaremos que toda función recursiva es $\mathtt{GOTO}$-comput
 !!!demo
    Por inducción sobre funciones recursivas. Basta observar que, como acabamos de probar, las funciones básicas son $\mathtt{GOTO}$-computables, y la clase de las funciones $\mathtt{GOTO}$-computables es cerrada bajo composición, recursión primitiva y $\mu$-recursión. Como $\mathcal{P}$ es la menor que verifica esa propiedad, debe estar contenida en el conjunto de  funciones $\mathtt{GOTO}$-computables.
 
-La demostración es constructiva: da, para cada función recursiva, un programa que la calcula. `programa(f)` lo construye, con los programas de las proposiciones anteriores, y ese programa se ejecuta como cualquier otro de $\mathtt{GOTO}$ (expandiendo sus macros, una a una, hasta que solo quedan las cuatro instrucciones del lenguaje):
+La demostración es constructiva: da, para cada función recursiva, un programa que la calcula. La función `programa(f)` de la librería lo construye haciendo uso de los programas de las proposiciones anteriores, y ese programa se ejecuta como cualquier otro de $\mathtt{GOTO}$ (expandiendo sus macros, una a una, hasta que solo quedan las cuatro instrucciones del lenguaje):
 
 ~~~~ JS live
 const P = programa(prod)
@@ -324,9 +387,13 @@ mostrar(programa(g))
 !!!note: Tesis de Church
    Una función es algorítmicamente computable si y solo si es recursiva.
 
-Todos los modelos de computación conocidos dan lugar a la misma clase de funciones computables: la clase de las funciones recursivas.
+Todos los modelos de computación conocidos dan lugar a la misma clase de funciones computables: la clase de las funciones recursivas. La tesis no es un teorema, porque «algorítmicamente computable» no es un concepto matemático preciso; lo que la sostiene es que cada modelo que se ha propuesto, por distinto que sea de los demás, ha resultado equivalente a ellos ^[Dos de los más conocidos, de 1936: las máquinas de Turing, que leen y escriben símbolos en una cinta (las veremos en el capítulo de [Máquinas de Turing](../Maquinas_de_Turing/index.html)), y el $\lambda$-cálculo de Church, en el que todo son funciones.].
+
+![Figura [modelos]: Algunos modelos de cálculo que definen las mismas funciones. Las equivalencias en trazo continuo se demuestran en este libro; las discontinuas, en otros.](./img/modelos.svg width=90%)
 
 ## Predicados y Conjuntos Recursivos
+
+Gracias a la relación que vimos entre conjuntos y predicados, podemos extender nuestro concepto de construcción de funciones a la construcción de conjuntos:
 
 !!!def:# Predicados (Primitivos) Recursivos
    Dado $A\subseteq \mathbb{N}^n$, diremos que $A$ es un conjunto **(Primitivo) Recursivo** si la función característica de $A$ es (primitiva) recursiva, es decir, si $\chi_A \in (\mathcal{PR})\  \mathcal{R}$.
@@ -365,7 +432,7 @@ La clase de los conjuntos recursivos se notará por $\mathcal{R}_*$ y la de los 
    Basta observar que:
    $$(\vec{x},\vec{y})\in B \Leftrightarrow f(\vec{x})=g(\vec{y}) \Leftrightarrow |f(\vec{x})-g(\vec{y})|=0 \Leftrightarrow {\bf C}(+;{\bf C}(-;f,g),{\bf C}(-;g,f))(\vec{x},\vec{y})=0$$
 
-!!!proposicion:# (Definición por casos)
+!!!proposicion:# Definición por casos
    Sean $f_1,...,f_k \in \mathcal{R}$, funciones de $\mathbb{N}^n$ en $\mathbb{N}$, y sean $A_1,...,A_k\subseteq \mathbb{N}^n$ una partición por conjuntos recursivos (es decir, $\bigcup_{i=1}^k A_i=\mathbb{N}^n$, y si $i\neq j$ entonces $A_i\cap A_j=\emptyset$). 
    
    Sea $g:\mathbb{N}^n\to \mathbb{N}$ definida por: 
@@ -383,6 +450,8 @@ La clase de los conjuntos recursivos se notará por $\mathcal{R}_*$ y la de los 
 !!!note
    En todos los resultados presentados hasta ahora en esta sección, si los conjuntos y funciones considerados en las hipótesis son primitivos recursivos, entonces las funciones y conjuntos que aparecen en la conclusión son también primitivos recursivos.
 
+Podemos dar una relación entre la función y su gráfica (como conjunto del espacio producto):
+
 !!!proposicion:#
    Dada $f:\mathbb{N}^n\to \mathbb{N}$ **total**, son equivalentes:
    
@@ -394,6 +463,8 @@ La clase de los conjuntos recursivos se notará por $\mathcal{R}_*$ y la de los 
    * ($2\Rightarrow 1$) $f(\vec{x})=(\mu y)((\vec{x},y)\in G(f))$, luego $f\in \mathcal{R}$.
 
 ### Suma, Producto y Cuantificación Acotadas
+
+Y, además, podemos generalizar funciones aritméticas que serán de mucha utilidad en el proceso de aritmetización que viene más adelante:
 
 !!!def:#
    Dada $f:\mathbb{N}^{n+1}\to \mathbb{N}$:
@@ -415,6 +486,8 @@ La clase de los conjuntos recursivos se notará por $\mathcal{R}_*$ y la de los 
 
    $$\begin{cases}(\exists y)_{\leq z} P(\vec{x},y) & = & sg(\sum_{y\leq z} P(\vec{x},y)) &=& sg((\sum P)(\vec{x},z))\\
    (\forall y)_{\leq z} P(\vec{x},y) &=& \prod_{y\leq z}P(\vec{x},y) &=& (\prod P)(\vec{x},z)\end{cases}$$
+
+Es lo que se anunciaba en [Preliminares](../Preliminares/index.html): los cuantificadores acotados siguen actuando bien respecto al cierre de las funciones primitivas recursivas. Por ejemplo, el predicado de la conjetura de Goldbach, $G(m)\equiv$ «$m$ es impar, o $m\leq 2$, o $(\exists p)_{\leq m}(\exists q)_{\leq m}$ ($p$ y $q$ son primos y $m=p+q$)», es primitivo recursivo (en cuanto veamos, un poco más abajo, que lo es el predicado «ser primo»). Lo que no podemos responder es ante $(\forall m)\,G(m)$, ya que se usa un cuantificador no acotado.
 
 !!!def:#
    Sea $P(x_1,...,x_n,y)$ un predicado sobre $\mathbb{N}^{n+1}$. La función definida por **minimización acotada** a partir de $P$ es la función $g:\mathbb{N}^{n+1} \to \mathbb{N}$ dada por:
@@ -445,13 +518,13 @@ La clase de los conjuntos recursivos se notará por $\mathcal{R}_*$ y la de los 
 !!!demo
    Sea $g(\vec{x},z)=(\mu y)_{\leq z} P(\vec{x},y)$, entonces $f(\vec{x})=g(\vec{x},h(\vec{x}))$.
 
-Damos a continuación otra serie de funciones que hacen uso de los resultados anteriores y que nos serán de utilidad más adelante.
+Damos a continuación otra serie de funciones que hacen uso de los resultados anteriores y que serán de utilidad más adelante.
 
 !!!lema:# Función Cociente
    La función cociente: ${\displaystyle \lfloor \frac{x}{y}\rfloor}=\min_{t\leq x}((t+1)\cdot y > x)$, es primitiva recursiva.
 
 !!!demo
-   Ya que $P(x,y,t)\equiv((t+1)\cdot y > x)\equiv((x+1) - (t+1)\cdot y=0)$ es primitivo recursivo.
+   Ya que $$P(x,y,t)\equiv((t+1)\cdot y > x)\equiv((x+1) - (t+1)\cdot y=0)$$ es primitivo recursivo.
 
 !!!lema:# Función Resto
    La función resto, $rm(x,y)=x - (\lfloor \frac{x}{y} \rfloor \cdot y)$, es primitiva recursiva.
@@ -460,7 +533,7 @@ Damos a continuación otra serie de funciones que hacen uso de los resultados an
    $f:\mathbb{N}\to \mathbb{N}$, definida por $f(x)=$ _el menor primo mayor que_ $x$, es primitiva recursiva.
 
 !!!demo
-   El predicado $Primo(y)\equiv(y > 1 \wedge (\forall x)_{\leq y}(x\nmid y \vee x=y \vee x=1))$, donde $x\mid y\equiv(rm(y,x)=0)$ (y por tanto $x\nmid y\equiv \neg (x \mid y)$ es primitivo recursivo). 
+   El predicado $$Primo(y)\equiv(y > 1 \wedge (\forall x)_{\leq y}(x\nmid y \vee x=y \vee x=1))$$ donde $x\mid y\equiv(rm(y,x)=0)$ (y por tanto $x\nmid y\equiv \neg (x \mid y)$ es primitivo recursivo). 
 
    Sabemos que $f(x)\leq x!+1$, por tanto, $f(x)=(\mu y)_{\leq x!+1}(Primo(y)\wedge y > x)$
 
@@ -473,8 +546,21 @@ Damos a continuación otra serie de funciones que hacen uso de los resultados an
 
 ## Números de Gödel
 
+Ya vimos que la función $J$ de Cantor que servía de biyección entre $\mathbb{N}$ y $\mathbb{N}^2$. El problema es que no mantiene de forma sencilla su manipulación como herramienta aritmética. Por ello, y para los procesos de codificación que necesitamos más adelante, introducimos una nueva función de numeración de $\mathbb{N}^2$:
+
 !!!def:# Función Par
    Definimos como $\langle x,y \rangle=2^x\cdot (2y+1) - 1$, la llamada **función par.**
+
+La función par numera $\mathbb{N}^2$ de otra forma que la función $J$ de Cantor de [Preliminares](../Preliminares/index.html). Como $\langle x,y\rangle+1=2^x(2y+1)$, el primer elemento, $x$, es el número de veces que $2$ divide a $\langle x,y\rangle+1$, y $2y+1$ es lo que queda al quitar esos doses. Todo número positivo se escribe de una única forma como una potencia de $2$ por un impar, y por eso es una biyección. Sus primeros valores:
+
+| $\langle x,y\rangle$ | $y=0$ | $y=1$ | $y=2$ | $y=3$ | $y=4$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| $x=0$ | $0$ | $2$ | $4$ | $6$ | $8$ |
+| $x=1$ | $1$ | $5$ | $9$ | $13$ | $17$ |
+| $x=2$ | $3$ | $11$ | $19$ | $27$ | $35$ |
+| $x=3$ | $7$ | $23$ | $39$ | $55$ | $71$ |
+
+La fila $x=0$ son los pares; la $x=1$, los números de la forma $4y+1$; la $x=2$, los de la forma $8y+3$… Cada número aparece en la tabla (infinita) exactamente una vez.
 
 !!!proposicion:#
    La función par verifica:
@@ -484,13 +570,15 @@ Damos a continuación otra serie de funciones que hacen uso de los resultados an
        $$l(z)=(\mu x)_{\leq z}((\exists y)_{\leq z}(z=\langle x,y \rangle))$$ 
        $$r(z)=(\mu y)_{\leq z}((\exists x)_{\leq z}(z=\langle x,y \rangle))$$  
        se tiene que:
-       *   (**a**) $l,r \in \mathcal{PR}$,
-       *   (**b**) $\langle l(z),r(z) \rangle=z$,
-       *   (**c**) $l(\langle x,y \rangle)=x$,
-       *   (**d**) $r(\langle x,y \rangle)=y$,
-       *   (**e**) $l(z),r(z)\leq z$.
+       1. $l,r \in \mathcal{PR}$,
+       2. $\langle l(z),r(z) \rangle=z$,
+       3. $l(\langle x,y \rangle)=x$,
+       4. $r(\langle x,y \rangle)=y$,
+       5. $l(z),r(z)\leq z$.
 
-!!!def:# Número de Gödel
+La función par es especialmente buena para codificar pares (y, en general, tuplas de longitud conocida) como números. Si queremos codificar secuencias de números (de longitud variable, o incluso de forma dinámica, con secuenicas que pueden añadir y quitar elementos), podemos acudir a otra idea:
+
+!!!def:# Número de Gödel ^[Gödel numeró así, con productos de potencias de primos, las fórmulas y las demostraciones de la aritmética, en su trabajo de 1931 sobre la incompletitud. En su numeración los exponentes eran siempre positivos; aquí pueden ser $0$, y eso tendrá una consecuencia que veremos al numerar programas.]
    Dada $(k_1,...,k_n)\in \mathbb{N}^n$, el **número de Gödel** de $(k_1,...,k_n)$ se define como:
    
    $$[k_1,...,k_n]={\displaystyle \prod_{i=1}^n} p_i^{k_i}$$
@@ -519,13 +607,14 @@ Por tanto a cada sucesión numérica finita se le asocia un número (que la codi
    * $([a_1,...,a_n])_i=\begin{cases} a_i & 1\leq i\leq n\\ 0 & \text{ en otro caso}\end{cases}$
    * Si $n\geq Lt(x)$, entonces $[(x)_1,...,(x)_n]=x$.
 
-La librería `Aritmetizacion.js` calcula con estos números. Crecen muy deprisa: un resultado que no cabe en un número de JavaScript sin perder precisión (más de $2^{53}$) sale como un `BigInt`, que se escribe con una `n` al final.
+La librería `Aritmetizacion.js` permite trabajar con estos números dentro de este curso. Crecen muy deprisa: un resultado que no cabe en un número de JavaScript sin perder precisión (más de $2^{53}$) sale como un `BigInt`, que se escribe con una `n` al final.
 
 ~~~~ JS live
 cargar("Aritmetizacion.js")
 console.log("⟨2, 1⟩ =", par(2, 1), "  l(231) =", l(231), "  r(231) =", r(231))
 console.log("[3, 1, 2, 0, 1] =", godel(3, 1, 2, 0, 1))
-console.log("20 codifica", sucesion(20), "  Lt(20) =", Lt(20), "  (6600)_3 =", componente(6600, 3))
+console.log("20 codifica", sucesion(20), "  Lt(20) =", Lt(20),
+            "  (6600)_3 =", componente(6600, 3))
 let biyectiva = true
 for (let z = 0; z < 10000; z++) if (par(l(z), r(z)) !== z) biyectiva = false
 console.log("⟨l(z), r(z)⟩ = z para z < 10000:", biyectiva)
@@ -562,6 +651,8 @@ console.log("la instrucción 231 es", instruccionDeNumero(231))
 for (let n = 0; n < 8; n++) console.log(n, "→", instruccionDeNumero(n))
 ~~~~
 
+![Figura [codigo-instruccion]: El número de una instrucción, por capas: primero se juntan el tipo y la variable, y luego la etiqueta.](./img/codigo_instruccion.svg width=75%)
+
 !!!note: Codificación (continuación)
    * Por último asignamos un número a cada programa $P$ de $\mathtt{GOTO}$. Si $P$ es $I_1,...,I_n$ entonces:
    $$\#(P)=[\#(I_1),...,\#(I_n)]-1$$
@@ -576,6 +667,8 @@ $$k=Lt(n_1+1)=Lt(n_2+1) \wedge \forall\ i\leq k\ (n_1+1)_i=(n_2+1)_i$$
 
 Luego $n_1+1=\prod_{i=1}^k p_i^{\#(I_i)}=\prod_{i=1}^{Lt(n_1+1)} p_i^{\#(I_i)}=\prod_{i=1}^{Lt(n_2+1)} p_i^{\#(I_i)}=n_2+1$, y así, $n_1=n_2$.
 
+Aquí se ve la razón de la única salvedad en la definición de programa del capítulo de [Programas y Funciones Computables](../Programas/index.html). La instrucción $Y\leftarrow Y$ sin etiqueta tiene número $\langle 0,\langle 0,0\rangle\rangle=0$, y un exponente $0$ al final de un número de Gödel no se ve: $[91,94,0]=2^{91}\cdot 3^{94}\cdot 5^0=[91,94]$. Si un programa pudiera acabar con esa instrucción, $P$ y $P$ seguido de $Y\leftarrow Y$ tendrían el mismo número; prohibiéndolo, cada número corresponde a un único programa y cada programa a un único número ^[Por eso `GOTO` no admite esa instrucción al final de un programa, y sí `[A] Y <- Y`, con etiqueta: es el programa de número $\langle 1,\langle 0,0\rangle\rangle=1$.].
+
 !!!ejemplo:# Codificación de un programa
    Sea $P$ el programa:
    ```none
@@ -584,7 +677,7 @@ Luego $n_1+1=\prod_{i=1}^k p_i^{\#(I_i)}=\prod_{i=1}^{Lt(n_1+1)} p_i^{\#(I_i)}=\
    ```
    Entonces el código asociado es: $\#(I_1)=91,\ \#(I_2)=94$, y por tanto: $$\#(P)=[91,94]-1=2^{91}\cdot 3^{94}-1$$
 
-Con la librería, `codigos(P)` da los números de las instrucciones de un programa (sin macros), `numero(P)` el del programa y `programaDeNumero(n)` el programa de cada número:
+Con la librería, la función `codigos(P)` da los números de las instrucciones de un programa (sin macros), `numero(P)` el del programa y `programaDeNumero(n)` el programa de cada número:
 
 ~~~~ JS live
 const Pej = goto`
@@ -601,7 +694,8 @@ Todo número es el de un programa, pero los de los programas pequeños son progr
 
 ~~~~ JS live
 const enUnaLinea = P => P.toString().split("\n").map(s => s.trim()).join(" · ")
-for (const n of [0, 1, 2, 3, 15, 1000]) console.log("programa", n + ":", enUnaLinea(programaDeNumero(n)))
+for (const n of [0, 1, 2, 3, 15, 1000])
+  console.log("programa", n + ":", enUnaLinea(programaDeNumero(n)))
 const suma = goto`
       Y <- X1
       Z <- X2
@@ -639,6 +733,8 @@ try { numero(expandir(suma)) } catch (e) { console.log(e.message) }
    ~~~~
 
 ## El Teorema de la Forma Normal
+
+Hasta ahora, cada programa $\mathtt{GOTO}$ determina su propia función parcial $\psi_P^{(n)}$. Cabe preguntarse si es posible disponer de un único programa que sirva para todos ellos: uno que reciba como dato el número/código $\#(P)$ de un programa $P$, junto con los argumentos $\vec{x}$, y reproduzca el comportamiento de $P$ sobre $\vec{x}$. El teorema de la forma normal responde afirmativamente: existe una función $\mathtt{GOTO}$-computable $U_n$ que, tomando el número del programa como último argumento, converge exactamente cuando lo hace $\psi_P^{(n)}$ y con el mismo valor. Dicho de otro modo, hay un programa universal para los programas $\mathtt{GOTO}$ de $n$ entradas... sería como una especie de *ordenador programable* para GOTO.
 
 !!!teorema:# de la Forma Normal
    Para cada $n > 0$ existe una función, $U_n:\mathbb{N}^{n+1} \dashrightarrow \mathbb{N}$, $\mathtt{GOTO}$-computable tal que para cada $\mathtt{GOTO}$-programa, $P$, si $\#(P)=m$ entonces:
@@ -708,6 +804,10 @@ try { numero(expandir(suma)) } catch (e) { console.log(e.message) }
     & GOTO\ C\\
    {[F]} & Y\leftarrow (S)_1
    \end{array}$$
+
+Sin los detalles de la codificación, el programa universal es un **intérprete**: guarda el programa que simula en $Z$, su estado en $S$ y la instrucción por la que va en $K$, y repite siempre lo mismo: leer la instrucción $K$, hacer lo que dice sobre $S$ y elegir la siguiente. Es lo que hace la librería `Goto.js` con los programas de este libro, con la diferencia de que $U_n$ está escrito en el propio $\mathtt{GOTO}$.
+
+![Figura [universal]: El bucle del programa universal $U_n$. Sumar $1$ a la variable de primo $P$ es multiplicar $S$ por $P$, y restarle $1$, dividir (si $P\mid S$; si no, la variable vale $0$).](./img/universal.svg width=85%)
 
 !!!teorema:# Función STEP
    Para cada $n > 0$ el predicado $STP^{(n)}(x_1,...,x_n,y,t)$ definido en $\mathbb{N}^{n+2}$ como:
@@ -780,16 +880,17 @@ try { numero(expandir(suma)) } catch (e) { console.log(e.message) }
 
    $$STP^{(n)}(x_1,...,x_n,y,t) \Leftrightarrow TERM(DESCINST(x_1,...,x_n,y,t),y)$$
 
-En la librería, `INIT`, `Suc`, `DESCINST`, `TERM` y `STP` calculan con los números, como en esta demostración, y `descripcion(x, P)` escribe la descripción instantánea $x=\langle i,\sigma\rangle$. Donde el texto pide el número $y$ de un programa se puede dar también el programa: se usan los números de sus instrucciones, sin calcular el del programa entero. La computación del programa del ejemplo de la codificación, con la entrada $2$:
+En la librería, las funciones `INIT`, `Suc`, `DESCINST`, `TERM` y `STP` trabajan directamente con los números que codifican estructuras, como en esta demostración, y la función `descripcion(x, P)` escribe la descripción instantánea $x=\langle i,\sigma\rangle$. Donde el texto pide el número $y$ de un programa se puede dar también el programa: se usan los números de sus instrucciones, sin calcular el del programa entero (que sería inmanejable). La computación del programa del ejemplo de la codificación, con la entrada $2$:
 
 ~~~~ JS live
 for (let t = 0; t <= 5; t++) {
   const x = DESCINST(2, Pej, t)
-  console.log("t =", t, "  DESCINST =", x, "=", descripcion(x, Pej), "  STP:", STP(2, Pej, t))
+  console.log("t =", t, "  DESCINST =", x, "=", descripcion(x, Pej),
+              "  STP:", STP(2, Pej, t))
 }
 ~~~~
 
-Es primitivo recursivo: siempre responde, aunque el programa no pare. Pero responde a otra pregunta («¿ha parado en $t$ pasos?»), no a «¿para?».
+Es primitivo recursivo: siempre responde, aunque el programa no pare. Pero no nos confundamos, este predicado responde a la pregunta («¿ha parado en $t$ pasos?»), no a «¿para?».
 
 !!!teorema:# de la Forma Normal (Kleene)
    Existe $G \in \mathcal{PR}$, y para cada $n\geq 1$ un predicado primitivo recursivo $T_n\subseteq \mathbb{N}^{n+2}$ tal que para cada función $f:\mathbb{N}^n \dashrightarrow \mathbb{N}$ $\mathtt{GOTO}$-computable existe $e\in \mathbb{N}$ verificando:
@@ -814,7 +915,8 @@ La forma normal, en acción: el programa $Y\leftarrow Y+1$ tiene número $3$ y c
 console.log("#(Y <- Y + 1) =", numero(goto`Y <- Y + 1`))
 let z = 0
 while (!T(5, 3, z)) z++
-console.log("μz T(5, 3, z) =", z, "= ⟨" + l(z) + ", " + r(z) + "⟩:  salida", G(z), "en", r(z), "paso")
+console.log("μz T(5, 3, z) =", z, "= ⟨" + l(z) + ", " + r(z) + "⟩:",
+            " salida", G(z), "en", r(z), "paso")
 ~~~~
 
 !!!corolario:#
@@ -851,10 +953,12 @@ const antesU = limiteDePasos(1000)
 for (const e of [0, 3, 8, 11, 15, 153055007]) {
   let v
   try { v = phi(e)(2) } catch (err) { v = "no para en 1000 pasos" }
-  console.log("φ_" + e + "(2) =", v, "   programa:", enUnaLinea(programaDeNumero(e)))
+  console.log("φ_" + e + "(2) =", v,
+              "   programa:", enUnaLinea(programaDeNumero(e)))
 }
 limiteDePasos(antesU)
-console.log("φ_#(P)(2) =", U(2, Pej), "   (el programa del ejemplo de la codificación)")
+console.log("φ_#(P)(2) =", U(2, Pej),
+            "   (el programa del ejemplo de la codificación)")
 ~~~~
 
 !!!note: Notación
@@ -882,7 +986,7 @@ console.log("φ_#(P)(2) =", U(2, Pej), "   (el programa del ejemplo de la codifi
 
    Lo que nos da un programa $U$, tal que la función buscada es $\psi_U^{(2)}$.
 
-!!!ejemplo:#ej-ackermann La función de Ackermann
+!!!ejemplo:#ej-ackermann La función de Ackermann ^[Ackermann publicó en 1928 una función recursiva que no es primitiva recursiva (Sudan había dado otro ejemplo en 1927); la de este ejemplo es una de sus variantes.]
    Definamos las siguientes funciones por recursión:
    
    $$\begin{cases} A_0(x)& =x+2\\
@@ -899,3 +1003,30 @@ console.log("φ_#(P)(2) =", U(2, Pej), "   (el programa del ejemplo de la codifi
    \end{cases}$$
    
    Entonces $A\in \mathcal{R}$ (ya que podemos probar que es $\mathtt{GOTO}$-computable), pero $A\notin \mathcal{PR}$.
+
+La razón de que $A$ no sea primitiva recursiva es su crecimiento: cada función primitiva recursiva crece, como mucho, como alguna de las $A_n$, y $A(x,x)$ acaba superándolas a todas. La función de dos argumentos no encaja en el esquema de la recursión primitiva porque su recursión es doble: para $A(n+1,y+1)$ hace falta $A(n+1,y)$ y, con ese valor como argumento, $A(n,\cdot)$. Con un programa no hay problema; en el código siguiente se cuentan las veces que se aplica $A_0$ y rindiéndonos al pasar de un millón:
+
+~~~~ JS live
+let pasosA = 0
+function ackermann(n, x) {            // A(n, x) = A_n(x)
+    if (n === 0) {
+        if (++pasosA > 1e6) throw new Error("demasiados pasos")
+        return x + 2                  // A_0(x) = x + 2
+    }
+    let v = 2                         // A_n(0) = 2
+    for (let i = 0; i < x; i++) v = ackermann(n - 1, v)   // A_{n-1}, x veces
+    return v
+}
+for (let n = 0; n <= 4; n++) {
+    const fila = []
+    for (let x = 0; x <= 4; x++) {
+        pasosA = 0
+        try { fila.push(ackermann(n, x)) } catch (e) { fila.push("—") }
+    }
+    console.log(`A_${n}:`, fila.join("\t"))
+}
+~~~~
+
+Las tres primeras filas son $A_0(x)=x+2$, $A_1(x)=2x+2$ y $A_2(x)=2^{x+2}-2$; en la cuarta, $A_3(3)=A_2(65534)=2^{65536}-2$ tiene ya $19\,729$ cifras, y $A_4(2)=A_3(65534)$ no se podría escribir ni usando cada átomo del universo para una cifra.
+
+Al acabar este capítulo tenemos una lista de todas las funciones computables, $\varphi_0,\varphi_1,\varphi_2,\dots$, y una función universal, $U$, que las calcula todas. Es exactamente la situación del argumento diagonal de [Preliminares](../Preliminares/index.html), y en el capítulo de [Conjuntos Recursivamente Enumerables](../Conjuntos_RE/index.html) la usaremos para demostrar que ningún programa puede decidir si otro programa para. Antes, en el de [Máquinas de Turing](../Maquinas_de_Turing/index.html), veremos un tercer modelo de cálculo, el de Turing, y que tampoco calcula ni más ni menos.

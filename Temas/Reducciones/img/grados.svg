@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="340" viewBox="0 0 640 340">
+  <defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d3a5f"/></marker></defs>
+  <line x1="301.2" y1="271.0" x2="187.28" y2="206.0" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <line x1="358.8" y1="271.0" x2="472.72" y2="206.0" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <line x1="198.8" y1="146.0" x2="312.72" y2="81.0" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <line x1="461.2" y1="146.0" x2="347.28" y2="81.0" stroke="#1d3a5f" stroke-width="1.6" marker-end="url(#punta)"/>
+  <rect x="390.0" y="148.0" width="200" height="54" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="490" y="173" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f">ℕ − <tspan font-style="italic">K</tspan></text>
+  <text x="490" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">complementario de un r.e. completo</text>
+  <rect x="45.0" y="148.0" width="250" height="54" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="170" y="173" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">K</tspan>, <tspan font-style="italic">H</tspan>, {<tspan font-style="italic">e</tspan>: dom φ<tspan font-style="italic"><tspan font-size="11" dy="4">e</tspan></tspan><tspan dy="-4"> ≠ ∅}</tspan></text>
+  <text x="170" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">r.e. completos</text>
+  <rect x="215.0" y="23.0" width="230" height="54" rx="8" fill="white" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="330" y="48" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f"><tspan font-style="italic">TOT</tspan>,  ℕ − <tspan font-style="italic">TOT</tspan></text>
+  <text x="330" y="67" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">ni r.e. ni de complementario r.e.</text>
+  <rect x="180.0" y="273.0" width="300" height="54" rx="8" fill="#e8eef5" stroke="#1d3a5f" stroke-width="1.6"/>
+  <text x="330" y="298" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d3a5f">recursivos</text>
+  <text x="330" y="317" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">los pares, los primos, <tspan font-style="italic">STP</tspan>…</text>
+  <line x1="300" y1="175" x2="385" y2="175" stroke="#555" stroke-width="1.2" stroke-dasharray="4,4"/>
+  <text x="342" y="196" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">ni una ni otra</text>
+  <text x="342" y="210" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">reducción</text>
+  <text x="630" y="300" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="13" fill="#555">A → B:  A ≤ B</text>
+  <text x="630" y="316" text-anchor="end" font-family="Georgia, 'Times New Roman', serif" font-size="12" fill="#555">(más arriba, más difícil)</text>
+</svg>
