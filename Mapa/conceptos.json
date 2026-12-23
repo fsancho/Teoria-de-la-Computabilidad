@@ -680,7 +680,14 @@
     "seccion": "Cardinalidad",
     "ancla": "cardinalidad"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "funciones_recursivas",
+     "seccion": "Números de Gödel",
+     "ancla": "n%C3%BAmeros_de_g%C3%B6del",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -691,6 +698,61 @@
      "fuerza": "necesario",
      "id": "preliminares.producto_cartesiano",
      "por_que": "numera los pares de ℕ²"
+    }
+   ]
+  },
+  {
+   "id": "preliminares.argumento_diagonal",
+   "nombre": "Argumento diagonal",
+   "tipo": "tecnica",
+   "unidad": "preliminares",
+   "descripcion": "Dada una lista infinita, se construye algo que difiere del elemento n-ésimo en el lugar n, y que por eso no puede estar en ella. Con D = {n : n ∉ f(n)}, Cantor probó que ninguna f: ℕ → 𝒫(ℕ) es sobreyectiva, así que 𝒫(ℕ) no es numerable. Con los algoritmos numerados, D(n) = An(n) + 1 muestra que no se puede exigir a la vez que todos paren siempre y que se puedan enumerar efectivamente.",
+   "alias": [
+    "diagonalización",
+    "teorema de Cantor",
+    "𝒫(ℕ) no es numerable"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "preliminares",
+    "seccion": "Cardinalidad",
+    "ancla": "cardinalidad"
+   },
+   "aparece_en": [
+    {
+     "unidad": "preliminares",
+     "seccion": "Primer intento",
+     "ancla": "el_concepto_intuitivo_de_algoritmo/primer_intento",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "El Problema de la Parada",
+     "ancla": "los_programas_son_datos/el_problema_de_la_parada",
+     "rol": "usa"
+    },
+    {
+     "unidad": "listas",
+     "seccion": "La Autorreferencia",
+     "ancla": "la_autorreferencia",
+     "rol": "usa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "preliminares.conjunto_numerable",
+     "por_que": "se aplica a una numeración: demuestra que un conjunto no es numerable"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "preliminares.conjunto_partes",
+     "por_que": "el primer ejemplo es que 𝒫(ℕ) no es numerable"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "preliminares.reduccion_absurdo",
+     "por_que": "concluye con una contradicción"
     }
    ]
   },
@@ -723,53 +785,6 @@
      "fuerza": "recomendable",
      "id": "preliminares.cadena",
      "por_que": "un algoritmo se escribe como una cadena de un alfabeto finito, y algunos trabajan con cadenas"
-    }
-   ]
-  },
-  {
-   "id": "preliminares.argumento_diagonal",
-   "nombre": "Argumento diagonal",
-   "tipo": "tecnica",
-   "unidad": "preliminares",
-   "descripcion": "Numerados de forma efectiva los algoritmos, A0, A1, …, el algoritmo D(n) = An(n) + 1 no puede estar en la lista (D = Ae daría D(e) = D(e) + 1). Muestra que no se puede exigir a la vez que todo algoritmo pare siempre y que los algoritmos se puedan enumerar efectivamente.",
-   "alias": [
-    "diagonalización"
-   ],
-   "codigo": [],
-   "definido_en": {
-    "unidad": "preliminares",
-    "seccion": "Primer intento",
-    "ancla": "el_concepto_intuitivo_de_algoritmo/primer_intento"
-   },
-   "aparece_en": [
-    {
-     "unidad": "listas",
-     "seccion": "El Problema de la Parada",
-     "ancla": "los_programas_son_datos/el_problema_de_la_parada",
-     "rol": "usa"
-    },
-    {
-     "unidad": "listas",
-     "seccion": "La Autorreferencia",
-     "ancla": "la_autorreferencia",
-     "rol": "usa"
-    }
-   ],
-   "requisitos": [
-    {
-     "fuerza": "necesario",
-     "id": "preliminares.algoritmo",
-     "por_que": "se aplica a la enumeración de los algoritmos"
-    },
-    {
-     "fuerza": "necesario",
-     "id": "preliminares.reduccion_absurdo",
-     "por_que": "concluye con una contradicción"
-    },
-    {
-     "fuerza": "recomendable",
-     "id": "preliminares.conjunto_numerable",
-     "por_que": "la enumeración de los algoritmos es una numeración de un conjunto infinito"
     }
    ]
   },
@@ -1930,6 +1945,12 @@
      "seccion": "Conjuntos Recursivamente Enumerables",
      "ancla": "conjuntos_recursivamente_enumerables",
      "rol": "usa"
+    },
+    {
+     "unidad": "conjuntos_re",
+     "seccion": "El Problema de la Parada",
+     "ancla": "el_problema_de_la_parada",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -2777,6 +2798,12 @@
    },
    "aparece_en": [
     {
+     "unidad": "conjuntos_re",
+     "seccion": "El Teorema de Rice",
+     "ancla": "el_teorema_de_rice",
+     "rol": "usa"
+    },
+    {
      "unidad": "listas",
      "seccion": "El Teorema de Recursión",
      "ancla": "parametrizaci%C3%B3n_y_recursi%C3%B3n/el_teorema_de_recursi%C3%B3n",
@@ -3324,7 +3351,14 @@
     "seccion": "Ecuaciones Diofánticas",
     "ancla": "problemas_indecidibles_fuera_de_la_computaci%C3%B3n/ecuaciones_diof%C3%A1nticas"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "introduccion",
+     "seccion": "Introducción",
+     "ancla": null,
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",
@@ -3392,7 +3426,14 @@
     "seccion": "La Incompletitud",
     "ancla": "la_incompletitud"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "introduccion",
+     "seccion": "Introducción",
+     "ancla": null,
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": [
     {
      "fuerza": "necesario",

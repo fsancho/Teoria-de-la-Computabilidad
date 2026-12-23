@@ -308,11 +308,11 @@
   "texto": "En una primera aproximación, un algoritmo $A$ es una sucesión finita de instrucciones $I_1,\\dots,I_n$ que, para cada dato de entrada $x$, proporciona al cabo de un número finito de pasos un resultado, $A(x)$. Debe dar ese resultado mediante un procedimiento totalmente mecánico, que pueda llevar a cabo un ordenador; debe poder representarse como una cadena finita de caracteres en un alfabeto finito; y cada instrucción debe especificar con precisión una operación efectiva, realizable en tiempo y con recursos finitos. Ejemplos son la división euclídea, comprobar si un número es primo o el orden alfabético de dos palabras."
  },
  "preliminares.argumento_diagonal": {
-  "fecha": "2026-12-23 01:28",
-  "huella": "61288464d9a9",
-  "modelo": "claude-opus-5-5",
+  "fecha": "2026-12-23 22:24",
+  "huella": "f1bf0c87450f",
+  "modelo": "claude-opus-5-6",
   "revisado": true,
-  "texto": "Como los algoritmos se escriben como cadenas de un alfabeto finito, pueden numerarse de forma efectiva, $A_0,A_1,\\dots,A_n,\\dots$. Con esa numeración se define el algoritmo $D$ que, con entrada $n$, halla $A_n$, calcula $A_n(n)$ y devuelve $A_n(n)+1$. Si $D$ fuera $A_e$, se tendría $D(e)=A_e(e)$ y también $D(e)=A_e(e)+1$: una contradicción. La conclusión es que no se puede exigir a la vez que un algoritmo pare siempre sobre cualquier entrada y que los algoritmos se describan como cadenas de un alfabeto finito, así que hay que admitir algoritmos que no dan resultado para ciertas entradas."
+  "texto": "Dada una aplicación cualquiera $f:\\mathbb{N}\\to\\mathcal{P}(\\mathbb{N})$, el conjunto $D=\\{n\\in\\mathbb{N}: n\\notin f(n)\\}$ se diferencia de cada $f(n)$ precisamente en el número $n$. Si $f$ fuera sobreyectiva, existiría $e$ con $f(e)=D$, y entonces $e\\in D$ llevaría a $e\\notin D$, y $e\\notin D$ a $e\\in D$: una contradicción. Por tanto, $D$ no está en el rango de $f$, y $\\mathcal{P}(\\mathbb{N})$ no es numerable. Si se escribe cada $f(n)$ como una fila de ceros y unos, con un $1$ en la columna $m$ cuando $m\\in f(n)$, el conjunto $D$ se obtiene cambiando la diagonal: difiere de la fila $n$ al menos en la columna $n$, así que no es ninguna de las filas. De ahí el nombre de *argumento diagonal*."
  },
  "preliminares.cadena": {
   "fecha": "2026-12-23 01:28",
