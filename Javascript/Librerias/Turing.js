@@ -8,7 +8,7 @@
  *     `
  *     masUno(3)                                   // 4: el número de 1 que quedan en la cinta
  *     traza(masUno, 3)                            // la computación, configuración a configuración
- *     mostrar(maquinaDe(goto`Y <- X + 1`))       // la máquina que hace lo mismo que un programa de GOTO
+ *     mostrar(maquinaDe(goto`Y <- X1 + X2`))     // la máquina que hace lo mismo que un programa de GOTO
  *
  * UNA MÁQUINA es una lista de QUÍNTUPLAS, una por línea: «q s s' M q'», que se lee «en el estado q, si se lee s,
  * escribir s', moverse a la izquierda (M = L) o a la derecha (M = R) y pasar al estado q'». Los estados son palabras

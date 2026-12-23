@@ -1,0 +1,1170 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script>markdeepPlusOptions = {reiniciar: 2, nombres: {ejercicio: 'Ej.'}, formales: ['ejercicio']};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Ejercicios Propuestos
+
+!!!note: Sobre los Ejercicios Propuestos
+    Hay ejercicios de cada capítulo del libro, de dos clases:
+
+    *   **Teóricos**: demostraciones, cálculos a mano, clasificaciones. Algunos llevan una pista; ninguno, la solución. Muchos se resuelven con las mismas ideas que las demostraciones del capítulo, y escribirlos con cuidado es la mejor forma de comprobar que se han entendido.
+    *   **Prácticos**: se resuelven escribiendo, en la propia página, programas de $\mathtt{GOTO}$ o de $\mathtt{GOTO}$-L, funciones recursivas o máquinas de Turing con las librerías del libro (como en [Empieza aquí](../../Julia/empieza.html)). En los que tienen una respuesta que se puede comprobar, escribe tu solución en el bloque y pulsa **✓ Comprobar**: la página la pasa por unas pruebas y te dice cuáles fallan. Si te atascas, **💡 Ver una solución** (puede haber otras). Otros bloques son para explorar: ejecútalos y cámbialos.
+
+    Los bloques de una sección práctica empiezan por uno que carga la librería y define lo que usan los demás: ejecútalo el primero. Un ejercicio teórico y uno práctico tratan a veces del mismo objeto: el práctico sirve entonces para comprobar a máquina lo que el teórico pide hacer a mano.
+
+## Preliminares
+
+Ejercicios del capítulo de [Preliminares](../../Temas/Preliminares/index.html): funciones parciales, inducción y cardinalidad.
+
+### Ejercicios teóricos
+
+!!!ejercicio:# Composición de funciones parciales
+   Sean $f:A\dashrightarrow B$ y $g:B\dashrightarrow C$ dos funciones parciales, y sea $(g\circ f)(x)\simeq g(f(x))$, que está definida si $f(x)\downarrow$ y $g(f(x))\downarrow$.
+
+   1.  Prueba que $dom(g\circ f)=\{x\in dom(f):\ f(x)\in dom(g)\}\subseteq dom(f)$.
+   2.  Da un ejemplo en el que $g\circ f$ sea total pero $g$ no lo sea.
+   3.  ¿Puede ser $g\circ f$ total sin que lo sea $f$?
+
+!!!ejercicio:# Inyectivas y sobreyectivas
+   Sean $f:A\to B$ y $g:B\to C$ aplicaciones.
+
+   1.  Prueba que si $f$ y $g$ son inyectivas, $g\circ f$ también lo es; y lo mismo con sobreyectivas.
+   2.  Prueba que si $g\circ f$ es inyectiva, entonces $f$ es inyectiva, y da un ejemplo en el que $g$ no lo sea.
+   3.  Prueba que si $g\circ f$ es sobreyectiva, entonces $g$ es sobreyectiva, y da un ejemplo en el que $f$ no lo sea.
+
+!!!ejercicio:# La relación $\simeq$
+   Prueba que, para las funciones parciales de $A$ en $B$, la relación «$f(x)\simeq g(x)$ para todo $x\in A$» es una relación de equivalencia, y que se cumple si y solo si $dom(f)=dom(g)$ y $f(x)=g(x)$ para todo $x\in dom(f)$.
+
+!!!ejercicio:# Inducción débil
+   Prueba por inducción:
+
+   1.  $\sum_{i=0}^{n}2^i=2^{n+1}-1$, para todo $n\in\mathbb{N}$.
+   2.  $1+3+5+\dots+(2n-1)=n^2$, para todo $n\geq 1$.
+   3.  $n!\geq 2^{n-1}$, para todo $n\geq 1$.
+   4.  $2^n > n$, para todo $n\in\mathbb{N}$.
+
+!!!ejercicio:# Inducción fuerte: la escritura en base 2
+   Prueba, con el principio de inducción fuerte, que todo $n\geq 1$ es una suma de potencias de $2$ distintas. Prueba después que esa forma de escribirlo es única (salvo el orden de los sumandos).
+
+   *Pista*: si $2^k\leq n < 2^{k+1}$, entonces $n-2^k < 2^k$.
+
+!!!ejercicio:# Las sucesiones decrecientes de naturales son finitas
+   Usa el principio del menor elemento para probar que no existe ninguna sucesión infinita estrictamente decreciente de números naturales, $a_0 > a_1 > a_2 > \cdots$. Es la herramienta habitual para probar que un algoritmo acaba: se busca una cantidad natural que disminuya en cada vuelta.
+
+!!!ejercicio:#ej-numerables Conjuntos numerables
+   Prueba que son numerables (da en cada caso una biyección con $\mathbb{N}$, o una inyección en $\mathbb{N}$ y la razón de que basta):
+
+   1.  $\mathbb{Z}$.
+   2.  $\mathbb{N}^3$, con $J_3(x,y,z)=J(x,J(y,z))$, donde $J$ es la función de Cantor.
+   3.  El conjunto de los subconjuntos **finitos** de $\mathbb{N}$, con $A\mapsto\sum_{a\in A}2^a$.
+   4.  El conjunto $\Sigma^*$ de las cadenas sobre un alfabeto finito $\Sigma$ (*pista*: ordénalas primero por su longitud).
+   5.  El conjunto de las sucesiones finitas de números naturales.
+
+!!!ejercicio:# El argumento diagonal
+   1.  Prueba que el conjunto de las funciones $f:\mathbb{N}\to\{0,1\}$ no es numerable. *Pista*: si $f_0,f_1,f_2,\dots$ fuera una lista de todas, mira $d(n)=1-f_n(n)$.
+   2.  Generaliza el teorema de Cantor: para cualquier conjunto $A$, no existe ninguna aplicación sobreyectiva $h:A\to\mathcal{P}(A)$. *Pista*: $D=\{a\in A:\ a\notin h(a)\}$.
+   3.  Prueba que el conjunto de las funciones $f:\mathbb{N}\to\mathbb{N}$ que valen $0$ a partir de un punto es numerable, aunque el de todas las funciones $f:\mathbb{N}\to\mathbb{N}$ no lo es.
+
+!!!ejercicio:# Hay funciones que no se pueden calcular
+   Supongamos que todo algoritmo se puede escribir como un texto finito sobre un alfabeto finito (lo que, para los programas de $\mathtt{GOTO}$, veremos en el capítulo de [Programas](../../Temas/Programas/index.html)). Usa los dos ejercicios anteriores para probar que hay funciones $f:\mathbb{N}\to\{0,1\}$ que ningún algoritmo calcula. ¿Da la demostración algún ejemplo de una de ellas?
+
+### Ejercicios prácticos
+
+Estos ejercicios no usan ninguna librería: son JavaScript corriente. Las funciones de Cantor del capítulo, para los ejercicios:
+
+~~~~ JS live
+// La función J de Cantor y su inversa (las del capítulo de Preliminares)
+const J = (x, y) => (x + y) * (x + y + 1) / 2 + x
+function Jinversa(n) {
+  let s = 0                          // la diagonal x + y = s en la que cae n
+  while ((s + 1) * (s + 2) / 2 <= n) s++
+  const x = n - s * (s + 1) / 2      // la posición dentro de la diagonal
+  return [x, s - x]
+}
+const J3 = (x, y, z) => J(x, J(y, z))
+console.log("J(3, 4) =", J(3, 4), "  J3(1, 2, 3) =", J3(1, 2, 3))
+~~~~
+
+!!!ejercicio:# La inversa de $J_3$
+   Escribe `J3inversa(n)`, que dé la terna $[x,y,z]$ con $J_3(x,y,z)=n$. Usa `Jinversa`.
+
+   ~~~~ JS live ejercicio
+   function J3inversa(n) {
+     return [0, 0, 0]                 // cambia esto
+   }
+   J3inversa(J3(1, 2, 3))
+   ~~~~
+
+   ~~~~ JS pruebas
+   J3inversa(0).join() === "0,0,0"                 // n = 0
+   J3inversa(J3(1, 2, 3)).join() === "1,2,3"
+   J3inversa(J3(7, 0, 5)).join() === "7,0,5"
+   [10, 50, 1000].every(n => J3(...J3inversa(n)) === n)   // ida y vuelta
+   ~~~~
+
+   ~~~~ JS solucion
+   function J3inversa(n) {
+     const [x, m] = Jinversa(n)
+     const [y, z] = Jinversa(m)
+     return [x, y, z]
+   }
+   ~~~~
+
+!!!ejercicio:# Los subconjuntos finitos, numerados
+   Escribe `codigoConjunto(A)`, que dé el número $\sum_{a\in A}2^a$ de un conjunto finito $A$ (un array de naturales distintos), y `conjuntoDeCodigo(n)`, que dé el conjunto de número $n$, ordenado de menor a mayor. Son las dos direcciones de la biyección del tercer apartado del [[#ej-numerables]].
+
+   ~~~~ JS live ejercicio
+   function codigoConjunto(A) {
+     return 0                         // cambia esto
+   }
+   function conjuntoDeCodigo(n) {
+     return []                        // y esto
+   }
+   conjuntoDeCodigo(13)
+   ~~~~
+
+   ~~~~ JS pruebas
+   codigoConjunto([]) === 0                        // el vacío
+   codigoConjunto([0, 2, 3]) === 13
+   codigoConjunto([3, 0, 2]) === 13               // el orden no importa
+   conjuntoDeCodigo(13).join() === "0,2,3"
+   conjuntoDeCodigo(0).length === 0
+   [0, 1, 6, 255, 1024].every(n => codigoConjunto(conjuntoDeCodigo(n)) === n)
+   ~~~~
+
+   ~~~~ JS solucion
+   function codigoConjunto(A) {
+     return A.reduce((s, a) => s + 2 ** a, 0)
+   }
+   function conjuntoDeCodigo(n) {
+     const A = []
+     for (let a = 0; n > 0; a++, n = Math.floor(n / 2)) {
+       if (n % 2 === 1) A.push(a)
+     }
+     return A
+   }
+   ~~~~
+
+!!!ejercicio:# Una función que nadie sabe si es total
+   Si $n$ es par, se divide entre $2$; si es impar, se cambia por $3n+1$; y se repite hasta llegar a $1$. Escribe `pasosCollatz(n)`, el número de pasos que hacen falta (para $n\geq 1$; $0$ con $n=1$).
+
+   La función está bien definida como función **parcial**: si para algún $n$ nunca se llega a $1$, `pasosCollatz(n)` no está definida (y el programa no para). Que se llegue siempre es la conjetura de Collatz, abierta desde 1937: se ha comprobado para muchísimos $n$, pero nadie sabe si `pasosCollatz` es total.
+
+   ~~~~ JS live ejercicio
+   function pasosCollatz(n) {
+     return 0                         // cambia esto
+   }
+   pasosCollatz(6)
+   ~~~~
+
+   ~~~~ JS pruebas
+   pasosCollatz(1) === 0
+   pasosCollatz(6) === 8                           // 6 3 10 5 16 8 4 2 1
+   pasosCollatz(27) === 111
+   pasosCollatz(1024) === 10
+   ~~~~
+
+   ~~~~ JS solucion
+   function pasosCollatz(n) {
+     let pasos = 0
+     while (n !== 1) {
+       n = n % 2 === 0 ? n / 2 : 3 * n + 1
+       pasos++
+     }
+     return pasos
+   }
+   ~~~~
+
+!!!ejercicio:# El argumento diagonal, a máquina
+   Una tabla es un array de filas de ceros y unos, con al menos tantas columnas como filas. Escribe `diagonal(tabla)`, que dé una fila (de la longitud del número de filas) distinta de todas las de la tabla. Es el argumento del ejercicio teórico, en pequeño.
+
+   ~~~~ JS live ejercicio
+   function diagonal(tabla) {
+     return tabla.map(fila => 0)      // cambia esto
+   }
+   diagonal([[0, 1, 1], [1, 1, 0], [0, 0, 0]])
+   ~~~~
+
+   ~~~~ JS pruebas
+   diagonal([[0, 1, 1], [1, 1, 0], [0, 0, 0]]).join() === "1,0,1"
+   diagonal([[1]]).join() === "0"
+   diagonal([[0, 0], [0, 0]]).every(b => b === 0 || b === 1)   // de ceros y unos
+   [[[0, 1, 1, 0], [1, 1, 0, 0], [0, 0, 0, 1], [1, 0, 1, 1]]].every(t => t.every((f, i) => diagonal(t)[i] !== f[i]))
+   ~~~~
+
+   ~~~~ JS solucion
+   function diagonal(tabla) {
+     return tabla.map((fila, i) => 1 - fila[i])
+   }
+   ~~~~
+
+## Programas y Funciones Computables
+
+Ejercicios del capítulo de [Programas y Funciones Computables](../../Temas/Programas/index.html): el lenguaje $\mathtt{GOTO}$, sus computaciones y sus macros.
+
+### Ejercicios teóricos
+
+!!!ejercicio:# ¿Qué calcula?
+   Di qué función $\psi_P^{(1)}$ calcula este programa, y demuéstralo:
+   ```none
+       Y <- Y + 1
+   [A] X <- X - 1
+       Y <- Y + 1
+       IF X != 0 GOTO A
+   ```
+   Escribe su computación con $X=2$, descripción instantánea a descripción instantánea.
+
+!!!ejercicio:# Con una, dos y tres entradas
+   Sea $P$ el programa
+   ```none
+       IF X1 != 0 GOTO A
+   [B] IF X2 != 0 GOTO B
+       Y <- Y + 1
+   [A] Y <- Y + 1
+   ```
+   Calcula $\psi_P^{(1)}$, $\psi_P^{(2)}$ y $\psi_P^{(3)}$. ¿Cuáles son totales?
+
+!!!ejercicio:# Infinitos programas para cada función
+   Prueba que cada función $\mathtt{GOTO}$-computable la calculan infinitos programas distintos.
+
+!!!ejercicio:#ej-sin-saltos Programas sin saltos
+   1.  Prueba que un programa sin instrucciones $IF$ calcula, para cada $n$, una función $\psi_P^{(n)}$ total y **constante**.
+   2.  Prueba que un programa en el que todos los saltos van hacia delante (la etiqueta a la que salta cada $IF$ solo aparece en instrucciones posteriores) para siempre, con cualquier entrada. ¿Cuántos pasos da, como mucho?
+
+!!!ejercicio:# Hay funciones que no son $\mathtt{GOTO}$-computables
+   Prueba que el conjunto de los programas de $\mathtt{GOTO}$ es numerable (cada programa es una sucesión finita de instrucciones, y cada instrucción, una etiqueta opcional, una variable y una de cuatro formas). Deduce que el conjunto de las funciones $\mathtt{GOTO}$-computables de una variable es numerable, y que hay funciones $f:\mathbb{N}\to\{0,1\}$ que no son $\mathtt{GOTO}$-computables. En el capítulo de [Funciones Recursivas](../../Temas/Funciones_Recursivas/index.html) se dará una numeración concreta de los programas.
+
+!!!ejercicio:# Variables y etiquetas nuevas en las macros
+   Al expandir una macro, sus variables locales se cambian por variables $Z$ que el programa no use, y sus etiquetas, por etiquetas nuevas. Escribe un programa que use la macro $Y\leftarrow X_1+X_2$ y en el que la expansión daría un resultado equivocado si la macro conservara sus variables $Z$. Haz lo mismo con una etiqueta.
+
+!!!ejercicio:# Composición
+   Sean $f,g_1,g_2:\mathbb{N}^n\to\mathbb{N}$ funciones $\mathtt{GOTO}$-computables, y $h(\vec{x})=f(g_1(\vec{x}),g_2(\vec{x}))$, con $f$ de dos variables. Escribe, con macros, un programa que calcule $h$, y prueba que $h(\vec{x})\uparrow$ si $g_1(\vec{x})\uparrow$, aunque $f$ no use su primer argumento.
+
+### Ejercicios prácticos
+
+La librería de $\mathtt{GOTO}$, y una función para las pruebas de los programas que no paran:
+
+~~~~ JS live
+// noPara(P, x1, …): true si P no para con esas entradas en 100 000 pasos
+function noPara(P, ...xs) {
+  const antes = limiteDePasos(100000)
+  try { P(...xs); return false } catch (e) { return true }
+  finally { limiteDePasos(antes) }
+}
+cargar("Goto.js")
+~~~~
+
+!!!ejercicio:# El máximo
+   Escribe un programa, `maximo`, que calcule $\max(x_1,x_2)$. Puedes usar las macros del capítulo.
+
+   ~~~~ JS live ejercicio
+   const maximo = goto`
+       Y <- X1                # cambia el programa
+   `
+   maximo(3, 7)
+   ~~~~
+
+   ~~~~ JS pruebas
+   maximo(3, 7) === 7
+   maximo(7, 3) === 7
+   maximo(5, 5) === 5
+   maximo(0, 0) === 0
+   ~~~~
+
+   ~~~~ JS solucion
+   const maximo = goto`
+       Z1 <- X1
+       Z2 <- X2
+   [A] IF Z1 = 0 GOTO B       # se restan a la vez hasta que uno llega a 0
+       IF Z2 = 0 GOTO C
+       Z1 <- Z1 - 1
+       Z2 <- Z2 - 1
+       Y <- Y + 1
+       GOTO A
+   [B] Y <- Y + Z2            # lo que le quede al otro
+       GOTO E
+   [C] Y <- Y + Z1
+   `
+   ~~~~
+
+!!!ejercicio:# El predicado $x_1=x_2$
+   Escribe un programa, `igualdad`, que calcule el predicado $x_1=x_2$: $1$ si son iguales y $0$ si no. Una vez escrito, se puede usar como macro en otros programas, `IF igualdad(V, W) GOTO L`.
+
+   ~~~~ JS live ejercicio
+   const igualdad = goto`
+       Y <- Y + 1             # cambia el programa
+   `
+   igualdad(3, 3)
+   ~~~~
+
+   ~~~~ JS pruebas
+   igualdad(3, 3) === 1
+   igualdad(0, 0) === 1
+   igualdad(3, 4) === 0
+   igualdad(4, 3) === 0
+   ~~~~
+
+   ~~~~ JS solucion
+   const igualdad = goto`
+       Z1 <- X1
+       Z2 <- X2
+   [A] IF Z1 = 0 GOTO B
+       IF Z2 = 0 GOTO E       # X2 era menor: Y = 0
+       Z1 <- Z1 - 1
+       Z2 <- Z2 - 1
+       GOTO A
+   [B] IF Z2 != 0 GOTO E      # X1 era menor
+       Y <- Y + 1
+   `
+   ~~~~
+
+!!!ejercicio:# Una función parcial: la mitad
+   Escribe un programa, `mitad`, que calcule la función parcial $f(x)=x/2$ si $x$ es par, y $f(x)\uparrow$ si $x$ es impar.
+
+   ~~~~ JS live ejercicio
+   const mitad = goto`
+       Y <- X                 # cambia el programa
+   `
+   mitad(6)
+   ~~~~
+
+   ~~~~ JS pruebas
+   mitad(6) === 3
+   mitad(0) === 0
+   noPara(mitad, 5)                                // impar: no para
+   !noPara(mitad, 10)
+   ~~~~
+
+   ~~~~ JS solucion
+   const mitad = goto`
+   [A] IF X = 0 GOTO E
+       X <- X - 1
+       IF X = 0 GOTO C         # era impar
+       X <- X - 1
+       Y <- Y + 1
+       GOTO A
+   [C] GOTO C                  # un bucle sin fin
+   `
+   ~~~~
+
+!!!ejercicio:# La potencia
+   Escribe un programa, `potencia`, que calcule $x_1^{x_2}$ (con $0^0=1$), usando la macro del producto, `V <- A * B`.
+
+   ~~~~ JS live ejercicio
+   const potencia = goto`
+       Y <- Y + 1             # cambia el programa
+   `
+   potencia(2, 10)
+   ~~~~
+
+   ~~~~ JS pruebas
+   potencia(2, 10) === 1024
+   potencia(3, 4) === 81
+   potencia(5, 0) === 1
+   potencia(0, 0) === 1                            // 0^0 = 1
+   potencia(0, 3) === 0
+   ~~~~
+
+   ~~~~ JS solucion
+   const potencia = goto`
+       Y <- Y + 1
+       Z <- X2
+   [A] IF Z = 0 GOTO E
+       Y <- Y * X1
+       Z <- Z - 1
+       GOTO A
+   `
+   ~~~~
+
+Para el primer ejercicio teórico: el programa, su computación con $X=2$ y lo que calcula con las primeras entradas. Compáralo con lo que hayas escrito a mano, y cambia la entrada:
+
+~~~~ JS live
+const queCalcula = goto`
+    Y <- Y + 1
+[A] X <- X - 1
+    Y <- Y + 1
+    IF X != 0 GOTO A
+`
+traza(queCalcula, 2)
+console.log([0, 1, 2, 3, 4, 5].map(x => `ψ(${x}) = ${queCalcula(x)}`).join("   "))
+~~~~
+
+Y el precio de las macros: cuántas instrucciones tiene tu `potencia` (resuelve antes el ejercicio) una vez expandida, y cuántos pasos da (cambia las entradas):
+
+~~~~ JS live
+console.log("instrucciones:", longitud(potencia), "con macros,",
+            longitud(expandir(potencia)), "expandido")
+for (const [x, y] of [[2, 3], [2, 6], [3, 4]]) {
+  const pasos = computacion(potencia, x, y).length - 1
+  console.log(`${x}^${y} = ${potencia(x, y)}, en ${pasos} pasos`)
+}
+~~~~
+
+## Funciones Recursivas
+
+Ejercicios del capítulo de [Funciones Recursivas](../../Temas/Funciones_Recursivas/index.html): funciones primitivas recursivas, números de Gödel y aritmetización.
+
+### Ejercicios teóricos
+
+!!!ejercicio:# Más funciones primitivas recursivas
+   Prueba que son primitivas recursivas, escribiendo su definición por composición y recursión primitiva a partir de funciones que ya sepas que lo son (o con los lemas del capítulo):
+
+   1.  $x^y$ (con $0^0=1$) y $x!$.
+   2.  $\max(x,y)$ y $\min(x,y)$.
+   3.  $\sum_{i=0}^{x}i$.
+   4.  Los predicados «$x$ es una potencia de $2$» y «$x$ es un cuadrado perfecto». *Pista*: cuantificación acotada.
+   5.  El número de divisores de $x$.
+
+!!!ejercicio:# Cambiar el orden de los argumentos
+   Sea $f(x,y)$ primitiva recursiva. Prueba que también lo son $g(x,y)=f(y,x)$, $h(x)=f(x,x)$ y $k(x,y,z)=f(x,z)$, escribiéndolas con ${\bf C}$ y proyecciones.
+
+!!!ejercicio:# Cambios finitos
+   1.  Prueba que si $f$ es primitiva recursiva y $g$ coincide con $f$ salvo en un número finito de puntos, $g$ es primitiva recursiva.
+   2.  Deduce que toda función $\mathbb{N}\to\mathbb{N}$ que vale $0$ salvo en un número finito de puntos es primitiva recursiva. ¿Contradice esto que haya funciones que no son computables?
+
+!!!ejercicio:# Fibonacci, con pares
+   La sucesión de Fibonacci es $F(0)=0$, $F(1)=1$ y $F(n+2)=F(n+1)+F(n)$. No es una recursión primitiva, porque cada valor usa los dos anteriores. Prueba que $F$ es primitiva recursiva con la función $g(n)=\langle F(n),F(n+1)\rangle$: escribe $g(n+1)$ a partir de $g(n)$ con $l$, $r$ y $\langle\cdot,\cdot\rangle$.
+
+!!!ejercicio:# La función de Ackermann, de cerca
+   Con la definición del capítulo, $A(0,y)=y+2$, $A(n+1,0)=2$ y $A(n+1,y+1)=A(n,A(n+1,y))$:
+
+   1.  Prueba que $A(1,y)=2y+2$ y $A(2,y)=2^{y+2}-2$.
+   2.  Escribe $A(3,y+1)$ a partir de $A(3,y)$, y calcula $A(3,0)$, $A(3,1)$ y $A(3,2)$.
+   3.  ¿Cuántas cifras tiene, aproximadamente, $A(3,3)$?
+
+!!!ejercicio:# Números de Gödel
+   1.  Calcula $[2,0,1]$, $Lt([2,0,1])$ y $([2,0,1])_1$.
+   2.  Prueba que $[a_1,\dots,a_n]=[a_1,\dots,a_n,0]$. Por eso un número de Gödel no determina la longitud de la sucesión.
+   3.  Explica por qué, en la numeración de los programas, esto obliga a que un programa no termine con la instrucción $Y\leftarrow Y$ sin etiqueta (la de número $0$), y por qué se resta $1$: $\#(P)=[\#(I_1),\dots,\#(I_n)]-1$.
+
+!!!ejercicio:# Números de instrucciones y de programas
+   1.  Calcula $\#(I)$ para las instrucciones $[A]\ X\leftarrow X+1$, $Z\leftarrow Z-1$ y $[B]\ IF\ X_2\neq 0\ GOTO\ A$.
+   2.  Escribe la instrucción de número $46$.
+   3.  Escribe el programa de número $2^{5}\cdot 3\cdot 5^{3}-1$, y el de número $2^{46}\cdot 3^{5}-1$. ¿Qué función de una variable calcula este último?
+
+!!!ejercicio:# Predicados sobre programas
+   Prueba que son primitivos recursivos:
+
+   1.  $f(x)=$ el número de instrucciones del programa de número $x$.
+   2.  El predicado «el programa de número $x$ no tiene instrucciones $IF$».
+   3.  El predicado «el programa de número $x$ usa la variable $X_2$».
+
+   Con el [[#ej-sin-saltos]] de Programas, el segundo da un conjunto primitivo recursivo de programas que calculan, todos, funciones totales. ¿Calculan todas las funciones constantes?
+
+### Ejercicios prácticos
+
+La librería de funciones recursivas, y las funciones del capítulo que usan los ejercicios (la suma, el producto, el predecesor, la resta acotada y las funciones signo):
+
+~~~~ JS live
+cargar("Recursivas.js")
+const {sum, prod, pr, resta, sg, nsg} = recursiva`
+  sum(x, 0)   = x
+  sum(x, y+1) = sum(x, y) + 1
+  prod(x, 0)   = 0
+  prod(x, y+1) = sum(prod(x, y), x)
+  pr(0)   = 0
+  pr(y+1) = y
+  resta(x, 0)   = x
+  resta(x, y+1) = pr(resta(x, y))
+  sg(0)   = 0
+  sg(y+1) = 1
+  nsg(0)   = 1
+  nsg(y+1) = 0
+`
+console.log(prod(6, 7), resta(3, 5), resta(5, 3))
+~~~~
+
+!!!ejercicio:# La potencia, con ecuaciones
+   Define con sus ecuaciones la potencia $x^y$ (con $0^0=1$).
+
+   ~~~~ JS live ejercicio
+   const pot = recursiva`
+     pot(x, 0)   = 0          # cambia lo que va detrás de cada =
+     pot(x, y+1) = 0
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   pot(2, 10) === 1024
+   pot(3, 4) === 81
+   pot(0, 0) === 1                                 // 0^0 = 1
+   pot(0, 3) === 0
+   esPrimitivaRecursiva(pot)
+   ~~~~
+
+   ~~~~ JS solucion
+   const pot = recursiva`
+     pot(x, 0)   = 1
+     pot(x, y+1) = prod(pot(x, y), x)
+   `
+   ~~~~
+
+!!!ejercicio:# El mayor de dos, sin recursión
+   Define $\max(x,y)$ con una sola ecuación (una composición), usando `sum` y `resta`. *Pista*: $\max(x,y)=x+(y∸x)$.
+
+   ~~~~ JS live ejercicio
+   const mayor = recursiva`
+     mayor(x, y) = x           # cambia lo que va detrás del =
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   mayor(3, 7) === 7
+   mayor(7, 3) === 7
+   mayor(4, 4) === 4
+   termino(mayor).startsWith("C(")                 // una composición
+   ~~~~
+
+   ~~~~ JS solucion
+   const mayor = recursiva`
+     mayor(x, y) = sum(x, resta(y, x))
+   `
+   ~~~~
+
+!!!ejercicio:# La función característica de la igualdad
+   Define `igual(x, y)`, que vale $1$ si $x=y$ y $0$ si no, con una sola ecuación. *Pista*: $x=y$ si y solo si $(x∸y)+(y∸x)=0$.
+
+   ~~~~ JS live ejercicio
+   const igual = recursiva`
+     igual(x, y) = 0           # cambia lo que va detrás del =
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   igual(3, 3) === 1
+   igual(0, 0) === 1
+   igual(2, 5) === 0
+   igual(5, 2) === 0
+   esPrimitivaRecursiva(igual)
+   ~~~~
+
+   ~~~~ JS solucion
+   const igual = recursiva`
+     igual(x, y) = nsg(sum(resta(x, y), resta(y, x)))
+   `
+   ~~~~
+
+!!!ejercicio:# El logaritmo entero, con $\mu$
+   Define con $\mu$ el logaritmo en base $2$ entero, $\lfloor\log_2 x\rfloor$ (con el valor $0$ para $x=0$): el menor $y$ tal que $2^{y+1} > x$. Puedes usar `pot`, del ejercicio anterior. Como en la raíz cuadrada del capítulo, la condición de dentro de la $\mu$ tiene que ser de la forma $\dots=0$.
+
+   ~~~~ JS live ejercicio
+   const log2 = recursiva`
+     log2(x) = μy[y = 0]       # cambia la condición
+   `
+   ~~~~
+
+   ~~~~ JS pruebas
+   log2(1) === 0
+   log2(8) === 3
+   log2(9) === 3
+   log2(1023) === 9
+   log2(1024) === 10
+   log2(0) === 0
+   ~~~~
+
+   ~~~~ JS solucion
+   const log2 = recursiva`
+     log2(x) = μy[resta(x + 1, pot(2, y + 1)) = 0]
+   `
+   ~~~~
+
+Para los ejercicios teóricos de Ackermann y de números de instrucciones y programas: unos cálculos con los que comparar los tuyos (la aritmetización se carga aquí):
+
+~~~~ JS live
+cargar("Aritmetizacion.js")
+// Ackermann con la definición del capítulo, para n pequeño
+const ack = (n, y) => n === 0 ? y + 2 : y === 0 ? 2 : ack(n - 1, ack(n, y - 1))
+for (let n = 0; n <= 3; n++) {
+  const ys = n < 3 ? [0, 1, 2, 3, 4] : [0, 1]
+  console.log(`A(${n}, y):`, ys.map(y => ack(n, y)).join(", "))
+}
+// A(3, 2) = A(2, A(3, 1)) recurre demasiado: con la fórmula de A(2, y)
+console.log("A(3, 2) =", 2 ** (ack(3, 1) + 2) - 2)
+for (const I of ["[A] X <- X + 1", "Z <- Z - 1", "[B] IF X2 != 0 GOTO A"]) {
+  console.log(`#(${I}) =`, numeroInstruccion(I))
+}
+console.log("la instrucción 46:", instruccionDeNumero(46))
+mostrar(programaDeNumero(2 ** 5 * 3 * 5 ** 3 - 1))
+~~~~
+
+Los programas de los primeros números, para explorar: ¿qué funciones calculan? (cambia el rango; el primer salto aparece con la instrucción de número $46$):
+
+~~~~ JS live
+for (let n = 0; n <= 12; n++) {
+  const P = programaDeNumero(n)
+  console.log(`#(P) = ${n}:`, longitud(P), "instrucciones;",
+              "ψ(0..3) =", [0, 1, 2, 3].map(x => P(x)).join(", "))
+}
+~~~~
+
+## Máquinas de Turing
+
+Ejercicios del capítulo de [Máquinas de Turing](../../Temas/Maquinas_de_Turing/index.html).
+
+### Ejercicios teóricos
+
+!!!ejercicio:# La convención de salida
+   1.  ¿Qué función de $n$ variables calcula la máquina sin ninguna quíntupla, con la convención del capítulo (el resultado es el número de $1$ que quedan en la cinta)?
+   2.  Con otra convención, la máquina tiene que acabar con la cinta $B\,1^{y}\,B$ (solo el resultado, en un bloque) y la cabeza en el primer $B$. Escribe una máquina que calcule $x_1+x_2$ con esa convención. ¿Por qué no cambia la clase de las funciones computables al cambiar de convención?
+
+!!!ejercicio:# Una computación
+   Escribe, configuración a configuración, la computación de la máquina que calcula $x∸y$ de los ejercicios prácticos (la solución) con las entradas $x=2$, $y=1$.
+
+!!!ejercicio:# Más unos con un estado más
+   Con la convención del capítulo (el estado de parada no cuenta):
+
+   1.  Prueba que una máquina que deja $\Sigma(n)$ unos con $n$ estados para leyendo un $1$. *Pista*: si para leyendo un $B$, se le puede añadir una quíntupla.
+   2.  Prueba que $\Sigma(n+1)\geq\Sigma(n)+1$, añadiendo a esa máquina un estado que busque un $B$ a la derecha.
+   3.  Prueba que $\Sigma(n)\geq n$ para todo $n\geq 1$.
+
+!!!ejercicio:# $S$ tampoco es computable
+   1.  Prueba que $S(n)\geq\Sigma(n)$.
+   2.  Prueba que si $S$ fuera computable, también lo sería $\Sigma$ (*pista*: basta simular todas las máquinas de $n$ estados $S(n)$ pasos), y deduce del Teorema de Radó que $S$ no es computable.
+   3.  Deduce también que el problema de decidir si una máquina para empezando con la cinta en blanco es indecidible.
+
+!!!ejercicio:# Una cinta que solo crece hacia la derecha
+   Supongamos máquinas cuya cinta tiene una primera casilla, y que se quedan quietas si intentan moverse a la izquierda desde ella. Explica (sin todos los detalles) cómo una de estas máquinas puede simular a una de las del capítulo. *Pista*: dobla la cinta, y guarda en cada casilla dos símbolos, uno de cada lado, con un símbolo nuevo por cada par.
+
+### Ejercicios prácticos
+
+~~~~ JS live
+cargar("Turing.js")
+~~~~
+
+!!!ejercicio:# Borrar la entrada
+   Escribe una máquina, `borrar`, que calcule la función $f(x)=0$: tiene que dejar la cinta sin ningún $1$.
+
+   ~~~~ JS live ejercicio
+   const borrar = turing`
+     # tus quíntuplas, «q s s' M q'», una por línea
+   `
+   borrar(3)
+   ~~~~
+
+   ~~~~ JS pruebas
+   borrar(0) === 0
+   borrar(1) === 0
+   borrar(5) === 0
+   ~~~~
+
+   ~~~~ JS solucion
+   const borrar = turing`
+     q0 B B R q1
+     q1 1 B R q1     # borra los 1 hasta el primer B
+   `
+   ~~~~
+
+!!!ejercicio:# El triple
+   Escribe una máquina, `triple`, que calcule $3x$. *Pista*: marca uno a uno los $1$ de la entrada con otro símbolo, y por cada uno escribe dos $1$ más al final, tras un $B$; al acabar, cambia las marcas por $1$.
+
+   ~~~~ JS live ejercicio
+   const triple = turing`
+     # tus quíntuplas
+   `
+   triple(2)
+   ~~~~
+
+   ~~~~ JS pruebas
+   triple(0) === 0
+   triple(1) === 3
+   triple(2) === 6
+   triple(5) === 15
+   ~~~~
+
+   ~~~~ JS solucion
+   const triple = turing`
+     q0 B B R q1
+     q1 1 X R q2     # marca un 1 de la entrada
+     q1 B B L q7     # ya no quedan: a quitar las marcas
+     q2 1 1 R q2
+     q2 B B R q3
+     q3 1 1 R q3
+     q3 B 1 R q4     # dos 1 más al final
+     q4 B 1 L q5
+     q5 1 1 L q5
+     q5 B B L q6
+     q6 1 1 L q6
+     q6 X X R q1     # vuelta a la marca
+     q7 X 1 L q7
+   `
+   ~~~~
+
+!!!ejercicio:# La resta acotada
+   Escribe una máquina, `menos`, que calcule $x∸y$. *Pista*: por cada $1$ de $y$, cámbialo por una marca y cambia también por una marca el último $1$ de $x$ que quede (si queda alguno).
+
+   ~~~~ JS live ejercicio
+   const menos = turing`
+     # tus quíntuplas
+   `
+   menos(5, 2)
+   ~~~~
+
+   ~~~~ JS pruebas
+   menos(5, 2) === 3
+   menos(2, 5) === 0
+   menos(0, 0) === 0
+   [0, 1, 2, 3, 4].every(x => [0, 1, 2, 3, 4].every(y => menos(x, y) === Math.max(0, x - y)))
+   ~~~~
+
+   ~~~~ JS solucion
+   const menos = turing`
+     q0 B B R q1
+     q1 1 1 R q1     # cruza x
+     q1 X X R q1
+     q1 B B R q2
+     q2 X X R q2     # busca un 1 de y
+     q2 1 X L q3
+     q3 X X L q3     # vuelve al B entre x e y
+     q3 B B L q4
+     q4 X X L q4     # el último 1 de x
+     q4 1 X L q5
+     q4 B B R q1     # x ya no tiene 1
+     q5 1 1 L q5     # al principio, otra vez
+     q5 X X L q5
+     q5 B B R q1
+   `
+   ~~~~
+
+!!!ejercicio:# Un castor de tres estados
+   Escribe una máquina con los símbolos $B$ y $1$ y a lo sumo tres estados con quíntuplas que, empezando con la cinta en blanco (sin argumentos: `castor3()`), pare dejando $5$ unos. Sin mirar la del capítulo, que deja $6$.
+
+   ~~~~ JS live ejercicio
+   const castor3 = turing`
+     # tus quíntuplas
+   `
+   castor3()
+   ~~~~
+
+   ~~~~ JS pruebas
+   castor3() === 5                                 // para con 5 unos
+   new Set(castor3.quintuplas.map(t => t.q)).size <= 3   // tres estados con quíntuplas
+   castor3.quintuplas.every(t => "B1".includes(t.s) && "B1".includes(t.escribe))
+   ~~~~
+
+   ~~~~ JS solucion
+   const castor3 = turing`
+     a B 1 L b
+     b B 1 R b
+     b 1 1 R c
+     c B 1 R a
+     c 1 1 L c
+   `
+   ~~~~
+
+Y para explorar: la máquina que simula un programa de $\mathtt{GOTO}$, construida como en el capítulo. ¿Cómo crece con el programa? Prueba con otros:
+
+~~~~ JS live
+const programas = [goto`Y <- X`, goto`Y <- X1 + X2`, goto`Y <- X1 * X2`]
+for (const P of programas) {
+  const M = maquinaDe(P)
+  console.log(longitud(P), "instrucción →", longitud(expandir(P)), "expandido →",
+              M.estados.length, "estados y", longitud(M), "quíntuplas")
+}
+~~~~
+
+## Conjuntos Recursivamente Enumerables
+
+Ejercicios del capítulo de [Conjuntos Recursivamente Enumerables. Indecidibilidad](../../Temas/Conjuntos_RE/index.html).
+
+### Ejercicios teóricos
+
+!!!ejercicio:# Clasificar conjuntos
+   Di si cada conjunto es recursivo, r.e. pero no recursivo, o no r.e., y si su complementario es r.e. Justifícalo con el Teorema de Rice, el del Complemento o un programa:
+
+   1.  $\{x:\ \varphi_x(3)\downarrow\}$.
+   2.  $\{x:\ dom(\varphi_x)=\emptyset\}$.
+   3.  $\{x:\ \text{el programa de número } x \text{ tiene tres instrucciones}\}$. ¿Por qué no se le aplica el Teorema de Rice?
+   4.  $\{x:\ \varphi_x(0)=\varphi_x(1)\}$ (iguales y definidas).
+   5.  $\{x:\ \varphi_x \text{ es la función identidad}\}$ (este, mejor después del capítulo de [Reducciones](../../Temas/Reducciones/index.html)).
+
+!!!ejercicio:# Proyecciones de relaciones recursivas
+   Prueba que $A\subseteq\mathbb{N}$ es r.e. si y solo si existe un predicado primitivo recursivo $R(x,t)$ tal que $A=\{x:\ \exists t\ R(x,t)\}$. *Pista*: en una dirección, $STP$; en la otra, un programa que busca $t$.
+
+!!!ejercicio:# Uniones e intersecciones
+   1.  Prueba que la unión y la intersección de dos conjuntos r.e. son r.e. Para la unión, no basta con esperar a que pare el primer programa: hay que alternarlos.
+   2.  ¿Y el complementario de un conjunto r.e.?
+   3.  ¿Es r.e. la unión de una familia infinita de conjuntos r.e.?
+
+!!!ejercicio:# Recursivos y funciones crecientes
+   1.  Prueba que un conjunto infinito $A$ es recursivo si y solo si es el rango de una función recursiva total **estrictamente creciente**.
+   2.  Deduce que todo conjunto r.e. infinito tiene un subconjunto recursivo infinito. *Pista*: si $A=rang(f)$ con $f$ recursiva total, quédate con los valores de $f$ que superan a todos los anteriores.
+
+!!!ejercicio:# El grafo de una función
+   Prueba que una función $f:\mathbb{N}\dashrightarrow\mathbb{N}$ es parcial recursiva si y solo si su grafo, $\{\langle x,y\rangle:\ f(x)=y\}$, es r.e.
+
+!!!ejercicio:# La suma de dos programas, con $S^m_n$
+   Prueba que existe una función recursiva total $s(a,b)$ tal que $\varphi_{s(a,b)}(x)\simeq\varphi_a(x)+\varphi_b(x)$ para todo $x$. *Pista*: la función $g(x,a,b)\simeq U_1(x,a)+U_1(x,b)$ es recursiva; aplica el Teorema de Parametrización a un índice suyo.
+
+!!!ejercicio:# Con el Teorema de Recursión
+   Prueba que existe un $e$ tal que:
+
+   1.  $\varphi_e(x)=e+x$ para todo $x$.
+   2.  $dom(\varphi_e)=\{0,1,\dots,e\}$.
+   3.  $\varphi_e=\varphi_{e+1}$.
+   4.  $\varphi_e(x)\downarrow$ si y solo si $x=e$.
+
+!!!ejercicio:# $K$ no es un conjunto de índices
+   Un conjunto $A$ es **de índices** si, cuando $\varphi_x=\varphi_y$ y $x\in A$, también $y\in A$ (los del Teorema de Rice lo son). Usa el último apartado del ejercicio anterior para probar que $K$ no es de índices: hay dos programas que calculan la misma función, uno en $K$ y otro no. Por eso que $K$ no sea recursivo no se deduce del Teorema de Rice.
+
+!!!ejercicio:# La equivalencia de programas
+   Prueba que no es recursivo el conjunto $\{\langle a,b\rangle:\ \varphi_a=\varphi_b\}$. ¿Es r.e.?
+
+### Ejercicios prácticos
+
+La aritmetización, y dos programas sin macros (`STP` necesita el número del programa, y solo lo tienen los programas sin macros): `soloCero` solo para con la entrada $0$, y `noCero`, con todas menos con el $0$.
+
+~~~~ JS live
+cargar("Aritmetizacion.js")
+const soloCero = goto`
+[A] IF X != 0 GOTO A
+`
+const noCero = goto`
+[A] IF X != 0 GOTO E
+    Z <- Z + 1
+    IF Z != 0 GOTO A
+`
+console.log([0, 1, 2].map(x => `STP(${x}, soloCero, 5) = ${STP(x, soloCero, 5)}`))
+~~~~
+
+!!!ejercicio:# La unión de dos dominios
+   Escribe `enAlguno(P, Q, x)`, que dé `true` si $x\in dom(\psi_P)\cup dom(\psi_Q)$, y no pare si no. Usa `STP`, alternando los dos programas: si esperas a que pare $P$, no llegarás a $Q$.
+
+   ~~~~ JS live ejercicio
+   function enAlguno(P, Q, x) {
+     return false                       // cambia esto
+   }
+   ~~~~
+
+   ~~~~ JS pruebas
+   enAlguno(soloCero, noCero, 0)
+   enAlguno(soloCero, noCero, 7)                   // soloCero no para con 7
+   enAlguno(noCero, soloCero, 0)                   // noCero no para con 0
+   enAlguno(noCero, noCero, 4)
+   ~~~~
+
+   ~~~~ JS solucion
+   function enAlguno(P, Q, x) {
+     for (let t = 0; ; t++) {
+       if (STP(x, P, t) || STP(x, Q, t)) return true
+     }
+   }
+   ~~~~
+
+!!!ejercicio:# Fijar una entrada con $S^m_n$
+   A partir del programa `sumaG`, que suma sus dos entradas, construye con `Smn` el programa `masCinco`, que suma $5$ a su entrada. `Smn` necesita un programa sin macros: usa `expandir`. ¿Cuántas instrucciones tiene `masCinco` más que `sumaG` expandido? ¿Por qué?
+
+   ~~~~ JS live
+   const sumaG = goto`Y <- X1 + X2`
+   ~~~~
+
+   ~~~~ JS live ejercicio
+   const masCinco = sumaG                 // cambia esto
+   masCinco(3)
+   ~~~~
+
+   ~~~~ JS pruebas
+   masCinco(3) === 8
+   masCinco(0) === 5
+   !tieneMacros(masCinco)                          // hecho con Smn
+   ~~~~
+
+   ~~~~ JS solucion
+   const masCinco = Smn(1, 5, expandir(sumaG))
+   console.log(longitud(masCinco) - longitud(expandir(sumaG)), "instrucciones más")
+   ~~~~
+
+Para explorar: los elementos del dominio de un programa, encontrados alternando entradas y pasos, con los pares $(x,t)$ en el orden de la función $J$ de Cantor (`Jinversa` es la de los ejercicios de Preliminares). ¿En qué orden salen? Cambia el programa:
+
+~~~~ JS live
+{
+  const P = expandir(goto`
+  [A] IF X = 0 GOTO E
+      X <- X - 1
+      IF X = 0 GOTO C
+      X <- X - 1
+      GOTO A
+  [C] GOTO C
+  `)                                     // para con las entradas pares
+  const encontrados = new Map()
+  for (let n = 0; encontrados.size < 8; n++) {
+    const [x, t] = Jinversa(n)           // n = J(x, t)
+    if (!encontrados.has(x) && STP(x, P, t)) encontrados.set(x, n)
+  }
+  for (const [x, n] of encontrados) console.log(`${x}, al mirar el par número ${n}`)
+}
+~~~~
+
+## Programas sobre Listas
+
+Ejercicios del capítulo de [Programas sobre Listas](../../Temas/Listas/index.html).
+
+### Ejercicios teóricos
+
+!!!ejercicio:# Números de listas
+   Con $N(nil)=0$ y $N(cons(a,b))=\langle N(a),N(b)\rangle+1$:
+
+   1.  Calcula $N([nil])$, $N([nil,nil])$ y $N([[nil],[nil]])$.
+   2.  Prueba que el numeral $n$ tiene número $N(n)=2^n-1$.
+   3.  ¿Qué lista tiene número $12$? ¿Y $20$?
+
+!!!ejercicio:# Inducción estructural
+   Toda lista es $nil$ o $cons(a,b)$, con $a$ y $b$ listas más pequeñas. Prueba por inducción sobre esta construcción:
+
+   1.  Que en el árbol de una lista hay un $nil$ más que $cons$.
+   2.  Que $N$ es una biyección entre las listas y $\mathbb{N}$ (*pista*: que $\langle\cdot,\cdot\rangle$ es una biyección de $\mathbb{N}^2$ en $\mathbb{N}$, y que $N(x) < N(cons(x,y))$ y $N(y) < N(cons(x,y))$).
+
+!!!ejercicio:# La igualdad de listas
+   Explica cómo escribir en $\mathtt{GOTO}$-L un programa que diga si sus dos entradas son la misma lista. Como no hay recursión, hay que recorrer los dos árboles a la vez con una lista que hace de **pila** de lo que queda por comparar. ¿Por qué no basta con comparar sus longitudes, ni sus primeros elementos?
+
+!!!ejercicio:# Un problema de la parada, con autorreferencia
+   Usa el Teorema de Recursión para $\mathtt{GOTO}$-L para probar, sin el argumento diagonal del capítulo, que no hay ningún programa $H$ tal que $H(\ulcorner P\urcorner)$ es $[nil]$ si $P$ para con la entrada $nil$, y $nil$ si no. *Pista*: un programa que se pregunta a sí mismo con $H$ y hace lo contrario.
+
+!!!ejercicio:# Programas que se imprimen
+   1.  Prueba que hay un programa $P$ de $\mathtt{GOTO}$-L con $P(x)=cons(\ulcorner P\urcorner,x)$ para toda lista $x$.
+   2.  ¿Hay un programa $P$ tal que $P(x)=\ulcorner P\urcorner$ si $x=nil$, y $P(x)\uparrow$ si no?
+   3.  ¿Hay dos programas distintos, $P$ y $Q$, tales que $P$ devuelve el código de $Q$ y $Q$ el de $P$? *Pista*: el Teorema de Recursión con dos parámetros, o un programa que según su entrada haga de $P$ o de $Q$.
+
+### Ejercicios prácticos
+
+~~~~ JS live
+cargar("Listas.js")
+~~~~
+
+!!!ejercicio:# La suma de numerales
+   Escribe un programa de $\mathtt{GOTO}$-L, `sumaL`, que sume dos numerales: un numeral $n$ es la lista de $n$ $nil$.
+
+   ~~~~ JS live ejercicio
+   const sumaL = gotoL`
+       Y <- nil              # cambia el programa
+   `
+   sumaL(3, 4)
+   ~~~~
+
+   ~~~~ JS pruebas
+   mismoValor(sumaL(3, 4), 7)
+   mismoValor(sumaL(0, 5), 5)
+   mismoValor(sumaL(2, 0), 2)
+   mismoValor(sumaL(0, 0), 0)
+   ~~~~
+
+   ~~~~ JS solucion
+   const sumaL = gotoL`
+       Y <- X1
+       Z <- X2
+   [A] IF Z = nil GOTO E
+       Y <- cons(nil, Y)     # un nil más por cada uno de X2
+       Z <- tl(Z)
+       GOTO A
+   `
+   ~~~~
+
+!!!ejercicio:# El último elemento
+   Escribe `ultimo`, que dé el último elemento de una lista ($nil$ si la lista es $nil$).
+
+   ~~~~ JS live ejercicio
+   const ultimo = gotoL`
+       Y <- hd(X)            # cambia el programa
+   `
+   ultimo([1, 2, 3])
+   ~~~~
+
+   ~~~~ JS pruebas
+   mismoValor(ultimo([1, 2, 3]), 3)
+   mismoValor(ultimo([5, [1, 2]]), [1, 2])
+   mismoValor(ultimo([7]), 7)
+   mismoValor(ultimo([]), nil)
+   ~~~~
+
+   ~~~~ JS solucion
+   const ultimo = gotoL`
+       Z <- X
+   [A] IF Z = nil GOTO E
+       Y <- hd(Z)
+       Z <- tl(Z)
+       GOTO A
+   `
+   ~~~~
+
+!!!ejercicio:# Duplicar cada elemento
+   Escribe `duplicar`, que cambie $[a_1,\dots,a_k]$ por $[a_1,a_1,\dots,a_k,a_k]$. Puedes llamar a `invertir`, el programa de la librería, como macro: `Y <- invertir(Z)`.
+
+   ~~~~ JS live ejercicio
+   const duplicar = gotoL`
+       Y <- X                # cambia el programa
+   `
+   duplicar([1, 2, [3]])
+   ~~~~
+
+   ~~~~ JS pruebas
+   mismoValor(duplicar([1, 2, [3]]), [1, 1, 2, 2, [3], [3]])
+   mismoValor(duplicar([]), nil)
+   mismoValor(duplicar([0]), [0, 0])
+   ~~~~
+
+   ~~~~ JS solucion
+   const duplicar = gotoL`
+       Z <- X
+   [A] IF Z = nil GOTO B
+       Z3 <- hd(Z)
+       Z2 <- cons(Z3, cons(Z3, Z2))   # al revés, en Z2
+       Z <- tl(Z)
+       GOTO A
+   [B] Y <- invertir(Z2)
+   `
+   ~~~~
+
+Para el primer ejercicio teórico: los números de unas listas, y las listas de unos números (cambia los valores):
+
+~~~~ JS live
+for (const v of [nil, lista(nil), lista(nil, nil), lista(1, 1), lista([1], nil)]) {
+  console.log(String(v), "→", numeroDeLista(v))
+}
+for (let n = 0; n <= 20; n++) console.log(n, "→", String(listaDeNumero(n)))
+~~~~
+
+Y un programa como dato: el código de tu `ultimo`, y el programa universal (escrito en $\mathtt{GOTO}$-L) ejecutándolo:
+
+~~~~ JS live
+console.log(String(codigoDe(ultimo)))
+// las entradas, en una lista: aquí, una sola, la lista [4, 5, 6]
+String(universal(codigoDe(ultimo), lista([4, 5, 6])))
+~~~~
+
+## Reducciones y Problemas Indecidibles
+
+Ejercicios del capítulo de [Reducciones y Problemas Indecidibles](../../Temas/Reducciones/index.html).
+
+### Ejercicios teóricos
+
+!!!ejercicio:# Propiedades de $\leq$
+   1.  Prueba que $\leq$ no es antisimétrica: da dos conjuntos distintos $A$ y $B$ con $A\leq B$ y $B\leq A$.
+   2.  Prueba que si $A$ es recursivo y $B\neq\emptyset,\mathbb{N}$, entonces $A\leq B$. Deduce que todos los conjuntos recursivos distintos de $\emptyset$ y $\mathbb{N}$ se reducen unos a otros.
+   3.  Prueba que $\emptyset\leq B$ si y solo si $B\neq\mathbb{N}$. ¿Cuándo es $\mathbb{N}\leq B$?
+
+!!!ejercicio:# La suma de dos conjuntos
+   Sea $A\oplus B=\{2x:\ x\in A\}\cup\{2x+1:\ x\in B\}$. Prueba que $A\leq A\oplus B$, que $B\leq A\oplus B$ y que, si $A\leq C$ y $B\leq C$, entonces $A\oplus B\leq C$. ¿Es $K\oplus(\mathbb{N}-K)$ r.e.? ¿Y su complementario?
+
+!!!ejercicio:# Más conjuntos completos
+   Prueba que son completos (r.e., y $K$ se reduce a ellos):
+
+   1.  $\{e:\ \varphi_e(0)\downarrow\}$.
+   2.  $\{e:\ rang(\varphi_e)\neq\emptyset\}$.
+   3.  $\{x:\ \varphi_x(x)=0\}$. *Pista*: no es un conjunto de índices, así que no vale Rice; con $S^1_1$, construye un $f(x)$ tal que $\varphi_{f(x)}$ valga $0$ en todas partes si $x\in K$, y no esté definida en ninguna si no.
+
+   ¿Puede ser recursivo un conjunto completo?
+
+!!!ejercicio:# El juego de Post con una letra
+   1.  Prueba que el problema de correspondencia de Post es decidible si el alfabeto tiene una sola letra. *Pista*: una ficha es $(a^p,a^q)$; mira las diferencias $p-q$.
+   2.  Prueba que, con cualquier alfabeto, un juego de una sola ficha $(u,v)$ tiene solución si y solo si $u=v$.
+   3.  Prueba que si en todas las fichas $|u_i| > |v_i|$, el juego no tiene solución.
+   4.  Encuentra una solución del juego $(b,ca)$, $(a,ab)$, $(ca,a)$, $(abc,c)$.
+
+!!!ejercicio:# Baldosas de Wang
+   1.  Prueba que una sola baldosa cubre el plano si y solo si su norte es del color de su sur y su este del de su oeste.
+   2.  Prueba que si un juego cubre un cuadrado $n\times n$ cuyo borde de la derecha casa con el de la izquierda y el de abajo con el de arriba, el juego cubre el plano (con un cubrimiento **periódico**).
+   3.  Prueba que el conjunto de los juegos que cubren el plano de forma periódica es r.e.
+
+!!!ejercicio:# Incompletitud
+   1.  Prueba que, en una teoría formal (con un conjunto recursivo de axiomas y reglas que se comprueban mecánicamente), el conjunto de los teoremas es r.e.
+   2.  Supongamos una teoría correcta en la que se escriben los enunciados $N_x$, y que para cada $x$ demuestra $N_x$ o su negación. Prueba que entonces $K$ sería recursivo, y que por tanto esa teoría no existe.
+
+### Ejercicios prácticos
+
+Las fichas de un juego de Post son pares de palabras, `[arriba, abajo]`, como en el capítulo; y una baldosa de Wang son sus cuatro colores, `[norte, este, sur, oeste]`. El juego A de la figura del capítulo:
+
+~~~~ JS live
+const juegoA = [[0, 0, 2, 1], [2, 2, 0, 2], [2, 1, 2, 2], [0, 2, 0, 0]]
+~~~~
+
+!!!ejercicio:# Post con una letra
+   Escribe `unaLetra(fichas)`, que decida si un juego de fichas sobre el alfabeto $\{a\}$ tiene solución: es el primer apartado del ejercicio teórico del juego de Post con una letra.
+
+   ~~~~ JS live ejercicio
+   function unaLetra(fichas) {
+     return false                       // cambia esto
+   }
+   unaLetra([["aa", "a"], ["a", "aaa"]])
+   ~~~~
+
+   ~~~~ JS pruebas
+   unaLetra([["a", "aa"]]) === false
+   unaLetra([["aaa", "aaa"]]) === true
+   unaLetra([["aa", "a"], ["a", "aaa"]]) === true
+   unaLetra([["aa", "a"], ["aaa", "a"]]) === false            // siempre más arriba
+   unaLetra([["a", "aa"], ["aaa", "aa"], ["a", "aaaa"]]) === true
+   ~~~~
+
+   ~~~~ JS solucion
+   function unaLetra(fichas) {
+     const d = fichas.map(([u, v]) => u.length - v.length)
+     return d.some(x => x === 0) || (d.some(x => x > 0) && d.some(x => x < 0))
+   }
+   ~~~~
+
+!!!ejercicio:# Comprobar un cubrimiento
+   Un cuadro es un array de filas con el número de la baldosa (empezando en $0$) que va en cada casilla. Escribe `esCubrimiento(baldosas, cuadro)`, que diga si los lados que se tocan son del mismo color.
+
+   ~~~~ JS live ejercicio
+   function esCubrimiento(baldosas, cuadro) {
+     return true                        // cambia esto
+   }
+   esCubrimiento(juegoA, [[0, 3], [2, 0]])
+   ~~~~
+
+   ~~~~ JS pruebas
+   esCubrimiento(juegoA, [[0, 3], [2, 0]]) === true
+   esCubrimiento(juegoA, [[0, 0], [0, 0]]) === false
+   esCubrimiento(juegoA, [[1]]) === true                     // una sola baldosa
+   esCubrimiento(juegoA, [[0, 3], [0, 0]]) === false
+   esCubrimiento(juegoA, [[0, 3, 1, 2], [2, 0, 3, 1], [1, 2, 0, 3], [3, 1, 2, 0]]) === true
+   ~~~~
+
+   ~~~~ JS solucion
+   function esCubrimiento(baldosas, cuadro) {
+     for (let i = 0; i < cuadro.length; i++) {
+       for (let j = 0; j < cuadro[i].length; j++) {
+         const [norte, , , oeste] = baldosas[cuadro[i][j]]
+         if (j > 0 && baldosas[cuadro[i][j - 1]][1] !== oeste) return false
+         if (i > 0 && baldosas[cuadro[i - 1][j]][2] !== norte) return false
+       }
+     }
+     return true
+   }
+   ~~~~
+
+!!!ejercicio:# Cubrimientos periódicos
+   Escribe `esPeriodico(baldosas, cuadro)`, que diga si un cuadro cuadrado es un cubrimiento y además su borde de la derecha casa con el de la izquierda y el de abajo con el de arriba: entonces, repetido, cubre el plano. Usa `esCubrimiento`.
+
+   ~~~~ JS live ejercicio
+   function esPeriodico(baldosas, cuadro) {
+     return false                       // cambia esto
+   }
+   ~~~~
+
+   ~~~~ JS pruebas
+   esPeriodico(juegoA, [[0, 3, 1, 2], [2, 0, 3, 1], [1, 2, 0, 3], [3, 1, 2, 0]])
+   !esPeriodico(juegoA, [[0, 3], [2, 0]])                    // cubre, pero no se repite
+   !esPeriodico(juegoA, [[0, 0], [0, 0]])
+   ~~~~
+
+   ~~~~ JS solucion
+   function esPeriodico(baldosas, cuadro) {
+     const n = cuadro.length
+     if (!esCubrimiento(baldosas, cuadro)) return false
+     for (let i = 0; i < n; i++) {
+       if (baldosas[cuadro[i][n - 1]][1] !== baldosas[cuadro[i][0]][3]) return false
+       if (baldosas[cuadro[n - 1][i]][2] !== baldosas[cuadro[0][i]][0]) return false
+     }
+     return true
+   }
+   ~~~~
+
+Para el último apartado del ejercicio de Post: comprueba aquí tu solución (escribe los índices de las fichas, empezando en $1$):
+
+~~~~ JS live
+{
+  const fichas = [["b", "ca"], ["a", "ab"], ["ca", "a"], ["abc", "c"]]
+  const indices = [1, 2]                 // cambia los índices
+  const arriba = indices.map(i => fichas[i - 1][0]).join("")
+  const abajo = indices.map(i => fichas[i - 1][1]).join("")
+  console.log(arriba + "\n" + abajo)
+  console.log(arriba === abajo ? "¡solución!" : "no coinciden")
+}
+~~~~
