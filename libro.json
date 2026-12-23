@@ -119,7 +119,7 @@
   "mapa_conceptos": "Mapa/conceptos.json",
   "cursos": "Cursos/cursos.json",
   "ejercicios": "Compl/Ejercicios/index.html",
-  "librerias": "Julia/Librerias/",
+  "librerias": "Javascript/Librerias/",
   "empieza": "Julia/empieza.html"
  }
 }
