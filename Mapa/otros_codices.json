@@ -6,6 +6,13 @@
   "conjuntos_re.conjunto_re": [
    {
     "tipo": "relacionado",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "La clase NP",
+    "capitulo": "Fácil de comprobar",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Facil_de_Comprobar/index.html#la_teor%C3%ADa/las_que_se_comprueban"
+   },
+   {
+    "tipo": "relacionado",
     "libro": "Inteligencia Artificial en Julia",
     "nombre": "Semidecidibilidad de la LPO",
     "capitulo": "Lógica de Primer Orden",
@@ -27,6 +34,13 @@
    }
   ],
   "conjuntos_re.problema_parada": [
+   {
+    "tipo": "mismo",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "El problema de la parada",
+    "capitulo": "Más allá de P y NP",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Mas_Alla_de_NP/index.html#lo_que_no_se_puede_calcular"
+   },
    {
     "tipo": "relacionado",
     "libro": "Inteligencia Artificial en Julia",
@@ -124,6 +138,13 @@
     "nombre": "Máquina de Turing",
     "capitulo": "Historia de la IA",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Historia_de_la_IA/index.html#antecedentes"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "Teorema de Cook y Levin",
+    "capitulo": "El mismo problema, disfrazado",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/El_Mismo_Problema_Disfrazado/index.html#la_teor%C3%ADa/el_primero_de_todos"
    }
   ],
   "maquinas_de_turing.maquina_universal": [
@@ -151,6 +172,20 @@
     "nombre": "Método diagonal de Cantor",
     "capitulo": "Historia de la Lógica",
     "url": "https://fsancho.github.io/Logica-Informatica/Temas/Historia/index.html#3%C2%AA_era_de_la_l%C3%B3gica_l%C3%B3gica_matem%C3%A1tica_finales_del_siglo_xix_y_mediados_del_siglo_xx"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "El problema de la parada",
+    "capitulo": "Más allá de P y NP",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Mas_Alla_de_NP/index.html#lo_que_no_se_puede_calcular"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "Jerarquía del tiempo",
+    "capitulo": "Más allá de P y NP",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Mas_Alla_de_NP/index.html#con_m%C3%A1s_tiempo_se_puede_m%C3%A1s"
    },
    {
     "tipo": "relacionado",
@@ -211,6 +246,13 @@
    }
   ],
   "reducciones.reduccion": [
+   {
+    "tipo": "relacionado",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "Reducción",
+    "capitulo": "El mismo problema, disfrazado",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/El_Mismo_Problema_Disfrazado/index.html#la_teor%C3%ADa/reducir"
+   },
    {
     "tipo": "relacionado",
     "libro": "Inteligencia Artificial en Julia",
