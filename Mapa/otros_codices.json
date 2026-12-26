@@ -43,6 +43,13 @@
    },
    {
     "tipo": "relacionado",
+    "libro": "Información y criptografía",
+    "nombre": "La información de un solo mensaje",
+    "capitulo": "Más allá de los secretos",
+    "url": "https://fsancho.github.io/Informacion-y-criptografia/Temas/Mas_Alla_de_los_Secretos/index.html#el_programa_m%C3%A1s_corto"
+   },
+   {
+    "tipo": "relacionado",
     "libro": "Inteligencia Artificial en Julia",
     "nombre": "Universalidad del juego de la vida",
     "capitulo": "Sistemas Complejos y Emergencia",
@@ -129,6 +136,15 @@
     "nombre": "Recursión sobre listas",
     "capitulo": "Uso avanzado de listas",
     "url": "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/Temas/Listas/index.html#recursi%C3%B3n_en_listas"
+   }
+  ],
+  "maquinas_de_turing.castor_afanoso": [
+   {
+    "tipo": "relacionado",
+    "libro": "Información y criptografía",
+    "nombre": "La información de un solo mensaje",
+    "capitulo": "Más allá de los secretos",
+    "url": "https://fsancho.github.io/Informacion-y-criptografia/Temas/Mas_Alla_de_los_Secretos/index.html#el_programa_m%C3%A1s_corto"
    }
   ],
   "maquinas_de_turing.maquina_turing": [
